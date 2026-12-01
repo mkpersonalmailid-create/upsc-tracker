@@ -2895,7 +2895,7 @@
 
     <!-- DEMO -->
     <section class="demo-section" id="demo">
-      <div class="wrap">
+      <div class="wrap" id="preview">
         <div style="text-align: center; margin-bottom: 16px" class="reveal">
           <span class="section-label">Live Preview</span>
           <h2 class="section-title">See How The App <span class="grad">Actually Works</span></h2>
@@ -4978,6 +4978,10 @@
       const initialTab = urlParams.get('tab');
       if (initialTab) {
         window.selectDemoTab(initialTab);
+        const previewEl = document.getElementById('preview');
+        if (previewEl) {
+          setTimeout(() => previewEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+        }
       }
 
       /* ═══ DEMO TIMER ═══ */
