@@ -15,7 +15,8 @@
     }
     const btn = document.getElementById('themeToggle');
     if (btn) {
-      btn.innerHTML = theme === 'light' ? moonIcon : sunIcon;
+      btn.innerHTML = '';
+      btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
       btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
       btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     }

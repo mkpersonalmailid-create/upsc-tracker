@@ -69,38 +69,43 @@
   opacity: 0.95;
 }
 
-/* Theme Toggle Button */
+/* Theme Toggle Switch */
 .theme-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.12));
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text, #ffffff);
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.22);
   cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
   flex-shrink: 0;
   padding: 0;
   margin-left: 6px;
 }
 
-.theme-toggle:hover {
-  transform: translateY(-1px);
-  border-color: var(--purple, #a855f7);
-  background: rgba(168, 85, 247, 0.12);
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transform: translate(0, -50%);
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.theme-toggle:hover {
+  border-color: var(--purple, #a855f7);
+}
+
+html[data-theme='light'] .theme-toggle::after {
+  transform: translate(20px, -50%);
 }
 
 /* ── Light Mode Variables & Overrides ── */
