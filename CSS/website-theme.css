@@ -203,6 +203,20 @@ html[data-theme='light'] .nav-dropdown-menu {
   transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+.theme-toggle::before {
+  content: 'Change theme';
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-2, #a99bc7);
+  pointer-events: none;
+  line-height: 1;
+}
+
 .theme-toggle:hover {
   border-color: var(--purple, #a855f7);
 }
