@@ -2502,14 +2502,14 @@
             <div class="nav-dropdown">
               <button type="button" class="nav-dropdown-trigger">Features ▾</button>
               <div class="nav-dropdown-menu">
-                <a href="/#features"><strong>Study Timer &amp; PiP</strong><span>Stopwatch, Countdown, Pomodoro &amp; Goal Study</span></a>
-                <a href="/#features"><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a>
-                <a href="/#features"><strong>UPSC Syllabus &amp; Subjects</strong><span>Pre-integrated Prelims, Mains, CSAT + Custom</span></a>
-                <a href="/#partner"><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a>
-                <a href="/#free-vs-pro"><strong>GoalMax Revision Cycle</strong><span>Automated spaced-repetition (Rev 1, Rev 2, Rev 3)</span></a>
-                <a href="/#free-vs-pro"><strong>Deep Work Analytics</strong><span>Rolling average, Time-of-Day &amp; session buckets</span></a>
-                <a href="/#free-vs-pro"><strong>Calendar, Planner &amp; Notes</strong><span>Time-blocked study plans &amp; pinned short notes</span></a>
-                <a href="/#free-vs-pro"><strong>Tests &amp; PYQ Tracker</strong><span>Log mock tests &amp; track subject-wise accuracy</span></a>
+                <a href="/?tab=study#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('study');}"><strong>Study Timer &amp; PiP</strong><span>Stopwatch, Countdown, Pomodoro &amp; Goal Study</span></a>
+                <a href="/?tab=dashboard#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('dashboard');}"><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a>
+                <a href="/?tab=syllabus#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('syllabus');}"><strong>UPSC Syllabus &amp; Subjects</strong><span>Pre-integrated Prelims, Mains, CSAT + Custom</span></a>
+                <a href="/?tab=partner#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('partner');}"><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a>
+                <a href="/?tab=revision#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('revision');}"><strong>GoalMax Revision Cycle</strong><span>Automated spaced-repetition (Rev 1, Rev 2, Rev 3)</span></a>
+                <a href="/?tab=analytics#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('analytics');}"><strong>Deep Work Analytics</strong><span>Rolling average, Time-of-Day &amp; session buckets</span></a>
+                <a href="/?tab=planner#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('planner');}"><strong>Calendar, Planner &amp; Notes</strong><span>Time-blocked study plans &amp; pinned short notes</span></a>
+                <a href="/?tab=tests#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('tests');}"><strong>Tests &amp; PYQ Tracker</strong><span>Log mock tests &amp; track subject-wise accuracy</span></a>
               </div>
             </div>
             <a href="/#faq">FAQ</a>
@@ -2910,6 +2910,15 @@
           <button class="demo-tab" data-tab="subjects" data-ripple>◎ Subjects</button>
           <button class="demo-tab" data-tab="syllabus" data-ripple>📖 Syllabus</button>
           <button class="demo-tab" data-tab="insights" data-ripple>✨ Insights</button>
+          <button class="demo-tab" data-tab="dashboard" data-ripple>📊 Dashboard</button>
+          <button class="demo-tab" data-tab="calendar" data-ripple>📅 Calendar</button>
+          <button class="demo-tab" data-tab="analytics" data-ripple>📈 Analytics</button>
+          <button class="demo-tab" data-tab="history" data-ripple>📜 History</button>
+          <button class="demo-tab" data-tab="revision" data-ripple>🔁 Revision</button>
+          <button class="demo-tab" data-tab="goals" data-ripple>🎯 Goals</button>
+          <button class="demo-tab" data-tab="planner" data-ripple>🗓️ Planner</button>
+          <button class="demo-tab" data-tab="notes" data-ripple>📝 Short Notes</button>
+          <button class="demo-tab" data-tab="tests" data-ripple>📋 Tests &amp; PYQs</button>
         </div>
 
         <div class="demo-window reveal">
@@ -3592,6 +3601,171 @@
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DASHBOARD PANEL -->
+            <div class="demo-panel" data-panel="dashboard">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Dashboard — Live Prep Overview</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 18px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">TODAY</div><div class="mock-stat-val">6h 25m</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">STREAK</div><div class="mock-stat-val">🔥 12d</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">THIS WEEK</div><div class="mock-stat-val">38h 10m</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">SYLLABUS</div><div class="mock-stat-val">42%</div></div>
+                  </div>
+                  <div style="padding: 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border)">
+                    <strong style="display: block; margin-bottom: 6px">⏳ Exam Countdown &amp; Category Distribution</strong>
+                    <span style="font-size: 0.88rem; color: var(--text-2)">Set your Prelims &amp; Mains dates, monitor 30-day study time against your daily target, and see subject-wise time split.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CALENDAR PANEL -->
+            <div class="demo-panel" data-panel="calendar">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Calendar — Month &amp; Week View</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">THIS MONTH</div><div class="mock-stat-val">142h</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">ACTIVE DAYS</div><div class="mock-stat-val">24/30</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">AVG / DAY</div><div class="mock-stat-val">5h 55m</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">STREAK</div><div class="mock-stat-val">12 days</div></div>
+                  </div>
+                  <div style="padding: 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); font-size: 0.88rem; color: var(--text-2)">
+                    Filter by <strong>All Subjects</strong>, <strong>Categories</strong>, <strong>Session Types</strong>, and <strong>Duration</strong> across Month or Week views.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ANALYTICS PANEL -->
+            <div class="demo-panel" data-panel="analytics">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Analytics — Deep Work &amp; Trends</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">DAILY STUDY TIME</div><div class="mock-stat-val">30-Day Trend</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">ROLLING AVERAGE</div><div class="mock-stat-val">7-Day Avg</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">TIME OF DAY</div><div class="mock-stat-val">Peak: Morning</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">DEEP WORK</div><div class="mock-stat-val">2+ hr Buckets</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HISTORY PANEL -->
+            <div class="demo-panel" data-panel="history">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">History — Complete Session Logs</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="padding: 14px 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center">
+                    <div><strong>Indian Heritage &amp; Culture</strong><div style="font-size: 0.8rem; color: var(--text-2)">Today · 6:51 PM · New Learning</div></div>
+                    <strong style="color: var(--purple)">6h 25m</strong>
+                  </div>
+                  <div style="font-size: 0.85rem; color: var(--text-2)">Search by subject, topic, notes, or filter by date range and sort order.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVISION PANEL -->
+            <div class="demo-panel" data-panel="revision">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Revision — GoalMax Spaced Repetition</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">DUE / OVERDUE</div><div class="mock-stat-val">3</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">UPCOMING</div><div class="mock-stat-val">8</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">COMPLETED</div><div class="mock-stat-val">24</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">REV LEVEL</div><div class="mock-stat-val">Rev 1 → 3</div></div>
+                  </div>
+                  <div style="font-size: 0.86rem; color: var(--text-2)">Auto-schedules your 1st, 2nd, and 3rd+ revisions so nothing you study is ever forgotten.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GOALS PANEL -->
+            <div class="demo-panel" data-panel="goals">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Goals — Daily &amp; Weekly Targets</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">ACTIVE</div><div class="mock-stat-val">2</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">COMPLETED</div><div class="mock-stat-val">14</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">DUE TODAY</div><div class="mock-stat-val">1</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">OVERDUE</div><div class="mock-stat-val">0</div></div>
+                  </div>
+                  <div style="font-size: 0.86rem; color: var(--text-2)">Set daily 8-hour targets, weekly subject goals, and track completion in real time.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PLANNER PANEL -->
+            <div class="demo-panel" data-panel="planner">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Planner — 7-Day Time-Blocked Schedule</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="padding: 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); font-size: 0.88rem; color: var(--text-2)">
+                    Plan your study sessions ahead — pick a day on the 7-day strip, assign subjects, start times, and target minutes.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHORT NOTES PANEL -->
+            <div class="demo-panel" data-panel="notes">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Short Notes — Quick Revision Library</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="padding: 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border); font-size: 0.88rem; color: var(--text-2)">
+                    Save quick revision notes, pin high-yield topics, and attach links to <strong>Google Sheets, Keep, Drive, or YouTube</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TESTS PANEL -->
+            <div class="demo-panel" data-panel="tests">
+              <div class="mock-window">
+                <div class="mock-titlebar">
+                  <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+                  <span class="mock-title">Tests &amp; PYQs — Accuracy Tracker</span>
+                </div>
+                <div class="mock-body" style="padding: 24px">
+                  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px">
+                    <div class="mock-stat"><div class="mock-stat-lbl">TOTAL TESTS</div><div class="mock-stat-val">18</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">AVG ACCURACY</div><div class="mock-stat-val">74%</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">BEST ACCURACY</div><div class="mock-stat-val">88%</div></div>
+                    <div class="mock-stat"><div class="mock-stat-lbl">SUBJECTS</div><div class="mock-stat-val">9</div></div>
+                  </div>
+                  <div style="font-size: 0.86rem; color: var(--text-2)">Track PYQs, full-length mock tests, and sectional scores — all in one place.</div>
                 </div>
               </div>
             </div>
@@ -4778,24 +4952,33 @@
       document.querySelectorAll('[data-count]').forEach((el) => statObs.observe(el));
 
       /* ═══ DEMO TABS ═══ */
+      window.selectDemoTab = function (target) {
+        const tab = document.querySelector(`.demo-tab[data-tab="${target}"]`);
+        if (!tab) return;
+        document.querySelectorAll('.demo-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.demo-panel').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.querySelector(`.demo-panel[data-panel="${target}"]`);
+        if (panel) {
+          panel.classList.add('active');
+          panel.querySelectorAll('.mock-bars > div').forEach((bar, i) => {
+            bar.style.animation = 'none';
+            setTimeout(() => {
+              bar.style.animation = `barGrow 1.2s cubic-bezier(0.32,0.72,0,1) ${i * 0.1}s both`;
+            }, 20);
+          });
+        }
+      };
+
       document.querySelectorAll('.demo-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = tab.dataset.tab;
-          document.querySelectorAll('.demo-tab').forEach((t) => t.classList.remove('active'));
-          document.querySelectorAll('.demo-panel').forEach((p) => p.classList.remove('active'));
-          tab.classList.add('active');
-          const panel = document.querySelector(`.demo-panel[data-panel="${target}"]`);
-          if (panel) {
-            panel.classList.add('active');
-            panel.querySelectorAll('.mock-bars > div').forEach((bar, i) => {
-              bar.style.animation = 'none';
-              setTimeout(() => {
-                bar.style.animation = `barGrow 1.2s cubic-bezier(0.32,0.72,0,1) ${i * 0.1}s both`;
-              }, 20);
-            });
-          }
-        });
+        tab.addEventListener('click', () => window.selectDemoTab(tab.dataset.tab));
       });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialTab = urlParams.get('tab');
+      if (initialTab) {
+        window.selectDemoTab(initialTab);
+      }
 
       /* ═══ DEMO TIMER ═══ */
       let demoTimerSeconds = 47 * 60 + 23;
