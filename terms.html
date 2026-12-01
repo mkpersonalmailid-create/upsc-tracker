@@ -590,6 +590,7 @@
         box-shadow: 0 14px 40px rgba(236, 72, 153, 0.6);
       }
     </style>
+      <link rel="stylesheet" href="/CSS/website-theme.css" />
   </head>
   <body>
     <div class="read-progress" id="readProgress"></div>
@@ -608,6 +609,7 @@
             <a href="/#pricing">Pricing</a>
             <a href="/blog/">Blog</a>
             <a href="/#faq">FAQ</a>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
             <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
           </div>
         </div>
@@ -920,5 +922,6 @@
       );
       document.querySelectorAll('.section').forEach((el) => observer.observe(el));
     </script>
+      <script src="/JS/website-theme.js"></script>
   </body>
 </html>
