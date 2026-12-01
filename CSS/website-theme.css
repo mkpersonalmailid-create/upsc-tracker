@@ -8,10 +8,26 @@
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .nav-links {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.nav-links a:first-child {
+  margin-left: auto;
+}
+
+.nav-links .theme-toggle {
+  margin-left: auto;
 }
 
 .nav-links a:not(.nav-cta) {
