@@ -2474,7 +2474,7 @@
         }
       }
     </style>
-      <link rel="stylesheet" href="/CSS/website-theme.css" />
+    <link rel="stylesheet" href="/CSS/website-theme.css" />
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -2502,18 +2502,84 @@
             <div class="nav-dropdown">
               <button type="button" class="nav-dropdown-trigger">Features ▾</button>
               <div class="nav-dropdown-menu">
-                <a href="/?tab=home#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('home');}"><strong>Home Command Center</strong><span>Quick-start timer, partner &amp; prep overview</span></a>
-                <a href="/?tab=study#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('study');}"><strong>Study Timer &amp; PiP</strong><span>Stopwatch, Countdown, Pomodoro &amp; Goal Study</span></a>
-                <a href="/?tab=dashboard#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('dashboard');}"><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a>
-                <a href="/?tab=calendar#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('calendar');}"><strong>Study Calendar</strong><span>Month/Week views &amp; subject filters</span></a>
-                <a href="/?tab=analytics#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('analytics');}"><strong>Deep Work Analytics</strong><span>Rolling average, Time-of-Day &amp; session buckets</span></a>
-                <a href="/?tab=partner#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('partner');}"><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a>
-                <a href="/?tab=insights#preview" onclick="if(window.selectDemoTab){window.selectDemoTab('insights');}"><strong>Smart Insights</strong><span>Personalized streak &amp; weak-subject alerts</span></a>
-                <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong><span>UPSC Syllabus, GoalMax Revision, Planner &amp; PYQs</span></a>
+                <a
+                  href="/?tab=home#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('home');
+                    }
+                  "
+                  ><strong>Home Command Center</strong><span>Quick-start timer, partner &amp; prep overview</span></a
+                >
+                <a
+                  href="/?tab=study#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('study');
+                    }
+                  "
+                  ><strong>Study Timer &amp; PiP</strong><span>Stopwatch, Countdown, Pomodoro &amp; Goal Study</span></a
+                >
+                <a
+                  href="/?tab=dashboard#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('dashboard');
+                    }
+                  "
+                  ><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a
+                >
+                <a
+                  href="/?tab=calendar#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('calendar');
+                    }
+                  "
+                  ><strong>Study Calendar</strong><span>Month/Week views &amp; subject filters</span></a
+                >
+                <a
+                  href="/?tab=analytics#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('analytics');
+                    }
+                  "
+                  ><strong>Deep Work Analytics</strong
+                  ><span>Rolling average, Time-of-Day &amp; session buckets</span></a
+                >
+                <a
+                  href="/?tab=partner#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('partner');
+                    }
+                  "
+                  ><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a
+                >
+                <a
+                  href="/?tab=insights#preview"
+                  onclick="
+                    if (window.selectDemoTab) {
+                      window.selectDemoTab('insights');
+                    }
+                  "
+                  ><strong>Smart Insights</strong><span>Personalized streak &amp; weak-subject alerts</span></a
+                >
+                <a href="/#features"
+                  ><strong>Syllabus, Revision &amp; Tests</strong
+                  ><span>UPSC Syllabus, GoalMax Revision, Planner &amp; PYQs</span></a
+                >
               </div>
             </div>
             <a href="/#faq">FAQ</a>
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
+            <button
+              type="button"
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle light/dark theme"
+              title="Toggle theme"
+            ></button>
             <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
           </div>
         </div>
@@ -2918,14 +2984,18 @@
           <div class="demo-dots"><span></span><span></span><span></span></div>
           <div class="demo-body">
             <!-- STUDY -->
-                        <div class="demo-panel active" data-panel="home">
+            <div class="demo-panel active" data-panel="home">
               <div class="mock-window">
                 <div class="mock-titlebar">
                   <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-                  <span class="mock-title">Home — Command Center</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Home.png" alt="Home — Command Center" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Home.png"
+                    alt="Home — Command Center"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2933,10 +3003,14 @@
               <div class="mock-window">
                 <div class="mock-titlebar">
                   <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-                  <span class="mock-title">Study — 4-Mode Focus Timer & PiP</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Study.png" alt="Study — 4-Mode Focus Timer & PiP" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Study.png"
+                    alt="Study — 4-Mode Focus Timer & PiP"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2947,7 +3021,12 @@
                   <span class="mock-title">Dashboard — Live Prep Overview</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Dashboard.png" alt="Dashboard — Live Prep Overview" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Dashboard.png"
+                    alt="Dashboard — Live Prep Overview"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2958,7 +3037,12 @@
                   <span class="mock-title">Calendar — Month & Week Schedule</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Calender.png" alt="Calendar — Month & Week Schedule" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Calender.png"
+                    alt="Calendar — Month & Week Schedule"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2969,7 +3053,12 @@
                   <span class="mock-title">Analytics — Deep Work & Trends</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Analytics.png" alt="Analytics — Deep Work & Trends" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Analytics.png"
+                    alt="Analytics — Deep Work & Trends"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2980,7 +3069,12 @@
                   <span class="mock-title">Study With Partner — Accountability</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/studywithpartner.png" alt="Study With Partner — Accountability" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/studywithpartner.png"
+                    alt="Study With Partner — Accountability"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -2991,7 +3085,12 @@
                   <span class="mock-title">Insights — Smart Prep Feedback</span>
                 </div>
                 <div style="padding: 12px; background: #0a0612">
-                  <img src="/Insight.png" alt="Insights — Smart Prep Feedback" decoding="async" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+                  <img
+                    src="/Insight.png"
+                    alt="Insights — Smart Prep Feedback"
+                    decoding="async"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block"
+                  />
                 </div>
               </div>
             </div>
@@ -3036,41 +3135,121 @@
           <h2>Everything in <span class="grad">One Place</span></h2>
           <p>Every tool is purpose-built for UPSC CSE &amp; State PCS aspirants — zero clutter, maximum consistency.</p>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">🤝</div>
-            <h3 style="font-size: 1.1rem; color: var(--text)">Study with Partner <span class="nav-badge-new">NEW</span></h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Match with serious aspirants sharing your exact Optional Subject and Target Year. Compare daily hours, streaks, and stay accountable together.</p>
+            <h3 style="font-size: 1.1rem; color: var(--text)">
+              Study with Partner <span class="nav-badge-new">NEW</span>
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Match with serious aspirants sharing your exact Optional Subject and Target Year. Compare daily hours,
+              streaks, and stay accountable together.
+            </p>
           </div>
 
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">⏱️</div>
             <h3 style="font-size: 1.1rem; color: var(--text)">4-Mode Study Timer &amp; PiP</h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Track net-effective hours with Stopwatch, Countdown, Pomodoro, and Goal Study modes — plus a floating Picture-in-Picture timer while reading PDFs.</p>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Track net-effective hours with Stopwatch, Countdown, Pomodoro, and Goal Study modes — plus a floating
+              Picture-in-Picture timer while reading PDFs.
+            </p>
           </div>
 
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">📖</div>
             <h3 style="font-size: 1.1rem; color: var(--text)">Pre-Integrated UPSC Syllabus</h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Complete Prelims, CSAT, and Mains GS I–IV mapped out of the box. Cycle topics from Not Started → Learning → Completed → Rev 1, 2, 3.</p>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Complete Prelims, CSAT, and Mains GS I–IV mapped out of the box. Cycle topics from Not Started → Learning
+              → Completed → Rev 1, 2, 3.
+            </p>
           </div>
 
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">🔁</div>
             <h3 style="font-size: 1.1rem; color: var(--text)">GoalMax Smart Revision</h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Automated spaced-repetition engine that schedules your 1st, 2nd, and 3rd+ revisions and flags overdue topics before they slip from memory.</p>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Automated spaced-repetition engine that schedules your 1st, 2nd, and 3rd+ revisions and flags overdue
+              topics before they slip from memory.
+            </p>
           </div>
 
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">📈</div>
             <h3 style="font-size: 1.1rem; color: var(--text)">Deep Work &amp; PYQ Analytics</h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Spot your peak productivity hours, 30-day rolling averages, 2+ hour Deep Work buckets, and subject-wise Mock Test / PYQ accuracy trends.</p>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Spot your peak productivity hours, 30-day rolling averages, 2+ hour Deep Work buckets, and subject-wise
+              Mock Test / PYQ accuracy trends.
+            </p>
           </div>
 
-          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+          <div
+            style="
+              background: var(--card);
+              border: 1px solid var(--border);
+              border-radius: 18px;
+              padding: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
             <div style="font-size: 1.4rem">🗓️</div>
             <h3 style="font-size: 1.1rem; color: var(--text)">Planner, Goals &amp; Short Notes</h3>
-            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">Time-block your 7-day study schedule, hit daily/weekly hour targets, and pin high-yield Short Notes with links to Drive, Sheets, or YouTube.</p>
+            <p style="font-size: 0.9rem; color: var(--text-2); line-height: 1.55">
+              Time-block your 7-day study schedule, hit daily/weekly hour targets, and pin high-yield Short Notes with
+              links to Drive, Sheets, or YouTube.
+            </p>
           </div>
         </div>
       </div>
@@ -3095,14 +3274,7 @@
             margin-top: 32px;
           "
         >
-          <div
-            style="
-              background: var(--card);
-              border: 1px solid var(--border);
-              border-radius: 20px;
-              padding: 32px;
-            "
-          >
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px">
               <span
                 style="
@@ -3122,7 +3294,9 @@
             <h3 style="font-size: 1.35rem; margin-bottom: 12px; color: var(--text)">Core Study System</h3>
             <ul style="list-style: none; display: grid; gap: 12px; color: var(--text-2); font-size: 0.95rem">
               <li>✓ <strong>4-Mode Study Timer:</strong> Stopwatch, Countdown, Pomodoro &amp; Goal Study + PiP mode</li>
-              <li>✓ <strong>Live Dashboard:</strong> Exam countdown, daily/weekly/monthly hours &amp; streak tracking</li>
+              <li>
+                ✓ <strong>Live Dashboard:</strong> Exam countdown, daily/weekly/monthly hours &amp; streak tracking
+              </li>
               <li>✓ <strong>Pre-integrated UPSC Syllabus:</strong> Prelims, CSAT &amp; Mains with status badges</li>
               <li>✓ <strong>Custom Subjects:</strong> Add State PCS or optional subjects anytime</li>
               <li>✓ <strong>Daily &amp; Weekly Goals:</strong> Set target hours and track completion</li>
@@ -3174,12 +3348,19 @@
             </div>
             <h3 style="font-size: 1.35rem; margin-bottom: 12px; color: var(--text)">Accountability &amp; Analytics</h3>
             <ul style="list-style: none; display: grid; gap: 12px; color: var(--text-2); font-size: 0.95rem">
-              <li>✦ <strong>Study With Partner:</strong> Match by Optional Subject &amp; Target Year, chat &amp; stay consistent</li>
-              <li>✦ <strong>GoalMax Revision Cycle:</strong> Automated spaced-repetition schedule (Rev 1, Rev 2, Rev 3)</li>
+              <li>
+                ✦ <strong>Study With Partner:</strong> Match by Optional Subject &amp; Target Year, chat &amp; stay
+                consistent
+              </li>
+              <li>
+                ✦ <strong>GoalMax Revision Cycle:</strong> Automated spaced-repetition schedule (Rev 1, Rev 2, Rev 3)
+              </li>
               <li>✦ <strong>Deep Work Analytics:</strong> Rolling average, Time-of-Day &amp; session-length buckets</li>
               <li>✦ <strong>Study Calendar &amp; Planner:</strong> Month/Week views &amp; time-blocked daily plans</li>
               <li>✦ <strong>Short Notes Library:</strong> Pin quick notes &amp; link Drive, Sheets, or YouTube</li>
-              <li>✦ <strong>Tests &amp; PYQ Tracker:</strong> Log mocks, track accuracy % &amp; subject-wise insights</li>
+              <li>
+                ✦ <strong>Tests &amp; PYQ Tracker:</strong> Log mocks, track accuracy % &amp; subject-wise insights
+              </li>
             </ul>
             <a
               href="#pricing"
@@ -4049,6 +4230,6 @@
         });
       }
     </script>
-      <script src="/JS/website-theme.js"></script>
+    <script src="/JS/website-theme.js"></script>
   </body>
 </html>
