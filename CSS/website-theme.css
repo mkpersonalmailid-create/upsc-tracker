@@ -49,6 +49,109 @@
   color: var(--purple, #a855f7);
 }
 
+.nav-badge-new {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  border-radius: 999px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+/* Features Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text, #ffffff);
+}
+
+html[data-theme='light'] .nav-dropdown-trigger:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 300px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--card, #141024);
+  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 999;
+  display: grid;
+  gap: 2px;
+}
+
+html[data-theme='light'] .nav-dropdown-menu {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  padding: 8px 12px !important;
+  border-radius: 9px !important;
+  text-decoration: none;
+}
+
+.nav-dropdown-menu a strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text, #ffffff);
+}
+
+.nav-dropdown-menu a span {
+  font-size: 0.74rem;
+  color: var(--text-2, #a99bc7);
+}
+
 .nav-cta {
   background: #ffffff !important;
   color: #08040f !important;
