@@ -436,13 +436,15 @@ const NAVBAR_HTML = `<nav class="navbar" id="navbar">
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Features <span class="nav-badge-new">NEW</span> ▾</button>
           <div class="nav-dropdown-menu">
-            <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong></a>
-            <a href="/?tab=calendar#preview"><strong>Study Calendar</strong></a>
-            <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong></a>
-            <a href="/#partner"><strong>Study With Partner <span class="nav-badge-new">NEW</span></strong></a>
-            <a href="/?tab=insights#preview"><strong>Smart Insights</strong></a>
-            <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong></a>
-          </div>
+                <a href="/?tab=home#preview"><strong>Home Command Center</strong></a>
+                <a href="/?tab=study#preview"><strong>Study Timer &amp; PiP</strong></a>
+                <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong></a>
+                <a href="/?tab=calendar#preview"><strong>Study Calendar</strong></a>
+                <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong></a>
+                <a href="/#partner"><strong>Study With Partner <span class="nav-badge-new">NEW</span></strong></a>
+                <a href="/?tab=insights#preview"><strong>Smart Insights</strong></a>
+                <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong></a>
+              </div>
         </div>
         <a href="/#faq">FAQ</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
