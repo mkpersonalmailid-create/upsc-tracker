@@ -187,6 +187,29 @@ footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(
     .wrap,.container,main{padding-left:16px!important;padding-right:16px!important}
   }
 </style>
+
+<style id="mobile-v2-polish">
+  @media(max-width:960px){
+    .nav-links .theme-toggle{display:none!important}
+  }
+  @media(max-width:768px){
+    .demo-frame,.mock-frame,.preview-frame,.browser-frame,.demo-screen,.mock-window{height:auto!important;min-height:0!important}
+    .demo-frame img,.mock-frame img,.preview-frame img,.browser-frame img,.demo-screen img,.mock-window img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+    .feat-grid,.features-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding-bottom:10px!important;-webkit-overflow-scrolling:touch}
+    .feat-grid>*,.features-grid>*{flex:0 0 82%!important;scroll-snap-align:start!important}
+    .pricing-grid,.plans-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:16px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
+    .pricing-grid>*,.plans-grid>*{flex:0 0 85%!important;scroll-snap-align:center!important}
+  }
+  @media(max-width:640px){
+    .footer-grid{grid-template-columns:repeat(3,1fr)!important;gap:24px 12px!important;text-align:left!important}
+    .footer-brand{grid-column:1/-1!important;text-align:center!important}
+    .footer-brand img{margin-left:auto!important;margin-right:auto!important}
+    .footer-brand p{max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+    .footer-social{justify-content:center!important}
+  }
+  .drawer-theme-btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:rgba(168,85,247,0.1);color:var(--text,#fff);font-size:0.92rem;font-weight:600;cursor:pointer;font-family:inherit}
+  html[data-theme="light"] .drawer-theme-btn{color:#0f172a;border-color:rgba(15,23,42,0.14);background:rgba(15,23,42,0.04)}
+</style>
 </head>
 <body>
 
@@ -426,6 +449,7 @@ document.querySelectorAll('.faq-item').forEach(item => {
   <a href="/#faq">FAQ</a>
   <a href="/about.html">About</a>
   <a href="/contact.html">Contact</a>
+  <button type="button" class="drawer-theme-btn" id="drawerThemeBtn"><span>🌓 Switch Theme</span><span id="drawerThemeLabel" style="font-size:0.8rem;opacity:0.8;">Dark</span></button>
   <a href="/auth.html" style="margin-top:12px;justify-content:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff!important;">LOGIN / SIGN UP →</a>
 </aside>
 <script>
