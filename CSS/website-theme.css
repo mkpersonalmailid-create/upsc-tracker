@@ -1,0 +1,345 @@
+/* ═══════════ WEBSITE LIGHT / DARK THEME & NAVBAR REDESIGN ═══════════ */
+
+/* ── Modern Glassmorphic Navbar (Both Themes) ── */
+.navbar {
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-links {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a:first-child {
+  margin-left: auto;
+}
+
+.nav-links .theme-toggle {
+  margin-left: auto;
+}
+
+.nav-links a:not(.nav-cta) {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-links a:not(.nav-cta):hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text, #ffffff);
+}
+
+.nav-links a:not(.nav-cta).active {
+  background: rgba(168, 85, 247, 0.14);
+  color: var(--purple, #a855f7);
+}
+
+.nav-badge-new {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  border-radius: 999px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+/* Features Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text, #ffffff);
+}
+
+html[data-theme='light'] .nav-dropdown-trigger:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 300px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--card, #141024);
+  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 999;
+  display: grid;
+  gap: 2px;
+}
+
+html[data-theme='light'] .nav-dropdown-menu {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-menu a {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  padding: 8px 12px !important;
+  border-radius: 9px !important;
+  text-decoration: none;
+}
+
+.nav-dropdown-menu a strong {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text, #ffffff);
+}
+
+.nav-dropdown-menu a span {
+  font-size: 0.74rem;
+  color: var(--text-2, #a99bc7);
+}
+
+.nav-cta {
+  background: #ffffff !important;
+  color: #08040f !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease !important;
+  margin-left: 6px;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18) !important;
+  opacity: 0.95;
+}
+
+/* Theme Toggle Switch */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.22);
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+  flex-shrink: 0;
+  padding: 0;
+  margin-left: 6px;
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transform: translate(0, -50%);
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.theme-toggle::before {
+  content: 'Change theme';
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-2, #a99bc7);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  border-color: var(--purple, #a855f7);
+}
+
+/* Tighten section spacing */
+.section,
+.demo-section {
+  padding: 64px 0 !important;
+}
+
+.section-head {
+  margin-bottom: 32px !important;
+}
+
+html[data-theme='light'] .theme-toggle {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+html[data-theme='light'] .theme-toggle::after {
+  transform: translate(20px, -50%);
+  background: #0f172a;
+}
+
+/* ── Light Mode Variables & Overrides ── */
+html[data-theme='light'] {
+  --bg: #f8fafc;
+  --bg-2: #f1f5f9;
+  --card: #ffffff;
+  --card-2: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-2: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme='light'] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme='light'] .navbar {
+  background: rgba(248, 250, 252, 0.85);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme='light'] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme='light'] .nav-links a:not(.nav-cta):hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+html[data-theme='light'] .nav-cta {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15) !important;
+}
+
+html[data-theme='light'] .nav-cta:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22) !important;
+}
+
+html[data-theme='light'] .theme-toggle {
+  background: #ffffff;
+  border-color: var(--border-2);
+  color: #0f172a;
+}
+
+/* Fix Quote Banner in Light Mode */
+html[data-theme='light'] .quote-section {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.06)) !important;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme='light'] .quote-text {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background: none !important;
+}
+
+html[data-theme='light'] .quote-author {
+  color: #b45309 !important;
+}
+
+/* Fix Hero Download Buttons in Light Mode */
+html[data-theme='light'] .hero a[style*='background'] {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme='light'] .hero a[style*='background'] span:first-of-type {
+  color: #0f172a !important;
+}
+
+/* Fix Footer in Light Mode & Layout */
+.footer-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+html[data-theme='light'] footer {
+  background: var(--bg-2);
+  border-top-color: var(--border);
+}
+
+html[data-theme='light'] .footer-social a {
+  background: #ffffff;
+  border-color: var(--border-2);
+  color: var(--text-2);
+}
+
+html[data-theme='light'] .footer-social a:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
