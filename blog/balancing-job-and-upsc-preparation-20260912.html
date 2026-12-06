@@ -610,7 +610,7 @@
     <nav class="navbar" id="navbar">
   <div class="nav-wrap">
     <div class="nav-inner">
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.add('open');if(b)b.classList.add('open');document.body.style.overflow='hidden';">☰</button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d&&b){var o=d.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}">☰</button>
           <a href="/" class="nav-logo">
         <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
         <span>UPSC Study Tracker</span>
