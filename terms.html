@@ -591,7 +591,10 @@
       }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .legal-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .legal-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      @media (min-width: 960px) { .toc { position: sticky; top: 86px; z-index: 10; backdrop-filter: blur(12px); } }
+      .addon-note { margin: 16px 0; padding: 16px 20px; border-radius: 14px; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.25); font-size: 0.92rem; line-height: 1.6; }
+      html[data-theme='light'] .addon-note { background: rgba(124, 58, 237, 0.08); border-color: rgba(124, 58, 237, 0.22); color: #0f172a !important; }
       .hero { padding: 96px 0 24px !important; }
       .legal-sec, .sec, .card, .tldr, .toc { margin: 14px auto !important; padding: 20px 24px !important; max-width: 100% !important; }
       @media (max-width: 640px) { .wrap, .container, .page-wrap, .legal-wrap, .content, .main, .nav-wrap { padding: 0 16px !important; } .hero { padding: 88px 0 18px !important; } .legal-sec, .sec, .card, .tldr, .toc { padding: 16px !important; margin: 12px auto !important; } }
@@ -610,7 +613,10 @@
       html[data-theme='light'] p, html[data-theme='light'] li, html[data-theme='light'] .footer-brand p, html[data-theme='light'] .footer-col a, html[data-theme='light'] .footer-bottom { color: #334155 !important; }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .legal-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .legal-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      @media (min-width: 960px) { .toc { position: sticky; top: 86px; z-index: 10; backdrop-filter: blur(12px); } }
+      .addon-note { margin: 16px 0; padding: 16px 20px; border-radius: 14px; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.25); font-size: 0.92rem; line-height: 1.6; }
+      html[data-theme='light'] .addon-note { background: rgba(124, 58, 237, 0.08); border-color: rgba(124, 58, 237, 0.22); color: #0f172a !important; }
       .hero { padding: 96px 0 24px !important; }
       .legal-sec, .sec, .card, .tldr, .toc { margin: 14px auto !important; padding: 20px 24px !important; max-width: 100% !important; }
       @media (max-width: 640px) { .wrap, .container, .page-wrap, .legal-wrap, .content, .main, .nav-wrap { padding: 0 16px !important; } .hero { padding: 88px 0 18px !important; } .legal-sec, .sec, .card, .tldr, .toc { padding: 16px !important; margin: 12px auto !important; } }
@@ -664,6 +670,9 @@
     </header>
 
     <main>
+      <div class="addon-note">
+        <strong>Study With Partner Fair-Use Note:</strong> Keep partner matching respectful and focused on UPSC preparation — zero spam or harassment. Pro plans can be cancelled anytime without hidden lock-in.
+      </div>
       <a href="/" class="back">← Back to Home</a>
 
       <div class="callout">

@@ -599,7 +599,12 @@
       }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .contact-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .contact-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+      .addon-card { padding: 18px 20px; border-radius: 16px; background: var(--card, rgba(255,255,255,0.04)); border: 1px solid var(--border, rgba(255,255,255,0.08)); }
+      .addon-card h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; }
+      .addon-card p { font-size: 0.86rem; line-height: 1.5; margin: 0; }
+      html[data-theme='light'] .addon-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.1); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
       .hero { padding: 96px 0 28px !important; }
       .contact-grid, .cards-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; gap: 18px !important; margin: 18px 0 !important; }
       .contact-card, .sec { margin: 18px auto !important; padding: 24px 28px !important; max-width: 100% !important; }
@@ -619,7 +624,12 @@
       html[data-theme='light'] p, html[data-theme='light'] li, html[data-theme='light'] .footer-brand p, html[data-theme='light'] .footer-col a, html[data-theme='light'] .footer-bottom { color: #334155 !important; }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .contact-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .contact-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+      .addon-card { padding: 18px 20px; border-radius: 16px; background: var(--card, rgba(255,255,255,0.04)); border: 1px solid var(--border, rgba(255,255,255,0.08)); }
+      .addon-card h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; }
+      .addon-card p { font-size: 0.86rem; line-height: 1.5; margin: 0; }
+      html[data-theme='light'] .addon-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.1); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
       .hero { padding: 96px 0 28px !important; }
       .contact-grid, .cards-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; gap: 18px !important; margin: 18px 0 !important; }
       .contact-card, .sec { margin: 18px auto !important; padding: 24px 28px !important; max-width: 100% !important; }
@@ -668,6 +678,24 @@
     </header>
 
     <main>
+      <div class="addon-grid">
+        <div class="addon-card">
+          <h4>🐛 Bug Report</h4>
+          <p>Found a glitch in timer, sync, or syllabus? Share your device &amp; browser.</p>
+        </div>
+        <div class="addon-card">
+          <h4>🤝 Study Partner Help</h4>
+          <p>Need help with Optional/Attempt Year matching or reporting spam?</p>
+        </div>
+        <div class="addon-card">
+          <h4>💳 Pro Plan &amp; Billing</h4>
+          <p>Razorpay order IDs, upgrades, or instant cancellation questions.</p>
+        </div>
+        <div class="addon-card">
+          <h4>💡 Feature Request</h4>
+          <p>Want a new PYQ filter or revision tool? We ship aspirant ideas fast.</p>
+        </div>
+      </div>
       <a href="/" class="back">← Back to Home</a>
 
       <!-- MAIN ADMIN CONTACT -->

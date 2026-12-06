@@ -587,7 +587,13 @@
       }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      section, .section { padding: 24px 0 !important; margin: 0 !important; }
+      .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+      .addon-card { padding: 18px 20px; border-radius: 16px; background: var(--card, rgba(255,255,255,0.04)); border: 1px solid var(--border, rgba(255,255,255,0.08)); }
+      .addon-card h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+      .addon-card p { font-size: 0.88rem; line-height: 1.5; margin: 0; }
+      html[data-theme='light'] .addon-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.1); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
       .hero { padding: 96px 0 28px !important; }
       .mission, .story-card, .backstory, .sec { margin: 18px auto !important; padding: 24px 28px !important; max-width: 100% !important; }
       .feat-grid, .values-grid, .stats-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 18px !important; margin: 18px 0 !important; }
@@ -622,7 +628,13 @@
       .footer-bottom { padding-top: 36px; border-top: 1px solid var(--border); text-align: center; color: var(--text-3); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
       .nav-wrap { max-width: 1400px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
       .nav-links a, .nav-dropdown-trigger, .nav-cta { white-space: nowrap !important; }
-      .wrap, .container, .page-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px !important; }
+      main, .wrap, .container, .page-wrap, .content, .main { max-width: 1200px !important; width: 100% !important; margin: 0 auto !important; padding: 0 24px 48px !important; }
+      section, .section { padding: 24px 0 !important; margin: 0 !important; }
+      .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+      .addon-card { padding: 18px 20px; border-radius: 16px; background: var(--card, rgba(255,255,255,0.04)); border: 1px solid var(--border, rgba(255,255,255,0.08)); }
+      .addon-card h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+      .addon-card p { font-size: 0.88rem; line-height: 1.5; margin: 0; }
+      html[data-theme='light'] .addon-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.1); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
       .hero { padding: 96px 0 28px !important; }
       .mission, .story-card, .backstory, .sec { margin: 18px auto !important; padding: 24px 28px !important; max-width: 100% !important; }
       .feat-grid, .values-grid, .stats-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 18px !important; margin: 18px 0 !important; }
@@ -676,6 +688,37 @@
     </header>
 
     <main>
+      <div class="emotional-note">
+        "Every 5 AM alarm, every silent library hour, every moment you doubted yourself yet opened Laxmikanth one more time — we built UPSC Study Tracker for those quiet battles nobody else sees."
+      </div>
+      <div class="addon-grid">
+        <div class="addon-card">
+          <h4>500+ Serious Aspirants</h4>
+          <p>Tracking daily hours, syllabus coverage, and revisions without distractions.</p>
+        </div>
+        <div class="addon-card">
+          <h4>100% Free Core</h4>
+          <p>Timer, syllabus tracker, and GoalMax revisions free for every aspirant.</p>
+        </div>
+        <div class="addon-card">
+          <h4>Study With Partner</h4>
+          <p>Match by Optional Subject &amp; Attempt Year to stay accountable daily.</p>
+        </div>
+      </div>
+      <div class="addon-grid">
+        <div class="addon-card">
+          <h4>🎯 Prelims Stage</h4>
+          <p>PYQ analytics, daily MCQ targets, and subject-wise revision cycles.</p>
+        </div>
+        <div class="addon-card">
+          <h4>✍️ Mains Stage</h4>
+          <p>GS I–IV &amp; Essay tracking with deep-work session logs.</p>
+        </div>
+        <div class="addon-card">
+          <h4>🎙️ Optional &amp; Interview</h4>
+          <p>Dedicated optional subject hours and DAF/current-affairs prep logs.</p>
+        </div>
+      </div>
       <a href="/" class="back">← Back to Home</a>
 
       <section class="section">
