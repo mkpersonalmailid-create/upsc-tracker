@@ -428,11 +428,24 @@ const NAVBAR_HTML = `<nav class="navbar" id="navbar">
         <span>UPSC Study Tracker</span>
       </a>
       <div class="nav-links">
-        <a href="/#features">Features</a>
+        <a href="/">Home</a>
+        <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
         <a href="/#how">How it works</a>
         <a href="/#pricing">Pricing</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/" class="active">Blog</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Features ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a>
+            <a href="/?tab=calendar#preview"><strong>Study Calendar</strong><span>Month/Week views &amp; subject filters</span></a>
+            <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong><span>Rolling average, Time-of-Day &amp; session buckets</span></a>
+            <a href="/?tab=partner#preview"><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a>
+            <a href="/?tab=insights#preview"><strong>Smart Insights</strong><span>Personalized streak &amp; weak-subject alerts</span></a>
+            <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong><span>UPSC Syllabus, GoalMax Revision, Planner &amp; PYQs</span></a>
+          </div>
+        </div>
         <a href="/#faq">FAQ</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
         <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
       </div>
     </div>
@@ -559,7 +572,13 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg)
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(168,85,247,.12),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.10),transparent 45%)}
 a{color:var(--purple);text-decoration:none;font-weight:600}
 a:hover{color:var(--pink);text-decoration:underline}
-.container{max-width:780px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.container{max-width:1180px;width:100%;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+@media(max-width:640px){.container{padding:0 16px}}
+.theme-toggle::before{content:'Dark Theme'!important;color:var(--text-2,#a99bc7)}
+html[data-theme='light'] .theme-toggle::before{content:'Light Theme'!important;color:#475569}
+html[data-theme='light']{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
+html[data-theme='light'] .nav-logo,html[data-theme='light'] .nav-links a:not(.nav-cta),html[data-theme='light'] .nav-dropdown-trigger,html[data-theme='light'] h1,html[data-theme='light'] h2,html[data-theme='light'] h3,html[data-theme='light'] h4,html[data-theme='light'] strong,html[data-theme='light'] b{color:#0f172a!important}
+html[data-theme='light'] p,html[data-theme='light'] li,html[data-theme='light'] .footer-brand p,html[data-theme='light'] .footer-col a,html[data-theme='light'] .footer-bottom{color:#334155!important}
 
 /* ═══ UNIFIED NAVBAR ═══ */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(8,4,15,.5);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid transparent;transition:all .4s cubic-bezier(0.32,0.72,0,1)}

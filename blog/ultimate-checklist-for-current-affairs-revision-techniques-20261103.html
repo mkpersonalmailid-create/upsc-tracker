@@ -143,6 +143,16 @@ footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(
   .read-next{padding:18px}
 }
 </style>
+<link rel="stylesheet" href="/CSS/website-theme.css" />
+<style>
+  .container{max-width:1180px!important;width:100%!important;padding:0 24px!important}
+  @media(max-width:640px){.container{padding:0 16px!important}}
+  .theme-toggle::before{content:"Dark Theme"!important;color:var(--text-2,#a99bc7)}
+  html[data-theme="light"] .theme-toggle::before{content:"Light Theme"!important;color:#475569}
+  html[data-theme="light"]{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
+  html[data-theme="light"] .nav-logo,html[data-theme="light"] .nav-links a:not(.nav-cta),html[data-theme="light"] .nav-dropdown-trigger,html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] strong,html[data-theme="light"] b{color:#0f172a!important}
+  html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .footer-brand p,html[data-theme="light"] .footer-col a,html[data-theme="light"] .footer-bottom{color:#334155!important}
+</style>
 </head>
 <body>
 
@@ -154,11 +164,24 @@ footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(
         <span>UPSC Study Tracker</span>
       </a>
       <div class="nav-links">
-        <a href="/#features">Features</a>
+        <a href="/">Home</a>
+        <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
         <a href="/#how">How it works</a>
         <a href="/#pricing">Pricing</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/" class="active">Blog</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Features ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong><span>Exam countdown, streaks &amp; daily/monthly hours</span></a>
+            <a href="/?tab=calendar#preview"><strong>Study Calendar</strong><span>Month/Week views &amp; subject filters</span></a>
+            <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong><span>Rolling average, Time-of-Day &amp; session buckets</span></a>
+            <a href="/?tab=partner#preview"><strong>Study With Partner</strong><span>Match by Optional Subject &amp; Target Year</span></a>
+            <a href="/?tab=insights#preview"><strong>Smart Insights</strong><span>Personalized streak &amp; weak-subject alerts</span></a>
+            <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong><span>UPSC Syllabus, GoalMax Revision, Planner &amp; PYQs</span></a>
+          </div>
+        </div>
         <a href="/#faq">FAQ</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"></button>
         <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
       </div>
     </div>
@@ -316,5 +339,6 @@ document.querySelectorAll('.faq-item').forEach(item => {
 })();
 </script>
 
+<script src="/JS/website-theme.js"></script>
 </body>
 </html>
