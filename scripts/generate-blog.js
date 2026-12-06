@@ -574,7 +574,7 @@ a{color:var(--purple);text-decoration:none;font-weight:600}
 a:hover{color:var(--pink);text-decoration:underline}
 .container{max-width:1180px;width:100%;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 @media(max-width:640px){.container{padding:0 16px}}
-.theme-toggle{margin-right:14px!important}
+.theme-toggle{margin-left:20px!important;margin-right:26px!important}
   .theme-toggle::before{content:'Dark Theme'!important;color:var(--text-2,#a99bc7)}
 html[data-theme='light'] .theme-toggle::before{content:'Light Theme'!important;color:#475569}
 html[data-theme='light']{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
