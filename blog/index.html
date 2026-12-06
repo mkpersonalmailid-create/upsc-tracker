@@ -550,6 +550,12 @@
           text-align: center;
         }
       }
+      .blog-search-wrap{max-width:560px;margin:24px auto 0;position:relative}
+      .blog-search-input{width:100%;padding:14px 20px 14px 46px;border-radius:14px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:var(--card,rgba(20,16,36,0.85));color:var(--text,#fff);font-size:0.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+      .blog-search-input:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,0.2)}
+      .blog-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:0.65;pointer-events:none;font-size:1rem}
+      html[data-theme='light'] .blog-search-input{background:#ffffff;border-color:rgba(15,23,42,0.16);color:#0f172a;box-shadow:0 4px 16px rgba(15,23,42,0.05)}
+      html[data-theme='light'] .blog-search-input::placeholder{color:#64748b}
     </style>
       <link rel="stylesheet" href="/CSS/website-theme.css" />
     <style>
@@ -563,6 +569,12 @@
       html[data-theme='light'] .nav-logo, html[data-theme='light'] .nav-links a:not(.nav-cta), html[data-theme='light'] .nav-dropdown-trigger, html[data-theme='light'] h1, html[data-theme='light'] h2, html[data-theme='light'] h3, html[data-theme='light'] h4, html[data-theme='light'] strong, html[data-theme='light'] b, html[data-theme='light'] .post-title, html[data-theme='light'] .posts-title, html[data-theme='light'] .blog-card h2, html[data-theme='light'] .blog-card h3 { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
       html[data-theme='light'] .grad, html[data-theme='light'] h1 .grad, html[data-theme='light'] h2 .grad { background: linear-gradient(135deg, #7c3aed, #db2777) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
       html[data-theme='light'] p, html[data-theme='light'] li, html[data-theme='light'] .post-excerpt, html[data-theme='light'] .post-meta, html[data-theme='light'] .post-date, html[data-theme='light'] .posts-count, html[data-theme='light'] .hero-stat, html[data-theme='light'] .blog-card p, html[data-theme='light'] .footer-brand p, html[data-theme='light'] .footer-col a, html[data-theme='light'] .footer-bottom { color: #334155 !important; }
+      .blog-search-wrap{max-width:560px;margin:24px auto 0;position:relative}
+      .blog-search-input{width:100%;padding:14px 20px 14px 46px;border-radius:14px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:var(--card,rgba(20,16,36,0.85));color:var(--text,#fff);font-size:0.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+      .blog-search-input:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,0.2)}
+      .blog-search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:0.65;pointer-events:none;font-size:1rem}
+      html[data-theme='light'] .blog-search-input{background:#ffffff;border-color:rgba(15,23,42,0.16);color:#0f172a;box-shadow:0 4px 16px rgba(15,23,42,0.05)}
+      html[data-theme='light'] .blog-search-input::placeholder{color:#64748b}
     </style>
   </head>
   <body>
@@ -609,6 +621,10 @@
         <div class="hero-stat"><strong>99</strong> Articles</div>
         <div class="hero-stat">Updated <strong>Daily</strong></div>
         <div class="hero-stat">100% <strong>Free</strong></div>
+      </div>
+      <div class="blog-search-wrap">
+        <span class="blog-search-icon">🔍</span>
+        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Search UPSC articles (e.g. Polity, Anxiety, Mains, Optional)..." aria-label="Search blog articles" />
       </div>
     </section>
 
@@ -2905,5 +2921,27 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
     </script>
     <script src="/JS/smooth-ui.js"></script>
     <script src="/JS/website-theme.js"></script>
+    <script>
+      (function () {
+        var input = document.getElementById('blogSearchInput');
+        if (!input) return;
+        var cards = Array.from(document.querySelectorAll('.post-card'));
+        var countEl = document.querySelector('.posts-count');
+        var total = cards.length;
+        input.addEventListener('input', function () {
+          var q = input.value.trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var text = card.textContent.toLowerCase();
+            var match = !q || text.indexOf(q) !== -1;
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+          if (countEl) {
+            countEl.textContent = q ? visible + ' of ' + total + ' posts' : total + ' posts';
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
