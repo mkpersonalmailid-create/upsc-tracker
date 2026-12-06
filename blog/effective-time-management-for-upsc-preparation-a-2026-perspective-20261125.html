@@ -433,7 +433,7 @@ document.querySelectorAll('.faq-item').forEach(item => {
   <a href="/#faq">FAQ</a>
   <a href="/about.html">About</a>
   <a href="/contact.html">Contact</a>
-  <button type="button" class="drawer-theme-btn" id="drawerThemeBtn"><span>🌓 Switch Theme</span><span id="drawerThemeLabel" style="font-size:0.8rem;opacity:0.8;">Dark</span></button>
+  <button type="button" class="drawer-theme-btn" id="drawerThemeBtn" onclick="var r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';n==='light'?r.setAttribute('data-theme','light'):r.removeAttribute('data-theme');try{localStorage.setItem('upsc_website_theme',n);}catch(e){}var l=document.getElementById('drawerThemeLabel');if(l)l.textContent=n==='light'?'Light':'Dark';"><span>🌓 Switch Theme</span><span id="drawerThemeLabel" style="font-size:0.8rem;opacity:0.8;">Dark</span></button>
   <a href="/auth.html" style="margin-top:12px;justify-content:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff!important;">LOGIN / SIGN UP →</a>
 </aside>
 <script>
