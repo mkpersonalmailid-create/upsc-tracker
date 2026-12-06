@@ -2663,8 +2663,8 @@
     .demo-window img,.demo-frame img,.mock-frame img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;display:block!important}
     #features .wrap>div:not(.section-head),#features .bento,.bento,.feat-grid,.features-grid{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
     #features .wrap>div:not(.section-head)>div,#features .bento>*,.bento-item,.bento-item.large,.bento-item.wide,.feat-grid>*,.features-grid>*{flex:0 0 82vw!important;min-width:280px!important;max-width:82vw!important;width:82vw!important;grid-column:auto!important;scroll-snap-align:start!important}
-    .pricing-grid,.plans-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:16px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
-    .pricing-grid>*,.plans-grid>*{flex:0 0 85%!important;scroll-snap-align:center!important}
+    .pricing-grid,.plans-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important;gap:20px!important;overflow-x:visible!important;padding:8px 0!important}
+    .pricing-grid>*,.plans-grid>*{flex:none!important;width:100%!important;max-width:100%!important}
   }
   @media(max-width:640px){
     .footer-grid{grid-template-columns:repeat(3,1fr)!important;gap:24px 12px!important;text-align:left!important}
