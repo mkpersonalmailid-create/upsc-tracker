@@ -12,21 +12,13 @@ const MODELS = [
   'openai/gpt-oss-120b',
   'llama-3.1-8b-instant',
   'gemma2-9b-it',
-  'openai/gpt-oss-20b', // added: current Groq model, used if the older ones are retired
+  'openai/gpt-oss-20b',
 ];
 
 /* ═══════════════════════════════════════════════════════════
    TOPICS: library across 24 categories
-
-   Notes:
-   - Topics from the earlier version of this file are kept word for word,
-     so already-published posts are still recognised by the duplicate check.
-   - Every topic should answer one distinct question or learning need.
-   - Avoid quotes, ampersands and apostrophes in titles (they go into
-     HTML attributes and URL slugs).
    ═══════════════════════════════════════════════════════════ */
 const TOPICS = [
-  // ── 1. UPSC Preparation Strategy ──
   'Effective Time Management for UPSC Preparation',
   'How to Reduce Screen Time During UPSC Prep',
   'Daily Study Timetable for UPSC Aspirants',
@@ -49,8 +41,6 @@ const TOPICS = [
   'How to Set Monthly Targets and Review Your UPSC Progress',
   'How to Prepare for the UPSC Interview and Personality Test',
   'How to Fill the Detailed Application Form for the UPSC Interview',
-
-  // ── 2. Indian Polity and Constitution ──
   'How to Prepare Indian Polity for UPSC Prelims',
   'Fundamental Rights in the Indian Constitution',
   'Directive Principles of State Policy and Fundamental Rights',
@@ -74,8 +64,6 @@ const TOPICS = [
   'Writs in the Indian Constitution',
   'Finance Commission and Fiscal Federalism',
   'Comptroller and Auditor General of India',
-
-  // ── 3. Modern Indian History ──
   'Best Approach to Study Modern Indian History for UPSC',
   'Revolt of 1857: Causes, Nature and Consequences',
   'Formation of the Indian National Congress and the Early Nationalists',
@@ -88,8 +76,6 @@ const TOPICS = [
   'Constitutional Developments in British India from 1909 to 1935',
   'Cabinet Mission Plan and the Partition of India',
   'Social and Religious Reform Movements of the Nineteenth Century',
-
-  // ── 4. Ancient and Medieval Indian History ──
   'Indus Valley Civilisation: Features and Decline',
   'Early and Later Vedic Society',
   'Mauryan Administration and Ashoka Dhamma',
@@ -100,8 +86,6 @@ const TOPICS = [
   'Mughal Administration: Mansabdari and Land Revenue',
   'Bhakti and Sufi Movements Compared',
   'Vijayanagara Empire and the Bahmani Kingdom',
-
-  // ── 5. Art and Culture ──
   'Indian Temple Architecture: Nagara, Dravida and Vesara Styles',
   'Classical Dances of India for UPSC',
   'Indian Painting Traditions from Mural to Miniature',
@@ -111,8 +95,6 @@ const TOPICS = [
   'UNESCO World Heritage Sites in India',
   'Intangible Cultural Heritage of India',
   'Geographical Indications and Handicrafts of India',
-
-  // ── 6. Indian Geography ──
   'How to Master Geography for UPSC CSE',
   'Physiographic Divisions of India',
   'Himalayan Rivers and Peninsular Rivers Compared',
@@ -125,8 +107,6 @@ const TOPICS = [
   'Population Distribution and Census Concepts in India',
   'Industrial Regions and Location Factors in India',
   'Ports and Transport Networks of India',
-
-  // ── 7. World Geography ──
   'Plate Tectonics, Earthquakes and Volcanoes',
   'Atmospheric Circulation, Winds and Cyclones',
   'Ocean Currents and Their Effects on Climate',
@@ -134,8 +114,6 @@ const TOPICS = [
   'Major Mountains, Deserts and Rivers of the World',
   'How to Prepare World Geography Maps for UPSC Prelims',
   'Straits, Seas and Strategic Locations in the News',
-
-  // ── 8. Indian Economy ──
   'Economics Preparation Strategy for UPSC Prelims',
   'Basic Macroeconomic Concepts: GDP, GNP and Growth',
   'Inflation in India: Types, Causes and Measurement',
@@ -149,8 +127,6 @@ const TOPICS = [
   'From Planning Commission to NITI Aayog',
   'Capital Market and the Role of SEBI',
   'How to Read the Economic Survey and Union Budget for UPSC',
-
-  // ── 9. Environment and Ecology ──
   'Environment and Ecology Preparation for UPSC',
   'Biodiversity Hotspots and Conservation Strategies',
   'Protected Areas in India: National Parks and Sanctuaries',
@@ -161,8 +137,6 @@ const TOPICS = [
   'Ecosystems, Food Chains and Biogeochemical Cycles',
   'Wetlands and Ramsar Sites in India',
   'Environmental Impact Assessment in India',
-
-  // ── 10. Science and Technology ──
   'Science and Technology for UPSC Prelims',
   'Space Technology and ISRO Missions for UPSC',
   'Biotechnology Basics for UPSC',
@@ -171,8 +145,6 @@ const TOPICS = [
   'Intellectual Property Rights in India',
   'Health and Diseases for UPSC Prelims',
   'Nuclear Energy and the Indian Nuclear Programme',
-
-  // ── 11. International Relations ──
   'How to Prepare International Relations for UPSC Mains',
   'The Neighbourhood First Policy of India',
   'India and China Relations: Issues and Approaches',
@@ -184,8 +156,6 @@ const TOPICS = [
   'India Act East Policy and ASEAN',
   'India and West Asia: Energy, Diaspora and Strategy',
   'From Non Alignment to Multi Alignment in Indian Foreign Policy',
-
-  // ── 12. Internal Security ──
   'Internal Security Preparation Strategy for UPSC',
   'Left Wing Extremism in India',
   'Cyber Security Challenges and the Indian Framework',
@@ -194,8 +164,6 @@ const TOPICS = [
   'Insurgency in North East India',
   'Money Laundering and Organised Crime',
   'Coastal and Maritime Security of India',
-
-  // ── 13. Ethics and Integrity ──
   'Ethics and Integrity Preparation for UPSC Mains',
   'GS Paper 4 Syllabus Decoded Topic by Topic',
   'How to Approach Ethics Case Studies Step by Step',
@@ -203,16 +171,12 @@ const TOPICS = [
   'Probity in Governance and Public Service Values',
   'Thinkers and Philosophers for the Ethics Paper',
   'Utilitarianism, Deontology and Virtue Ethics in Answers',
-
-  // ── 14. Essay Writing ──
   'Essay Writing Strategy for UPSC',
   'How to Choose the Right Topic in the UPSC Essay Paper',
   'Essay Structure: Introduction, Body and Conclusion',
   'How to Write Philosophical and Abstract Essays',
   'Building a Content Bank for the UPSC Essay',
   'Time Management in the Essay Paper',
-
-  // ── 15. Mains Answer Writing ──
   'UPSC Mains Answer Writing Tips for Beginners',
   'How to Structure UPSC Mains Answers Effectively',
   'Common Mistakes in UPSC Mains Answer Writing',
@@ -226,8 +190,6 @@ const TOPICS = [
   'Using Flowcharts and Maps in Mains Answers',
   'How to Self Evaluate Your Mains Answers',
   'Using Data and Committee Reports in Mains Answers',
-
-  // ── 16. Current Affairs Preparation ──
   'Newspaper Reading Strategy for UPSC',
   'Role of Current Affairs in UPSC CSE',
   'How to Prepare Current Affairs for UPSC 2026',
@@ -240,8 +202,6 @@ const TOPICS = [
   'Using PIB and Government Websites for Current Affairs',
   'Reports and Indices Important for UPSC',
   'Using Yojana and Kurukshetra Effectively',
-
-  // ── 17. UPSC Prelims Strategy ──
   'How to Analyze UPSC Previous Year Questions',
   'Why PYQs Are Essential for UPSC Preparation',
   'How to Use UPSC PYQs for Revision',
@@ -255,15 +215,11 @@ const TOPICS = [
   'Last Month Revision Plan for UPSC Prelims',
   'Exam Day Strategy for UPSC Prelims',
   'Common Factual Traps in UPSC Prelims',
-
-  // ── 18. CSAT Preparation ──
   'CSAT Syllabus and the Qualifying Standard',
   'CSAT Reading Comprehension Strategy',
   'CSAT Basic Numeracy and Data Interpretation',
   'Logical Reasoning and Analytical Ability in CSAT',
   'CSAT Preparation for Aspirants Without a Maths Background',
-
-  // ── 19. Optional Subject Preparation ──
   'UPSC Optional Subject Selection Guide',
   'How to Prepare Sociology Optional for UPSC',
   'Political Science Optional Strategy for UPSC',
@@ -276,8 +232,6 @@ const TOPICS = [
   'Law Optional Preparation for UPSC',
   'Overlap Between Optional Subjects and GS Papers',
   'How Your Educational Background Should Influence Optional Choice',
-
-  // ── 20. Revision and Mock Tests ──
   'Importance of Revision in UPSC Preparation',
   'How to Use Mock Tests for UPSC Prelims',
   'Full-Length Test Strategy for UPSC',
@@ -289,8 +243,6 @@ const TOPICS = [
   'Active Recall Versus Re Reading',
   'How to Use a Mains Test Series',
   'Weekly Review Method for UPSC Aspirants',
-
-  // ── 21. Working Aspirants ──
   'Balancing Job and UPSC Preparation',
   'Weekend Study Strategy for Working Aspirants',
   'Studying for UPSC After a Nine to Five Job',
@@ -299,8 +251,6 @@ const TOPICS = [
   'UPSC Preparation with Shift Duty Jobs',
   'Planning Leave for Prelims and Mains',
   'Managing Energy After Work Hours for UPSC Study',
-
-  // ── 22. Mental Health and Preparation Challenges ──
   'How to Avoid Burnout During Long UPSC Preparation',
   'Handling Failure in UPSC Preparation',
   'How to Stay Motivated During UPSC Journey',
@@ -314,8 +264,6 @@ const TOPICS = [
   'Sleep and Memory in UPSC Preparation',
   'Dealing with Isolation During UPSC Preparation',
   'How to Review Your Result and Plan the Next Attempt',
-
-  // ── 23. Government Schemes and Governance ──
   'How to Study Government Schemes for UPSC',
   'E Governance and Digital India',
   'Good Governance and Citizen Charters',
@@ -324,8 +272,6 @@ const TOPICS = [
   'Direct Benefit Transfer and the JAM Trinity',
   'Public Health System and Ayushman Bharat',
   'Welfare Schemes for Vulnerable Sections',
-
-  // ── 24. Agriculture and Social Issues ──
   'Indian Society and Social Justice Preparation',
   'Indian Agriculture: Cropping Patterns and Irrigation',
   'Minimum Support Price and Agricultural Marketing',
@@ -391,10 +337,7 @@ function getRecentBlogPosts(excludeSlug = '', limit = 3) {
   }
 }
 
-/* Topic picker: only unused topics. When the library is exhausted it returns
-   null and the script stops safely instead of inventing variations. */
 function pickTopic() {
-  // Warn about accidental duplicate topics in the library (same slug)
   const seen = new Set();
   TOPICS.forEach((t) => {
     const s = topicToSlug(t);
@@ -417,13 +360,14 @@ function pickTopic() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SHARED NAVBAR + FOOTER + CSS
+   SHARED NAVBAR + FOOTER (matches existing published posts)
    ═══════════════════════════════════════════════════════════ */
 
 const NAVBAR_HTML = `<nav class="navbar" id="navbar">
   <div class="nav-wrap">
     <div class="nav-inner">
-      <a href="/" class="nav-logo">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d&&b){var o=d.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}">☰</button>
+          <a href="/" class="nav-logo">
         <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
         <span>UPSC Study Tracker</span>
       </a>
@@ -497,18 +441,131 @@ const FOOTER_HTML = `<footer>
 </footer>`;
 
 /* ═══════════════════════════════════════════════════════════
+   SHARED HEAD EXTRAS (theme stylesheet + mobile drawer CSS)
+   ═══════════════════════════════════════════════════════════ */
+
+const THEME_OVERRIDES_CSS = `
+<link rel="stylesheet" href="/CSS/website-theme.css" />
+<style>
+  .container{max-width:1180px!important;width:100%!important;padding:0 24px!important}
+  @media(max-width:640px){.container{padding:0 16px!important}}
+  .theme-toggle{margin-left:20px!important;margin-right:26px!important}
+  .theme-toggle::before{content:"Dark Theme"!important;color:var(--text-2,#a99bc7)}
+  html[data-theme="light"] .theme-toggle::before{content:"Light Theme"!important;color:#475569}
+  html[data-theme="light"]{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
+  html[data-theme="light"] .nav-logo,html[data-theme="light"] .nav-links a:not(.nav-cta),html[data-theme="light"] .nav-dropdown-trigger,html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] strong,html[data-theme="light"] b{color:#0f172a!important}
+  html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .footer-brand p,html[data-theme="light"] .footer-col a,html[data-theme="light"] .footer-bottom{color:#334155!important}
+
+  html[data-theme="light"] h1,html[data-theme="light"] .article-title{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
+  .cta-box{border-radius:20px!important;padding:32px 28px!important;border:1px solid rgba(168,85,247,0.28)!important;box-shadow:0 16px 40px rgba(139,92,246,0.14)!important;backdrop-filter:blur(14px)}
+  .cta-box a,.cta-box .cta-btn,html[data-theme="light"] .cta-box a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;padding:12px 26px!important;border-radius:12px!important;font-weight:700!important;box-shadow:0 8px 24px rgba(168,85,247,0.35)!important;display:inline-flex!important;align-items:center!important;gap:8px!important;transition:transform .2s ease,box-shadow .2s ease!important}
+  .cta-box a:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(236,72,153,0.45)!important;text-decoration:none!important}
+</style>
+<style id="mobile-drawer-responsive-css">
+  .mobile-menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:rgba(168,85,247,0.12);color:var(--text,#fff);font-size:1.2rem;cursor:pointer;flex-shrink:0;margin-right:8px}
+  html[data-theme="light"] .mobile-menu-btn{color:#0f172a;border-color:rgba(15,23,42,0.15);background:rgba(15,23,42,0.05)}
+  .mobile-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);z-index:998;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .mobile-drawer-backdrop.open{opacity:1;visibility:visible}
+  .mobile-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:82vw;background:var(--bg-2,#0f0818);border-right:1px solid var(--border-2,rgba(255,255,255,0.12));z-index:999;transform:translateX(-100%);transition:transform .28s cubic-bezier(0.32,0.72,0,1);display:flex;flex-direction:column;padding:20px 18px;overflow-y:auto;box-shadow:8px 0 32px rgba(0,0,0,0.45)}
+  .mobile-drawer.open{transform:translateX(0)}
+  html[data-theme="light"] .mobile-drawer{background:#ffffff;border-right-color:rgba(15,23,42,0.1);box-shadow:8px 0 32px rgba(15,23,42,0.12)}
+  .mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--border,rgba(255,255,255,0.08))}
+  .mobile-drawer-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:transparent;color:var(--text,#fff);font-size:1.1rem;cursor:pointer}
+  html[data-theme="light"] .mobile-drawer-close{color:#0f172a;border-color:rgba(15,23,42,0.15)}
+  .mobile-drawer a{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;font-size:0.95rem;font-weight:600;color:var(--text-2,#a99bc7);text-decoration:none;transition:background .15s,color .15s}
+  .mobile-drawer a:hover{background:rgba(168,85,247,0.14);color:var(--text,#fff)}
+  html[data-theme="light"] .mobile-drawer a{color:#334155}
+  html[data-theme="light"] .mobile-drawer a:hover{background:rgba(124,58,237,0.08);color:#0f172a}
+  @media(max-width:960px){
+    .mobile-menu-btn{display:inline-flex!important}
+    .nav-wrap{padding:0 14px!important}
+    .nav-logo{font-size:0.92rem!important;gap:8px!important;white-space:nowrap!important}
+    .nav-logo span{white-space:nowrap!important}
+    .nav-logo img{width:30px!important;height:30px!important}
+    .nav-links{gap:8px!important;justify-content:flex-end!important}
+    .nav-links a:not(.nav-cta),.nav-dropdown{display:none!important}
+    .nav-cta{padding:8px 13px!important;font-size:0.78rem!important;border-radius:10px!important;white-space:nowrap!important}
+    .theme-toggle{margin-left:0!important}
+    .wrap,.container,main{padding-left:16px!important;padding-right:16px!important}
+  }
+</style>
+<style id="mobile-v2-polish">
+  .nav-links{flex:1!important;display:flex!important;align-items:center!important;gap:4px!important}
+  .nav-links>a:first-child{margin-left:auto!important}
+  .nav-links .theme-toggle{margin-left:auto!important;margin-right:26px!important}
+  .nav-links .nav-dropdown-menu a,.nav-links .nav-dropdown-menu a:first-child{margin-left:0!important;display:block!important;text-align:left!important}
+  .read-next,.cta-box{max-width:1132px!important;width:calc(100% - 32px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:20px!important}
+
+  html,body{overflow-x:hidden!important;max-width:100%!important}
+  .navbar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:1000!important}
+  .nav-logo,.nav-logo:hover,.nav-logo *{animation:none!important;transition:none!important}
+
+  @media(max-width:960px){
+    .nav-links,.nav-links .theme-toggle,.nav-links .nav-cta{display:none!important}
+    .nav-inner{position:relative!important;justify-content:center!important;min-height:42px!important}
+    .mobile-menu-btn{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;margin-right:0!important}
+    .nav-logo,.nav-logo:hover{text-transform:uppercase!important;letter-spacing:0.04em!important;font-size:1rem!important;justify-content:center!important;animation:none!important;transform:none!important;transition:none!important}.nav-logo img{width:34px!important;height:34px!important}
+  }
+  @media(max-width:768px){
+    .demo-window,.demo-window>*,.demo-body,.demo-stage,.demo-frame,.mock-frame{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+    .demo-window img,.demo-frame img,.mock-frame img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;display:block!important}
+    #features .bento,.bento,.feat-grid,.features-grid{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
+    #features .bento>*,.bento-item,.bento-item.large,.bento-item.wide,.feat-grid>*,.features-grid>*{flex:0 0 82%!important;min-width:82%!important;max-width:82%!important;width:82%!important;grid-column:auto!important;scroll-snap-align:start!important}
+    .pricing-grid,.plans-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:16px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
+    .pricing-grid>*,.plans-grid>*{flex:0 0 85%!important;scroll-snap-align:center!important}
+  }
+  @media(max-width:640px){
+    .footer-grid{grid-template-columns:repeat(3,1fr)!important;gap:24px 12px!important;text-align:left!important}
+    .footer-brand{grid-column:1/-1!important;text-align:center!important}
+    .footer-brand img{margin-left:auto!important;margin-right:auto!important}
+    .footer-brand p{max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+    .footer-social{justify-content:center!important}
+  }
+  .drawer-theme-btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:rgba(168,85,247,0.1);color:var(--text,#fff);font-size:0.92rem;font-weight:600;cursor:pointer;font-family:inherit}
+  html[data-theme="light"] .drawer-theme-btn{color:#0f172a;border-color:rgba(15,23,42,0.14);background:rgba(15,23,42,0.04)}
+</style>`;
+
+const MOBILE_DRAWER_HTML = `<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.remove('open');if(b)b.classList.remove('open');document.body.style.overflow='';"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+  <div class="mobile-drawer-head">
+    <strong style="font-size:0.95rem;">UPSC Study Tracker</strong>
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.remove('open');if(b)b.classList.remove('open');document.body.style.overflow='';">✕</button>
+  </div>
+  <a href="/">Home</a>
+            <a href="/#how">How it works</a>
+  <a href="/#pricing">Pricing</a>
+  <a href="/blog/">Blog</a>
+  <a href="/#features">Features</a>
+  <a href="/#faq">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <button type="button" class="drawer-theme-btn" id="drawerThemeBtn" onclick="var r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';n==='light'?r.setAttribute('data-theme','light'):r.removeAttribute('data-theme');try{localStorage.setItem('upsc_website_theme',n);}catch(e){}var l=document.getElementById('drawerThemeLabel');if(l)l.textContent=n==='light'?'Light':'Dark';"><span>🌓 Switch Theme</span><span id="drawerThemeLabel" style="font-size:0.8rem;opacity:0.8;">Dark</span></button>
+  <a href="/auth.html" style="margin-top:12px;justify-content:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff!important;">LOGIN / SIGN UP →</a>
+</aside>`;
+
+const MOBILE_DRAWER_JS = `<script>
+(function(){
+  var btn=document.getElementById("mobileMenuBtn");
+  var drawer=document.getElementById("mobileDrawer");
+  var backdrop=document.getElementById("mobileDrawerBackdrop");
+  var closeBtn=document.getElementById("mobileDrawerClose");
+  if(!btn||!drawer||!backdrop)return;
+  function openD(){drawer.classList.add("open");backdrop.classList.add("open");document.body.style.overflow="hidden";}
+  function closeD(){drawer.classList.remove("open");backdrop.classList.remove("open");document.body.style.overflow="";}
+  if(closeBtn)closeBtn.addEventListener("click",closeD);
+  drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeD);});
+})();
+</script>`;
+
+/* ═══════════════════════════════════════════════════════════
    HTML TEMPLATE
    ═══════════════════════════════════════════════════════════ */
 function buildHtmlTemplate({ title, description, content, dateStr, slug, readNext }) {
-  const readNextHtml =
+  const readNextList =
     readNext && readNext.length
-      ? `
-    <div class="read-next">
-      <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
-      <ul style="list-style:none;margin:0;padding:0">
-        ${readNext.map((p) => `<li style="margin-bottom:10px"><a href="/blog/${p.slug}.html">→ ${p.title}</a></li>`).join('')}
-      </ul>
-    </div>`
+      ? readNext
+          .map((p) => `<li style="margin-bottom:10px"><a href="/blog/${p.slug}.html">→ ${p.title}</a></li>`)
+          .join('')
       : '';
 
   return `<!DOCTYPE html>
@@ -574,18 +631,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg)
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(168,85,247,.12),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.10),transparent 45%)}
 a{color:var(--purple);text-decoration:none;font-weight:600}
 a:hover{color:var(--pink);text-decoration:underline}
-.container{max-width:1180px;width:100%;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-@media(max-width:640px){.container{padding:0 16px}}
-.theme-toggle{margin-left:20px!important;margin-right:26px!important}
-  .theme-toggle::before{content:'Dark Theme'!important;color:var(--text-2,#a99bc7)}
-html[data-theme='light'] .theme-toggle::before{content:'Light Theme'!important;color:#475569}
-html[data-theme='light']{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
-html[data-theme='light'] .nav-logo,html[data-theme='light'] .nav-links a:not(.nav-cta),html[data-theme='light'] .nav-dropdown-trigger,html[data-theme='light'] h1,html[data-theme='light'] h2,html[data-theme='light'] h3,html[data-theme='light'] h4,html[data-theme='light'] strong,html[data-theme='light'] b{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
-.cta-box{border-radius:20px!important;padding:32px 28px!important;border:1px solid rgba(168,85,247,0.28)!important;box-shadow:0 16px 40px rgba(139,92,246,0.14)!important;backdrop-filter:blur(14px)}
-.read-next,.cta-box{max-width:1132px!important;width:calc(100% - 32px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:20px!important}
-.cta-box a,.cta-box .cta-btn,html[data-theme='light'] .cta-box a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;padding:12px 26px!important;border-radius:12px!important;font-weight:700!important;box-shadow:0 8px 24px rgba(168,85,247,0.35)!important;display:inline-flex!important;align-items:center;gap:8px;transition:transform .2s ease,box-shadow .2s ease}
-.cta-box a:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(236,72,153,0.45)!important;text-decoration:none!important}
-html[data-theme='light'] p,html[data-theme='light'] li,html[data-theme='light'] .footer-brand p,html[data-theme='light'] .footer-col a,html[data-theme='light'] .footer-bottom{color:#334155!important}
+.container{max-width:780px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
 /* ═══ UNIFIED NAVBAR ═══ */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(8,4,15,.5);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid transparent;transition:all .4s cubic-bezier(0.32,0.72,0,1)}
@@ -667,8 +713,7 @@ footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(
   .read-next{padding:18px}
 }
 </style>
-
-
+${THEME_OVERRIDES_CSS}
 </head>
 <body>
 
@@ -690,19 +735,19 @@ ${NAVBAR_HTML}
 
     ${content}
 
-    ${readNextHtml}
+  <strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a> — includes timer, syllabus tracker, revision scheduler, PYQ tracker, and more.
 
-            <div class="cta-box">
-          <h3>🎯 Start Tracking Your UPSC Prep Today</h3>
-          <p>Free UPSC Study Tracker — timer, syllabus, revisions, PYQs — all in one place.</p>
-          <a href="/app.html" class="cta-btn">🚀 Start Free Now</a>
-        </div>
-
-      </div>
-    </article>
-
-  </div>
-</article>
+    <div class="read-next">
+      <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
+      <ul style="list-style:none;margin:0;padding:0">
+        ${readNextList}
+      </ul>
+    <div class="cta-box">
+      <h3>🎯 Start Tracking Your UPSC Prep Today</h3>
+      <p>Free UPSC Study Tracker — timer, syllabus, revisions, PYQs — all in one place.</p>
+      <a href="/app.html" class="cta-btn">🚀 Start Free Now</a>
+    </div>        </div>
+      </article>
 
 ${FOOTER_HTML}
 
@@ -733,6 +778,10 @@ document.querySelectorAll('.faq-item').forEach(item => {
 })();
 </script>
 
+<script src="/JS/website-theme.js"></script>
+
+${MOBILE_DRAWER_HTML}
+${MOBILE_DRAWER_JS}
 </body>
 </html>`;
 }
@@ -817,11 +866,9 @@ function sanitizeContent(raw) {
   content = content.replace(/<!DOCTYPE[^>]*>/gi, '');
   content = content.replace(/<\/?(html|head|body)[^>]*>/gi, '');
 
-  // Drop any chatter the model wrote before the first heading
   const firstH2 = content.search(/<h2[\s>]/i);
   if (firstH2 > 0) content = content.slice(firstH2);
 
-  // No em dashes (and no spaced en dashes used as dashes)
   content = content
     .replace(/\s*(?:\u2014|&mdash;|&#8212;|&#x2014;)\s*/gi, ', ')
     .replace(/\s+\u2013\s+/g, ', ')
@@ -852,7 +899,7 @@ function getSection(html, startHeading, endHeading) {
   return end === -1 ? html.slice(from) : html.slice(from, end);
 }
 
-const AP = "['\u2019]"; // straight or curly apostrophe
+const AP = "['\u2019]";
 
 const BANNED_PHRASES = [
   /\bdelv(?:e|es|ed|ing)\b/i,
@@ -909,8 +956,6 @@ const MOTIVATIONAL_PATTERNS = [
 const ALLOWED_TAGS = ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'br'];
 const BALANCED_TAGS = ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote'];
 
-/* Returns { critical: [...], warnings: [...] }.
-   Critical problems block publishing. Warnings trigger one retry, then are logged. */
 function validateArticle(content, finishReason) {
   const critical = [];
   const warnings = [];
@@ -932,7 +977,6 @@ function validateArticle(content, finishReason) {
     critical.push('The response was cut off before the end. Write a tighter article that finishes properly.');
   }
 
-  // Markdown, code fences, document tags
   if (/```/.test(content)) critical.push('Remove markdown code fences.');
   if (/<\/?(?:html|head|body|style|script|h1)\b|<!doctype/i.test(content)) {
     critical.push('Remove full-document tags and the h1 tag. Output only the article body.');
@@ -942,7 +986,6 @@ function validateArticle(content, finishReason) {
   }
   if (/[\u0900-\u097F]/.test(content)) critical.push('Write in English only, with no Devanagari text.');
 
-  // Tags, attributes and balance
   const tagNames = [...content.matchAll(/<\/?([a-z][a-z0-9]*)\b/gi)].map((m) => m[1].toLowerCase());
   const badTags = [...new Set(tagNames.filter((t) => !ALLOWED_TAGS.includes(t)))];
   if (badTags.length)
@@ -960,7 +1003,6 @@ function validateArticle(content, finishReason) {
     critical.push('The article does not end with a complete paragraph or list.');
   }
 
-  // Required headings, in order
   const h2s = [...content.matchAll(/<h2>([\s\S]*?)<\/h2>/gi)].map((m) => m[1].trim());
   const fixed = {
     0: 'Introduction',
@@ -983,13 +1025,11 @@ function validateArticle(content, finishReason) {
     if (new Set(h2s.map((h) => h.toLowerCase())).size !== h2s.length) critical.push('Two h2 headings are identical.');
   }
 
-  // Pro tips
   const tipsSection = getSection(content, 'Pro Tips', 'Frequently Asked Questions');
   const tipCount = (tipsSection.match(/<li>/gi) || []).length;
   if (h2s.includes('Pro Tips') && tipCount < 4)
     critical.push('Pro Tips must be a list of five to seven specific tips.');
 
-  // FAQs: exactly three h3 + p pairs
   const faqSection = getSection(content, 'Frequently Asked Questions', 'Conclusion');
   const faqH3 = (faqSection.match(/<h3>/gi) || []).length;
   const faqPairs = (faqSection.match(/<h3>[\s\S]*?<\/h3>\s*<p>[\s\S]*?<\/p>/gi) || []).length;
@@ -997,13 +1037,11 @@ function validateArticle(content, finishReason) {
     critical.push('The FAQ section needs exactly three questions, each an h3 followed by one p answer.');
   }
 
-  // Conclusion present
   const conclusion = getSection(content, 'Conclusion', null);
   if (h2s.includes('Conclusion') && countWords(conclusion) < 25) {
     critical.push('The Conclusion is missing or too short.');
   }
 
-  // Banned phrases
   const foundBanned = BANNED_PHRASES.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (foundBanned.length) {
     critical.push(
@@ -1012,7 +1050,6 @@ function validateArticle(content, finishReason) {
   }
   if (/[\u2014]|&mdash;/.test(content)) critical.push('Remove em dashes.');
 
-  // Fake personal experience
   const personalHits = FIRST_PERSON_PATTERNS.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (personalHits.length) {
     critical.push(
@@ -1020,7 +1057,6 @@ function validateArticle(content, finishReason) {
     );
   }
 
-  // Unsupported claims
   const claimHits = UNSUPPORTED_CLAIM_CRITICAL.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (claimHits.length)
     critical.push(`Remove unsupported statistics or claims about toppers and aspirants (found: "${claimHits[0]}").`);
@@ -1030,7 +1066,6 @@ function validateArticle(content, finishReason) {
   const percentCount = (content.match(/\d\s?%/g) || []).length;
   if (percentCount > 4) warnings.push('Too many percentage figures. Keep only figures you are certain are accurate.');
 
-  // Repeated paragraphs and sentences
   const paras = [...content.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((m) => stripTags(m[1]).toLowerCase());
   const seenParas = new Set();
   let dupPara = false;
@@ -1045,7 +1080,6 @@ function validateArticle(content, finishReason) {
     .filter((s) => s.length > 50);
   if (new Set(sentences).size < sentences.length) warnings.push('Some sentences are repeated. Remove repetition.');
 
-  // Product promotion
   const productMentions = (content.match(/study tracker|upscstudytracker|upsc tracker/gi) || []).length;
   if (productMentions > 1)
     critical.push('Do not promote any product. Mention a study tracker at most once, in plain words.');
@@ -1058,7 +1092,6 @@ function validateArticle(content, finishReason) {
     critical.push('Remove promotional language. The page already has a call to action.');
   }
 
-  // Style warnings
   const motivational = MOTIVATIONAL_PATTERNS.filter((re) => re.test(content)).length;
   if (motivational >= 3)
     warnings.push('Too much generic motivational language. Replace it with specific, practical content.');
@@ -1083,7 +1116,7 @@ Write the complete article again from the beginning. Fix every problem, keep the
 }
 
 /* ═══════════════════════════════════════════════════════════
-   GROQ REQUEST (same endpoint, same model fallback order)
+   GROQ REQUEST
    ═══════════════════════════════════════════════════════════ */
 async function requestCompletion(messages) {
   let lastError = null;
@@ -1095,10 +1128,8 @@ async function requestCompletion(messages) {
         model: model,
         messages: messages,
         temperature: 0.7,
-        // Keeps prompt + output within per-minute token limits (a 1300 word article needs about 2500 tokens)
         max_tokens: 5000,
       };
-      // gpt-oss models spend tokens on reasoning; keep it low so the article is not cut off
       if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
 
       const response = await fetch(API_URL, {
@@ -1119,7 +1150,7 @@ async function requestCompletion(messages) {
             .replace(/\s+/g, ' ')
             .slice(0, 200);
         } catch (_) {
-          /* ignore body parse errors */
+          /* ignore */
         }
         console.log(`❌ Failed: ${response.status}${detail ? ' - ' + detail : ''}`);
         lastError = `${model}: ${response.status}`;
@@ -1154,7 +1185,7 @@ async function main() {
     if (!API_KEY) throw new Error('GROQ_API_KEY environment variable is not set.');
 
     const topic = pickTopic();
-    if (!topic) return; // library exhausted: stop safely (exit code 0)
+    if (!topic) return;
 
     const today = new Date();
     const dateStr = today.toISOString().split('T')[0];
@@ -1171,7 +1202,6 @@ async function main() {
 
     const PROMPT = buildPrompt(topic);
 
-    // Generate, check, and retry with corrective feedback if needed
     let messages = [{ role: 'user', content: PROMPT }];
     let best = null;
 
@@ -1193,7 +1223,6 @@ async function main() {
 
       if (critical.length === 0 && (warnings.length === 0 || attempt >= 2)) break;
 
-      // Resend only the prompt plus the problem list (not the old draft), to stay under token limits
       messages = [{ role: 'user', content: PROMPT + '\n\n' + buildCorrection(critical.concat(warnings)) }];
     }
 
@@ -1208,10 +1237,7 @@ async function main() {
       console.log('⚠️ Publishing with minor style warnings (see above).');
     }
 
-    let content = best.content;
-
-    // Kept from the original generator: closes the article container before Read Next / CTA.
-    content += `\n\n</div>`;
+    const content = best.content;
 
     const descMatch = best.content.match(/<p[^>]*>([^<]+)<\/p>/i);
     let description = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
@@ -1223,7 +1249,6 @@ async function main() {
           .trim() + '...';
     }
     if (!description) description = `Complete guide on ${topic} for UPSC aspirants.`;
-    // Description goes inside HTML attributes, so escape it
     description = description.replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/"/g, '&quot;');
 
     const finalHtml = buildHtmlTemplate({
