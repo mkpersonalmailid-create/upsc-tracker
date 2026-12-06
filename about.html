@@ -674,13 +674,16 @@
 
 <style id="mobile-v2-polish">
   @media(max-width:960px){
-    .nav-links .theme-toggle{display:none!important}
+    .nav-links,.nav-links .theme-toggle,.nav-links .nav-cta{display:none!important}
+    .nav-inner{position:relative!important;justify-content:center!important;min-height:42px!important}
+    .mobile-menu-btn{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;margin-right:0!important}
+    .nav-logo{text-transform:uppercase!important;letter-spacing:0.04em!important;font-size:0.9rem!important;justify-content:center!important}
   }
   @media(max-width:768px){
-    .demo-frame,.mock-frame,.preview-frame,.browser-frame,.demo-screen,.mock-window{height:auto!important;min-height:0!important}
-    .demo-frame img,.mock-frame img,.preview-frame img,.browser-frame img,.demo-screen img,.mock-window img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
-    .feat-grid,.features-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding-bottom:10px!important;-webkit-overflow-scrolling:touch}
-    .feat-grid>*,.features-grid>*{flex:0 0 82%!important;scroll-snap-align:start!important}
+    .demo-window,.demo-window>*,.demo-body,.demo-stage,.demo-frame,.mock-frame{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+    .demo-window img,.demo-frame img,.mock-frame img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;display:block!important}
+    .bento,.feat-grid,.features-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:14px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
+    .bento-item,.bento-item.large,.bento-item.wide,.feat-grid>*,.features-grid>*{flex:0 0 82%!important;grid-column:auto!important;scroll-snap-align:start!important}
     .pricing-grid,.plans-grid{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:16px!important;padding:8px 4px 14px!important;-webkit-overflow-scrolling:touch}
     .pricing-grid>*,.plans-grid>*{flex:0 0 85%!important;scroll-snap-align:center!important}
   }
