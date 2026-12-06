@@ -544,13 +544,43 @@
   .cta-box a,.cta-box .cta-btn,html[data-theme="light"] .cta-box a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;padding:12px 26px!important;border-radius:12px!important;font-weight:700!important;box-shadow:0 8px 24px rgba(168,85,247,0.35)!important;display:inline-flex!important;align-items:center;gap:8px;transition:transform .2s ease,box-shadow .2s ease}
   .cta-box a:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(236,72,153,0.45)!important;text-decoration:none!important}
 </style>
+
+<style id="mobile-drawer-responsive-css">
+  .mobile-menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:rgba(168,85,247,0.12);color:var(--text,#fff);font-size:1.2rem;cursor:pointer;flex-shrink:0;margin-right:8px}
+  html[data-theme="light"] .mobile-menu-btn{color:#0f172a;border-color:rgba(15,23,42,0.15);background:rgba(15,23,42,0.05)}
+  .mobile-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);z-index:998;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .mobile-drawer-backdrop.open{opacity:1;visibility:visible}
+  .mobile-drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:82vw;background:var(--bg-2,#0f0818);border-right:1px solid var(--border-2,rgba(255,255,255,0.12));z-index:999;transform:translateX(-100%);transition:transform .28s cubic-bezier(0.32,0.72,0,1);display:flex;flex-direction:column;padding:20px 18px;overflow-y:auto;box-shadow:8px 0 32px rgba(0,0,0,0.45)}
+  .mobile-drawer.open{transform:translateX(0)}
+  html[data-theme="light"] .mobile-drawer{background:#ffffff;border-right-color:rgba(15,23,42,0.1);box-shadow:8px 0 32px rgba(15,23,42,0.12)}
+  .mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--border,rgba(255,255,255,0.08))}
+  .mobile-drawer-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--border-2,rgba(255,255,255,0.14));background:transparent;color:var(--text,#fff);font-size:1.1rem;cursor:pointer}
+  html[data-theme="light"] .mobile-drawer-close{color:#0f172a;border-color:rgba(15,23,42,0.15)}
+  .mobile-drawer a{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;font-size:0.95rem;font-weight:600;color:var(--text-2,#a99bc7);text-decoration:none;transition:background .15s,color .15s}
+  .mobile-drawer a:hover{background:rgba(168,85,247,0.14);color:var(--text,#fff)}
+  html[data-theme="light"] .mobile-drawer a{color:#334155}
+  html[data-theme="light"] .mobile-drawer a:hover{background:rgba(124,58,237,0.08);color:#0f172a}
+  @media(max-width:960px){
+    .mobile-menu-btn{display:inline-flex!important}
+    .nav-wrap{padding:0 14px!important}
+    .nav-logo{font-size:0.92rem!important;gap:8px!important;white-space:nowrap!important}
+    .nav-logo span{white-space:nowrap!important}
+    .nav-logo img{width:30px!important;height:30px!important}
+    .nav-links{gap:8px!important;justify-content:flex-end!important}
+    .nav-links a:not(.nav-cta),.nav-dropdown{display:none!important}
+    .nav-cta{padding:8px 13px!important;font-size:0.78rem!important;border-radius:10px!important;white-space:nowrap!important}
+    .theme-toggle{margin-left:0!important}
+    .wrap,.container,main{padding-left:16px!important;padding-right:16px!important}
+  }
+</style>
 </head>
   <body>
     <!-- ═══ UNIFIED NAVBAR ═══ -->
     <nav class="navbar" id="navbar">
   <div class="nav-wrap">
     <div class="nav-inner">
-      <a href="/" class="nav-logo">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <a href="/" class="nav-logo">
         <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
         <span>UPSC Study Tracker</span>
       </a>
@@ -902,5 +932,38 @@
       })();
     </script>
   <script src="/JS/website-theme.js"></script>
+
+<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+  <div class="mobile-drawer-head">
+    <strong style="font-size:0.95rem;">UPSC Study Tracker</strong>
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">✕</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
+  <a href="/#how">How it works</a>
+  <a href="/#pricing">Pricing</a>
+  <a href="/blog/">Blog</a>
+  <a href="/#features">Features</a>
+  <a href="/#faq">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a href="/auth.html" style="margin-top:12px;justify-content:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff!important;">LOGIN / SIGN UP →</a>
+</aside>
+<script>
+(function(){
+  var btn=document.getElementById("mobileMenuBtn");
+  var drawer=document.getElementById("mobileDrawer");
+  var backdrop=document.getElementById("mobileDrawerBackdrop");
+  var closeBtn=document.getElementById("mobileDrawerClose");
+  if(!btn||!drawer||!backdrop)return;
+  function openD(){drawer.classList.add("open");backdrop.classList.add("open");document.body.style.overflow="hidden";}
+  function closeD(){drawer.classList.remove("open");backdrop.classList.remove("open");document.body.style.overflow="";}
+  btn.addEventListener("click",openD);
+  backdrop.addEventListener("click",closeD);
+  if(closeBtn)closeBtn.addEventListener("click",closeD);
+  drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeD);});
+})();
+</script>
 </body>
 </html>
