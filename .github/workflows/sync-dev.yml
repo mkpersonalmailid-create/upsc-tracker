@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+# YE DO LINES ADD KARNI HAIN (Permission dene ke liye)
+permissions:
+  contents: write
+
 jobs:
   sync-branches:
     runs-on: ubuntu-latest
