@@ -432,6 +432,8 @@ const NAVBAR_HTML = `<nav class="navbar" id="navbar">
         <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
         <a href="/#how">How it works</a>
         <a href="/#pricing">Pricing</a>
+  <a href="/#comparison">Compare</a>
+            <a href="/#comparison">Compare</a>
         <a href="/blog/" class="active">Blog</a>
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Features ▾</button>
