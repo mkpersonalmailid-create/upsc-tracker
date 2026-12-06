@@ -224,7 +224,7 @@ footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(
 <nav class="navbar" id="navbar">
   <div class="nav-wrap">
     <div class="nav-inner">
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.add('open');if(b)b.classList.add('open');document.body.style.overflow='hidden';">☰</button>
           <a href="/" class="nav-logo">
         <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
         <span>UPSC Study Tracker</span>
@@ -493,11 +493,11 @@ document.querySelectorAll('.faq-item').forEach(item => {
 
 <script src="/JS/website-theme.js"></script>
 
-<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.remove('open');if(b)b.classList.remove('open');document.body.style.overflow='';"></div>
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
   <div class="mobile-drawer-head">
     <strong style="font-size:0.95rem;">UPSC Study Tracker</strong>
-    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">✕</button>
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d)d.classList.remove('open');if(b)b.classList.remove('open');document.body.style.overflow='';">✕</button>
   </div>
   <a href="/">Home</a>
   <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
