@@ -3,7 +3,7 @@ name: Auto Sync Main to Dev
 on:
   # Jab daily blog wali script finish ho, tab ye chale
   workflow_run:
-    workflows: ['Generate Daily Blog Post']
+    workflows: ['📝 Generate Daily Blog Post']
     types:
       - completed
   # Agar aap manually push karein tab bhi chale
