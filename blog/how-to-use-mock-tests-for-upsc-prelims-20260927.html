@@ -474,7 +474,7 @@ document.querySelectorAll('.faq-item').forEach(item => {
   if(!btn||!drawer||!backdrop)return;
   function openD(){drawer.classList.add("open");backdrop.classList.add("open");document.body.style.overflow="hidden";}
   function closeD(){drawer.classList.remove("open");backdrop.classList.remove("open");document.body.style.overflow="";}
-  btn.addEventListener("click",openD);
+  
   backdrop.addEventListener("click",closeD);
   if(closeBtn)closeBtn.addEventListener("click",closeD);
   drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeD);});
