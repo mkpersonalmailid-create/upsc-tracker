@@ -1,17 +1,24 @@
 name: Auto Sync Main to Dev
 
 on:
+  # Jab daily blog wali script finish ho, tab ye chale
+  workflow_run:
+    workflows: ['Generate Daily Blog Post']
+    types:
+      - completed
+  # Agar aap manually push karein tab bhi chale
   push:
     branches:
       - main
 
-# YE DO LINES ADD KARNI HAIN (Permission dene ke liye)
 permissions:
   contents: write
 
 jobs:
   sync-branches:
     runs-on: ubuntu-latest
+    # Bas tabhi chale jab blog successfully bana ho ya manual push ho
+    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Checkout dev branch
         uses: actions/checkout@v4
