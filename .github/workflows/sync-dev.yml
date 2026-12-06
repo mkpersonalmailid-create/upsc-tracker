@@ -1,0 +1,30 @@
+name: Auto Sync Main to Dev
+
+on:
+  push:
+    branches:
+      - main
+
+# YE DO LINES ADD KARNI HAIN (Permission dene ke liye)
+permissions:
+  contents: write
+
+jobs:
+  sync-branches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dev branch
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+
+      - name: Merge main into dev
+        run: |
+          git pull origin main --no-rebase
+          git push origin dev
