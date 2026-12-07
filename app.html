@@ -7636,6 +7636,12 @@ ${
         renderPaymentHistoryInto('#paymentHistory');
       }
       function openUpgradeModal(reason) {
+        // 👇 YAHAN SE NAYA CODE ADD KAREIN 👇
+        if (typeof switchView === 'function') {
+          switchView('premium');
+        }
+        return;
+        // 👆 YAHAN TAK NAYA CODE ADD KAREIN 👆
         const body = `
     <div style="padding:14px;background:var(--card-2);border-radius:12px;margin-bottom:8px">
       <div style="font-size:.85rem;color:var(--text-2)">
