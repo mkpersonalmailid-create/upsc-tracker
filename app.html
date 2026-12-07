@@ -5856,6 +5856,9 @@
               <div style="display: flex; justify-content: center; margin-top: 22px">
                 <button class="btn btn-premium btn-lg" id="upgradeNowBtn">💎 Upgrade Now</button>
               </div>
+              <!-- 👇 यह नई लाइन जोड़ें 👇 -->
+              ${window.getPremiumComparisonHTML()}
+              <!-- 👆 यहाँ तक 👆 -->
             </div>
             <div class="card" style="margin-top: 26px">
               <div class="card-header"><span class="card-title-lg">Payment History</span></div>
@@ -13996,6 +13999,7 @@ ${
     <script src="JS/onboarding.js?v=2"></script>
     <script src="/JS/receipt-downloader.js"></script>
     <script src="/JS/home-page.js?v=1"></script>
+    <script src="/JS/premium-comparison.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
