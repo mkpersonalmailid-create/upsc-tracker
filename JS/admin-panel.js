@@ -858,17 +858,7 @@ ${kpi('Tablet', tabletPush, 'devices', '#8B5CF6', '')}
               ${p.discoverable !== false ? '✓ Public' : '✕ Hidden'}
             </button>
           </td>
-                    <td>
-            <button class="anp-toggle-public" data-user-id="${p.id}" data-public="${p.discoverable !== false}" 
-              style="padding:5px 12px;border-radius:20px;font-size:.65rem;font-weight:800;border:1px solid;
-              ${
-                p.discoverable !== false
-                  ? 'background:rgba(16,185,129,.15);color:#34D399;border-color:rgba(16,185,129,.4)'
-                  : 'background:rgba(239,68,68,.15);color:#F87171;border-color:rgba(239,68,68,.4)'
-              }">
-              ${p.discoverable !== false ? '✓ Public' : '✕ Hidden'}
-            </button>
-          </td>
+        
           
           <!-- 👇 YE NAYA CODE YAHAN ADD KARO 👇 -->
           <td>
@@ -1679,18 +1669,22 @@ ${kpi('Tablet', tabletPush, 'devices', '#8B5CF6', '')}
 
     /* ── Fetch announcements + notifications ── */
     let announcements = [],
-      allNotifs = [];
+      allNotifs = [],
+      pushData = []; // 👈 यहाँ pushData जोड़ें
     try {
-      const [r1, r2] = await Promise.all([
+      const [r1, r2, r3] = await Promise.all([
+        // 👈 r3 जोड़ें
         supa.from('site_announcements').select('*').order('updated_at', { ascending: false }).limit(50),
         supa
           .from('user_notifications')
           .select('id, user_id, title, message, type, read, created_at')
           .order('created_at', { ascending: false })
           .limit(100),
+        supa.from('push_subscriptions').select('user_id, device_type'), // 👈 यह नई लाइन जोड़ें
       ]);
       announcements = r1.data || [];
       allNotifs = r2.data || [];
+      pushData = r3.data || []; // 👈 यहाँ डेटा सेव करें
     } catch (e) {
       console.warn('[admin content]', e);
     }
@@ -2288,6 +2282,64 @@ ${kpi('Tablet', tabletPush, 'devices', '#8B5CF6', '')}
                     <td><strong style="color:var(--text)">${escHtml(req.name || '—')}</strong><br><span style="font-size:.66rem;color:var(--text-3)">${escHtml(req.email || '')}</span></td>
                     <td><strong style="color:var(--text)">${escHtml(par.name || '—')}</strong><br><span style="font-size:.66rem;color:var(--text-3)">${escHtml(par.email || '')}</span></td>
                     <td>${relTime(l.created_at)}</td>
+                  </tr>`;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`
+      }
+    </div>`),
+    );
+
+    /* ── Removed / Rejected Requests Table ── */
+    wrap.appendChild(
+      elFrom(`<div class="anp-card">
+      ${sectionHead('🚫', 'Removed / Rejected', `${rejected.length} cancelled`, '')}
+      ${
+        rejected.length === 0
+          ? emptyState('📭', 'No cancelled requests', 'Rejected or removed requests will appear here.')
+          : `<div class="anp-table-scroll">
+            <table class="anp-table">
+              <thead>
+                <tr>
+                  <th>From (Requester)</th>
+                  <th>To (Partner)</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rejected
+                  .map((l) => {
+                    const req = profMap[l.requester_id] || {};
+                    const par = profMap[l.partner_id] || {};
+
+                    const dateStr = l.updated_at || l.created_at || null;
+                    const fmtDate = dateStr
+                      ? new Date(dateStr).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })
+                      : '—';
+
+                    let statusPill = '';
+                    if (l.status === 'rejected' || l.status === 'declined') {
+                      statusPill =
+                        '<span class="anp-pill" style="background:rgba(239,68,68,.15);color:#f87171">Declined</span>';
+                    } else if (l.status === 'removed') {
+                      statusPill =
+                        '<span class="anp-pill" style="background:var(--card-2);color:var(--text-3)">Removed</span>';
+                    } else {
+                      statusPill = `<span class="anp-pill free">${escHtml(l.status)}</span>`;
+                    }
+
+                    return `<tr>
+                    <td><strong style="color:var(--text)">${escHtml(req.name || '—')}</strong><br><span style="font-size:.66rem;color:var(--text-3)">${escHtml(req.email || '')}</span></td>
+                    <td><strong style="color:var(--text)">${escHtml(par.name || '—')}</strong><br><span style="font-size:.66rem;color:var(--text-3)">${escHtml(par.email || '')}</span></td>
+                    <td>${statusPill}</td>
+                    <td>${fmtDate}</td>
                   </tr>`;
                   })
                   .join('')}
