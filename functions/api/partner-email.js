@@ -38,9 +38,6 @@ export async function onRequest(context) {
               </div>
               <p style="color: #9ca3af; font-size: 14px; text-align: center; margin-bottom: 0;">Open the app to accept or decline the request.</p>
             </div>
-            <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
-              © 2026 UPSC Study Tracker. All rights reserved.
-            </div>
           </div>
         `;
       } else {
@@ -71,9 +68,6 @@ export async function onRequest(context) {
                 <a href="https://upscstudytracker.co.in/app#partner" style="background: linear-gradient(135deg, #10b981, #34d399); color: #ffffff; text-decoration: none; padding: 14px 36px; border-radius: 12px; font-weight: 800; font-size: 16px; display: inline-block; box-shadow: 0 8px 24px rgba(16,185,129,0.4);">Go to Dashboard</a>
               </div>
             </div>
-            <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
-              © 2026 UPSC Study Tracker. All rights reserved.
-            </div>
           </div>
         `;
       } else {
@@ -81,8 +75,9 @@ export async function onRequest(context) {
       }
     }
 
+    // 👇 यहाँ हमने एरर मैसेज में बदलाव किया है ताकि पता चले कि क्या आ रहा है 👇
     if (!emailTo || !emailSubject || !emailHtml) {
-      return new Response(`No email triggered.`, { status: 200 });
+      return new Response(`No email triggered. Type: ${type}, Status: ${partnerLink.status}`, { status: 200 });
     }
 
     // Brevo API से ईमेल भेजें
