@@ -13,8 +13,9 @@ export async function onRequest(context) {
     if (!partnerLink) return new Response('No record found in payload', { status: 200 });
 
     let emailTo, emailSubject, emailHtml;
+    const logoUrl = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 
-    // Case 1: New Request (INSERT)
+    // 🔔 केस 1: नई रिक्वेस्ट भेजी गई (INSERT)
     if (type === 'INSERT' && partnerLink.status === 'pending') {
       const partnerProfile = await getProfile(partnerLink.partner_id, env);
       const requesterProfile = await getProfile(partnerLink.requester_id, env);
@@ -22,13 +23,32 @@ export async function onRequest(context) {
       if (partnerProfile && partnerProfile.email) {
         emailTo = partnerProfile.email;
         emailSubject = `🤝 New Study Partner Request from ${requesterProfile?.name || 'An Aspirant'}`;
-        emailHtml = `<h2>New Study Partner Request</h2><p>Hi <b>${partnerProfile.name || 'Aspirant'}</b>,</p><p><b>${requesterProfile?.name || 'Someone'}</b> wants to be your study partner!</p><p>Open the app to accept or decline.</p><a href="https://upscstudytracker.co.in/app#partner">View Request</a>`;
+
+        emailHtml = `
+          <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9fafb; padding: 20px; border-radius: 16px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+              <img src="${logoUrl}" alt="UPSC Study Tracker" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);">
+            </div>
+            <div style="background-color: #ffffff; padding: 32px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
+              <h2 style="color: #1f2937; margin-top: 0; font-size: 22px; font-weight: 800; text-align: center;">New Study Partner Request 🤝</h2>
+              <p style="color: #4b5563; font-size: 16px; line-height: 1.6; margin-top: 20px;">Hi <strong>${partnerProfile.name || 'Aspirant'}</strong>,</p>
+              <p style="color: #4b5563; font-size: 16px; line-height: 1.6;"><strong style="color: #8b5cf6;">${requesterProfile?.name || 'Someone'}</strong> wants to be your study partner on UPSC Study Tracker. You both share the same optional subject and target year!</p>
+              <div style="text-align: center; margin: 36px 0;">
+                <a href="https://upscstudytracker.co.in/app#partner" style="background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #ffffff; text-decoration: none; padding: 14px 36px; border-radius: 12px; font-weight: 800; font-size: 16px; display: inline-block; box-shadow: 0 8px 24px rgba(236,72,153,0.4);">View Request</a>
+              </div>
+              <p style="color: #9ca3af; font-size: 14px; text-align: center; margin-bottom: 0;">Open the app to accept or decline the request.</p>
+            </div>
+            <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
+              © 2026 UPSC Study Tracker. All rights reserved.
+            </div>
+          </div>
+        `;
       } else {
-        return new Response('Error: Partner ka profile ya email nahi mila DB me.', { status: 200 });
+        return new Response('Error: Partner profile/email not found.', { status: 200 });
       }
     }
 
-    // Case 2: Request Accepted (UPDATE)
+    // 🔔 केस 2: रिक्वेस्ट एक्सेप्ट हुई (UPDATE)
     if (type === 'UPDATE' && partnerLink.status === 'accepted' && old_record?.status === 'pending') {
       const requesterProfile = await getProfile(partnerLink.requester_id, env);
       const partnerProfile = await getProfile(partnerLink.partner_id, env);
@@ -36,17 +56,36 @@ export async function onRequest(context) {
       if (requesterProfile && requesterProfile.email) {
         emailTo = requesterProfile.email;
         emailSubject = `✅ ${partnerProfile?.name || 'Your Partner'} accepted your request!`;
-        emailHtml = `<h2>Request Accepted!</h2><p>Hi <b>${requesterProfile.name || 'Aspirant'}</b>,</p><p><b>${partnerProfile?.name || 'Your partner'}</b> accepted your request.</p><a href="https://upscstudytracker.co.in/app#partner">Go to Dashboard</a>`;
+
+        emailHtml = `
+          <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9fafb; padding: 20px; border-radius: 16px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+              <img src="${logoUrl}" alt="UPSC Study Tracker" style="width: 70px; height: 70px; border-radius: 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+            </div>
+            <div style="background-color: #ffffff; padding: 32px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
+              <h2 style="color: #10b981; margin-top: 0; font-size: 22px; font-weight: 800; text-align: center;">Request Accepted! ✅</h2>
+              <p style="color: #4b5563; font-size: 16px; line-height: 1.6; margin-top: 20px;">Hi <strong>${requesterProfile.name || 'Aspirant'}</strong>,</p>
+              <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">Great news! <strong style="color: #10b981;">${partnerProfile?.name || 'Your partner'}</strong> has accepted your study partner request.</p>
+              <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">You can now compare your daily progress, chat, and stay accountable together.</p>
+              <div style="text-align: center; margin: 36px 0;">
+                <a href="https://upscstudytracker.co.in/app#partner" style="background: linear-gradient(135deg, #10b981, #34d399); color: #ffffff; text-decoration: none; padding: 14px 36px; border-radius: 12px; font-weight: 800; font-size: 16px; display: inline-block; box-shadow: 0 8px 24px rgba(16,185,129,0.4);">Go to Dashboard</a>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
+              © 2026 UPSC Study Tracker. All rights reserved.
+            </div>
+          </div>
+        `;
       } else {
-        return new Response('Error: Requester ka profile ya email nahi mila DB me.', { status: 200 });
+        return new Response('Error: Requester profile/email not found.', { status: 200 });
       }
     }
 
     if (!emailTo || !emailSubject || !emailHtml) {
-      return new Response(`No email triggered. Type: ${type}, Status: ${partnerLink.status}`, { status: 200 });
+      return new Response(`No email triggered.`, { status: 200 });
     }
 
-    // Send Email via Brevo
+    // Brevo API से ईमेल भेजें
     const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
