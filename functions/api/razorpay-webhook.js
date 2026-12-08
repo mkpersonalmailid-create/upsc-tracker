@@ -13,7 +13,10 @@ function hex(buf) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function onRequestPost({ request, env }) {
+// 🌟 MAIN FUNCTION (Returns response instantly)
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
   try {
     const rawBody = await request.text();
     const signature = request.headers.get('x-razorpay-signature') || '';
@@ -31,6 +34,7 @@ export async function onRequestPost({ request, env }) {
     const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(rawBody));
     const expected = hex(sigBuf);
     if (expected.length !== signature.length) return json({ error: 'Invalid signature' }, 400);
+
     let m = 0;
     for (let i = 0; i < expected.length; i++) m |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
     if (m !== 0) return json({ error: 'Invalid signature' }, 400);
@@ -45,9 +49,24 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: true, event, ignored: true });
     }
 
+    // 🌟 BACKGROUND PROCESSING: Cloudflare ko bol rahe hain ki ye kaam background me kare
+    // Isse response turant jayega, aur database slow hone se Razorpay timeout nahi hoga.
+    context.waitUntil(processDatabase(payload, sub, event, env));
+
+    // 🌟 TURANT 200 OK RETURN KARO
+    return json({ ok: true, event, received: true });
+  } catch (e) {
+    console.error('webhook parse/verify error:', e);
+    return json({ error: 'Server error', message: e.message }, 500);
+  }
+}
+
+// 🌟 BACKGROUND DATABASE FUNCTION (Yahan tumhara saara purana logic hai)
+async function processDatabase(payload, sub, event, env) {
+  try {
     const subscriptionId = sub.id;
     const userId = sub.notes?.user_id;
-    if (!userId) return json({ error: 'No user_id in subscription notes' }, 400);
+    if (!userId) return; // Agar user_id nahi hai, background me chup-chaap return ho jao
 
     const now = new Date().toISOString();
     const currentEnd = sub.current_end ? new Date(sub.current_end * 1000).toISOString() : null;
@@ -56,17 +75,10 @@ export async function onRequestPost({ request, env }) {
     let updateData = {};
 
     switch (event) {
-      // ═══ User ne UPI app me mandate approve kiya ═══
       case 'subscription.authenticated':
         status = 'authenticated';
-        updateData = {
-          status,
-          razorpay_subscription_id: subscriptionId,
-          updated_at: now,
-        };
+        updateData = { status, razorpay_subscription_id: subscriptionId, updated_at: now };
         break;
-
-      // ═══ Subscription active ho gaya (mandate + first charge) ═══
       case 'subscription.activated':
       case 'subscription.charged':
         status = 'active';
@@ -79,25 +91,20 @@ export async function onRequestPost({ request, env }) {
           updated_at: now,
         };
         break;
-
       case 'subscription.completed':
         status = 'completed';
         updateData = { status, updated_at: now };
         break;
-
       case 'subscription.cancelled':
         status = 'cancelled';
         updateData = { status, updated_at: now };
         break;
-
       case 'subscription.halted':
         status = 'halted';
         updateData = { status, updated_at: now };
         break;
-
       default:
-        console.log('Unhandled event:', event);
-        return json({ ok: true, event, ignored: true });
+        return; // Unhandled event
     }
 
     // ═══ UPDATE existing subscription row ═══
@@ -124,7 +131,6 @@ export async function onRequestPost({ request, env }) {
 
     // ═══ Agar row exist nahi karti → INSERT karo ═══
     if (!Array.isArray(patchedRows) || patchedRows.length === 0) {
-      console.log('No existing row — inserting new subscription record');
       await fetch(`${env.SUPABASE_URL}/rest/v1/subscriptions`, {
         method: 'POST',
         headers: {
@@ -169,8 +175,19 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
-    // ═══ Membership upgrade jab activate ho ═══
+    // ═══ Membership upgrade / downgrade ═══
+    let membership = null;
     if (event === 'subscription.activated' || event === 'subscription.charged') {
+      membership = 'premium';
+    } else if (
+      event === 'subscription.cancelled' ||
+      event === 'subscription.halted' ||
+      event === 'subscription.completed'
+    ) {
+      membership = 'free';
+    }
+
+    if (membership) {
       await fetch(`${env.SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
         method: 'PATCH',
         headers: {
@@ -178,27 +195,12 @@ export async function onRequestPost({ request, env }) {
           Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ membership: 'premium' }),
+        body: JSON.stringify({ membership }),
       });
     }
 
-    // ═══ Membership downgrade jab cancel/halt/complete ho ═══
-    if (event === 'subscription.cancelled' || event === 'subscription.halted' || event === 'subscription.completed') {
-      await fetch(`${env.SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
-        method: 'PATCH',
-        headers: {
-          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-          Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ membership: 'free' }),
-      });
-    }
-
-    console.log('Webhook processed:', event, 'for sub:', subscriptionId, 'status:', status);
-    return json({ ok: true, event, status, subscriptionId });
-  } catch (e) {
-    console.error('webhook error:', e);
-    return json({ error: 'Server error', message: e.message }, 500);
+    console.log('Webhook processed successfully:', event, 'for sub:', subscriptionId);
+  } catch (error) {
+    console.error('Background DB processing error:', error);
   }
 }

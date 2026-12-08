@@ -67,6 +67,8 @@ export async function onRequestPost({ request, env }) {
       planName,
       expiryDays,
       subscriptionId = null;
+    // ✅ Naya variable yahan saaf tareeke se declare kiya
+    let _subscriptionExpiryISO = null;
 
     // Fetch actual payment details directly from Razorpay (Safest way to get amount)
     const pRes = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
@@ -111,7 +113,7 @@ export async function onRequestPost({ request, env }) {
       subscriptionId = razorpay_subscription_id;
       const currentEnd = sub.current_end ? sub.current_end * 1000 : Date.now() + 30 * 86400000;
       expiryDays = Math.max(1, Math.round((currentEnd - Date.now()) / 86400000));
-      var _subscriptionExpiryISO = new Date(currentEnd).toISOString();
+      _subscriptionExpiryISO = new Date(currentEnd).toISOString();
     }
     // ============ ONE-TIME ORDER VERIFY (yearly / monthly_once) ============
     else if (razorpay_order_id) {
@@ -154,7 +156,38 @@ export async function onRequestPost({ request, env }) {
     if (dupeRes.ok) {
       const dupes = await dupeRes.json();
       if (Array.isArray(dupes) && dupes.length > 0) {
-        return json({ success: true, already_processed: true, plan: planName });
+        // ✅ Duplicate payment mila, ab DB se user ki actual expiry nikalte hain
+        let existingExpiry =
+          _subscriptionExpiryISO || new Date(Date.now() + (expiryDays || 30) * 86400000).toISOString();
+
+        try {
+          const existSubRes = await fetch(
+            `${env.SUPABASE_URL}/rest/v1/subscriptions?user_id=eq.${user.id}&select=expiry_date`,
+            {
+              headers: {
+                apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+                Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY,
+              },
+            },
+          );
+          if (existSubRes.ok) {
+            const existData = await existSubRes.json();
+            if (existData && existData.length > 0 && existData[0].expiry_date) {
+              existingExpiry = existData[0].expiry_date;
+            }
+          }
+        } catch (e) {
+          console.warn('Could not fetch existing expiry for duplicate:', e);
+        }
+
+        // Ab frontend ko poora data bhejo
+        return json({
+          success: true,
+          already_processed: true,
+          plan: planName,
+          expiry: existingExpiry,
+          amount: amount,
+        });
       }
     }
 
@@ -231,7 +264,7 @@ export async function onRequestPost({ request, env }) {
 
     // ============ Sync profiles.membership ============
     try {
-      await fetch(`${env.SUPABASE_URL}/rest/v1/profiles?id=eq.${user.id}`, {
+      const profileRes = await fetch(`${env.SUPABASE_URL}/rest/v1/profiles?id=eq.${user.id}`, {
         method: 'PATCH',
         headers: {
           apikey: env.SUPABASE_SERVICE_ROLE_KEY,
@@ -240,13 +273,19 @@ export async function onRequestPost({ request, env }) {
           Prefer: 'return=minimal',
         },
         body: JSON.stringify({
-          membership: 'premium', // ✅ Fixed typo (missing quotes)
+          membership: 'premium',
           email: user.email,
           updated_at: new Date().toISOString(),
         }),
       });
+
+      // ✅ Check karo ki Supabase ne sach me update kiya ya nahi
+      if (!profileRes.ok) {
+        const errText = await profileRes.text();
+        console.error('Profile membership sync failed:', errText);
+      }
     } catch (e) {
-      console.warn('profile membership sync error:', e.message);
+      console.warn('profile membership sync network error:', e.message);
     }
 
     // ============ Log payment ============

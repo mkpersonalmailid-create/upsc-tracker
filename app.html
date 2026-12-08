@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>UPSC Tracker · Study Smarter</title>
+    <title>UPSC STUDY TRACKER · Study Smarter</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -2060,6 +2060,25 @@
       .ts-rev3 {
         background: rgba(168, 85, 247, 0.15);
         color: #c4b5fd;
+      }
+      /* ✅ Light Theme Fix for Syllabus Status Badges */
+      [data-theme='light'] .ts-not_started {
+        background: #e5e7eb !important;
+        color: #4b5563 !important;
+      }
+      [data-theme='light'] .ts-learning {
+        background: rgba(251, 191, 36, 0.25) !important;
+        color: #b45309 !important; /* Dark Amber */
+      }
+      [data-theme='light'] .ts-completed {
+        background: rgba(16, 185, 129, 0.2) !important;
+        color: #047857 !important; /* Dark Green */
+      }
+      [data-theme='light'] .ts-rev1,
+      [data-theme='light'] .ts-rev2,
+      [data-theme='light'] .ts-rev3 {
+        background: rgba(168, 85, 247, 0.15) !important;
+        color: #6d28d9 !important; /* Dark Purple */
       }
       .syl-topic-name {
         flex: 1;
@@ -5062,7 +5081,7 @@
           <div class="app-loader-logo" id="appLoaderLogo">
             <img
               src="apple-touch-icon.png"
-              alt="UPSC Tracker Logo"
+              alt="UPSC Study Tracker Logo"
               id="appLoaderImg"
               style="width: 100%; height: 100%; object-fit: cover"
             />
@@ -5255,7 +5274,7 @@
             />
           </div>
           <div class="logo-text-wrap">
-            <div class="logo-text">UPSC TRACKER</div>
+            <div class="logo-text">UPSC STUDY TRACKER</div>
             <div class="logo-tagline">Track · Analyze · Crack</div>
           </div>
           <button class="sidebar-close-mobile" id="sidebarClose" title="Close">✕</button>

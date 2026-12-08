@@ -232,8 +232,10 @@
         display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
         gap:8px; position:relative; z-index:1;
       }
+            /* ✅ Step 1: Base Light Theme Fix */
       .anv2-hero-card {
-        background: rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.08);
+        background: rgba(255,255,255,.6); 
+        border:1px solid rgba(168,85,247,.18);
         border-radius:10px; padding:10px 11px;
         display:flex; flex-direction:column; gap:2px; min-width:0;
       }
@@ -245,8 +247,19 @@
       .anv2-hero-card .val {
         font-size: clamp(1rem, 2.6vw, 1.35rem);
         font-weight: 900; letter-spacing:-.02em; line-height:1.1;
-        background: linear-gradient(135deg, #fff, #c4b5fd);
+        background: linear-gradient(135deg, #1a0f2e, #7c3aed);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      }
+
+      /* ✅ Dark Theme Override (Taki purana look wapas aaye) */
+      [data-theme='dark'] .anv2-hero-card {
+        background: rgba(0,0,0,.28); 
+        border:1px solid rgba(255,255,255,.08);
+      }
+      [data-theme='dark'] .anv2-hero-card .val {
+        background: linear-gradient(135deg, #fff, #c4b5fd);
+        -webkit-background-clip: text; background-clip: text;
+      }
       }
       .anv2-hero-card .sub { font-size:.62rem; color:var(--text-3); overflow:hidden; text-overflow:ellipsis; }
       .anv2-hero-card.accent-pink .val { background: linear-gradient(135deg, #f9a8d4, #ec4899); -webkit-background-clip: text; background-clip: text; }
