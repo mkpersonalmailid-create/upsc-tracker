@@ -91,7 +91,7 @@ export async function onRequest(context) {
         'api-key': env.BREVO_API_KEY,
       },
       body: JSON.stringify({
-        sender: { name: 'UPSC Study Tracker', email: 'upscstudytracker@gmail.com' },
+        sender: { name: 'UPSC Study Tracker', email: 'updates@upscstudytracker.co.in' },
         to: [{ email: emailTo }],
         subject: emailSubject,
         htmlContent: emailHtml,
