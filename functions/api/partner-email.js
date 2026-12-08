@@ -15,8 +15,11 @@ export async function onRequest(context) {
     let emailTo, emailSubject, emailHtml;
     const logoUrl = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 
-    // 🔔 केस 1: नई रिक्वेस्ट भेजी गई (INSERT)
-    if (type === 'INSERT' && partnerLink.status === 'pending') {
+    // 🔔 केस 1: नई रिक्वेस्ट भेजी गई (INSERT) या री-सेंड की गई (UPDATE to pending)
+    if (
+      (type === 'INSERT' && partnerLink.status === 'pending') ||
+      (type === 'UPDATE' && partnerLink.status === 'pending' && old_record?.status !== 'pending')
+    ) {
       const partnerProfile = await getProfile(partnerLink.partner_id, env);
       const requesterProfile = await getProfile(partnerLink.requester_id, env);
 
