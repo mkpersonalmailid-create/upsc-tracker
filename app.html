@@ -5868,7 +5868,7 @@
                   >Why UPSC Study Tracker</span
                 >
                 <h3
-                  style="font-size: 1.5rem; font-weight: 900; color: var(--text); margin-top: 8px; margin-bottom: 8px"
+                  style="font-size: 1.6rem; font-weight: 900; color: var(--text); margin-top: 8px; margin-bottom: 8px"
                 >
                   How We Compare
                 </h3>
@@ -5877,6 +5877,7 @@
                 </p>
               </div>
 
+              <!-- Comparison Table -->
               <div
                 style="
                   width: 100%;
@@ -5885,68 +5886,88 @@
                   border: 1px solid var(--border);
                   background: var(--card);
                   margin-bottom: 40px;
+                  padding: 2px;
                 "
               >
-                <table style="width: 100%; min-width: 800px; border-collapse: collapse; text-align: left">
+                <table
+                  style="width: 100%; min-width: 800px; border-collapse: separate; border-spacing: 0; text-align: left"
+                >
                   <thead>
-                    <tr style="background: rgba(168, 85, 247, 0.08); border-bottom: 1px solid var(--border)">
+                    <tr>
                       <th
                         style="
-                          padding: 16px 20px;
+                          padding: 18px 20px;
                           font-size: 0.8rem;
                           font-weight: 800;
                           color: var(--text-2);
                           text-transform: uppercase;
                           width: 22%;
+                          border-bottom: 1px solid var(--border);
                         "
                       >
                         Feature
                       </th>
+
+                      <!-- HIGHLIGHTED COLUMN HEADER -->
                       <th
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.8rem;
+                          padding: 18px 20px;
+                          font-size: 1rem;
                           font-weight: 900;
                           color: var(--purple);
                           text-transform: uppercase;
-                          width: 20%;
-                          background: rgba(168, 85, 247, 0.12);
+                          width: 24%;
+                          background: linear-gradient(180deg, rgba(168, 85, 247, 0.25), rgba(168, 85, 247, 0.1));
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 2px solid var(--purple);
+                          border-top-left-radius: 12px;
+                          border-top-right-radius: 12px;
+                          text-align: center;
+                          box-shadow: 0 -4px 15px rgba(168, 85, 247, 0.15);
                         "
                       >
-                        UPSC Study Tracker
+                        ✨ UPSC STUDY TRACKER ✨
                       </th>
+
                       <th
                         style="
-                          padding: 16px 20px;
+                          padding: 18px 20px;
                           font-size: 0.8rem;
                           font-weight: 800;
                           color: var(--text-2);
                           text-transform: uppercase;
-                          width: 19%;
+                          width: 18%;
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
                         Notion
                       </th>
                       <th
                         style="
-                          padding: 16px 20px;
+                          padding: 18px 20px;
                           font-size: 0.8rem;
                           font-weight: 800;
                           color: var(--text-2);
                           text-transform: uppercase;
-                          width: 19%;
+                          width: 18%;
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
                         Google Sheets
                       </th>
                       <th
                         style="
-                          padding: 16px 20px;
+                          padding: 18px 20px;
                           font-size: 0.8rem;
                           font-weight: 800;
                           color: var(--text-2);
                           text-transform: uppercase;
-                          width: 20%;
+                          width: 18%;
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
                         Other Apps
@@ -5954,132 +5975,355 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr style="border-bottom: 1px solid var(--border)">
-                      <td style="padding: 16px 20px; font-size: 0.88rem; font-weight: 700; color: var(--text)">
+                    <!-- Row 1 -->
+                    <tr>
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.9rem;
+                          font-weight: 700;
+                          color: var(--text);
+                          border-bottom: 1px solid var(--border);
+                        "
+                      >
                         Setup Time
+                      </td>
+
+                      <!-- HIGHLIGHTED CELL -->
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 1rem;
+                          color: var(--text);
+                          font-weight: 800;
+                          background: rgba(168, 85, 247, 0.08);
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+                          text-align: center;
+                          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                        "
+                      >
+                        <span style="color: var(--green); font-size: 1.3rem; font-weight: 900; margin-right: 8px"
+                          >✓</span
+                        >
+                        60 Sec (Zero Setup)
+                      </td>
+
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> 2-3 Days
                       </td>
                       <td
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.88rem;
-                          color: #e2d9f3;
-                          background: rgba(168, 85, 247, 0.05);
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
-                        <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> 60 Seconds (Zero
-                        Setup)
+                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Manual Entry
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> 2-3 Days
-                        (Templates)
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Manual Formatting
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> 15-30 Mins
                       </td>
                     </tr>
-                    <tr style="border-bottom: 1px solid var(--border)">
-                      <td style="padding: 16px 20px; font-size: 0.88rem; font-weight: 700; color: var(--text)">
+
+                    <!-- Row 2 -->
+                    <tr>
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.9rem;
+                          font-weight: 700;
+                          color: var(--text);
+                          border-bottom: 1px solid var(--border);
+                        "
+                      >
                         Study With Partner
                       </td>
+
+                      <!-- HIGHLIGHTED CELL -->
                       <td
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.88rem;
-                          color: #e2d9f3;
-                          background: rgba(168, 85, 247, 0.05);
+                          padding: 18px 20px;
+                          font-size: 1rem;
+                          color: var(--text);
+                          font-weight: 800;
+                          background: rgba(168, 85, 247, 0.08);
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+                          text-align: center;
+                          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
                         "
                       >
-                        <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Built-in
-                        Matching
+                        <span style="color: var(--green); font-size: 1.3rem; font-weight: 900; margin-right: 8px"
+                          >✓</span
+                        >
+                        Built-in Matching
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Not Available
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Not Available
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Not Available
                       </td>
                     </tr>
-                    <tr style="border-bottom: 1px solid var(--border)">
-                      <td style="padding: 16px 20px; font-size: 0.88rem; font-weight: 700; color: var(--text)">
+
+                    <!-- Row 3 -->
+                    <tr>
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.9rem;
+                          font-weight: 700;
+                          color: var(--text);
+                          border-bottom: 1px solid var(--border);
+                        "
+                      >
                         4-Mode Timer + PiP
                       </td>
+
+                      <!-- HIGHLIGHTED CELL -->
                       <td
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.88rem;
-                          color: #e2d9f3;
-                          background: rgba(168, 85, 247, 0.05);
+                          padding: 18px 20px;
+                          font-size: 1rem;
+                          color: var(--text);
+                          font-weight: 800;
+                          background: rgba(168, 85, 247, 0.08);
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+                          text-align: center;
+                          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
                         "
                       >
-                        <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Advanced Modes
+                        <span style="color: var(--green); font-size: 1.3rem; font-weight: 900; margin-right: 8px"
+                          >✓</span
+                        >
+                        Advanced Modes
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> External Timer
-                        Needed
+
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> External Needed
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Not Available
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Basic Timer Only
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Basic Timer
                       </td>
                     </tr>
-                    <tr style="border-bottom: 1px solid var(--border)">
-                      <td style="padding: 16px 20px; font-size: 0.88rem; font-weight: 700; color: var(--text)">
+
+                    <!-- Row 4 -->
+                    <tr>
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.9rem;
+                          font-weight: 700;
+                          color: var(--text);
+                          border-bottom: 1px solid var(--border);
+                        "
+                      >
                         Pre-Integrated Syllabus
+                      </td>
+
+                      <!-- HIGHLIGHTED CELL -->
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 1rem;
+                          color: var(--text);
+                          font-weight: 800;
+                          background: rgba(168, 85, 247, 0.08);
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+                          text-align: center;
+                          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                        "
+                      >
+                        <span style="color: var(--green); font-size: 1.3rem; font-weight: 900; margin-right: 8px"
+                          >✓</span
+                        >
+                        Prelims & Mains GS
+                      </td>
+
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Manual Copy
                       </td>
                       <td
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.88rem;
-                          color: #e2d9f3;
-                          background: rgba(168, 85, 247, 0.05);
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
-                        <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Prelims & Mains
-                        GS
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Paid / Manual
-                        Copy
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
                         <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> Manual Entry
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
                         <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Included
                       </td>
                     </tr>
+
+                    <!-- Row 5 -->
                     <tr>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; font-weight: 700; color: var(--text)">
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.9rem;
+                          font-weight: 700;
+                          color: var(--text);
+                          border-bottom-left-radius: 12px;
+                        "
+                      >
                         Pricing
+                      </td>
+
+                      <!-- HIGHLIGHTED CELL -->
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 1.05rem;
+                          color: var(--purple);
+                          font-weight: 900;
+                          background: linear-gradient(0deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.08));
+                          border-left: 2px solid var(--purple);
+                          border-right: 2px solid var(--purple);
+                          border-bottom: 2px solid var(--purple);
+                          border-bottom-left-radius: 12px;
+                          border-bottom-right-radius: 12px;
+                          text-align: center;
+                          box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15);
+                        "
+                      >
+                        <span style="color: var(--green); font-size: 1.3rem; font-weight: 900; margin-right: 8px"
+                          >✓</span
+                        >
+                        ₹99/month
+                      </td>
+
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Free / Paid
                       </td>
                       <td
                         style="
-                          padding: 16px 20px;
-                          font-size: 0.88rem;
-                          color: #e2d9f3;
-                          background: rgba(168, 85, 247, 0.05);
-                          font-weight: 700;
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
                         "
                       >
-                        <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Free Core
-                        (₹99/mo Pro)
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--amber); font-weight: 900; margin-right: 6px">~</span> Free / Paid
-                      </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
                         <span style="color: var(--green); font-weight: 900; margin-right: 6px">✓</span> Free
                       </td>
-                      <td style="padding: 16px 20px; font-size: 0.88rem; color: var(--text-2)">
-                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> ₹500–₹1000/mo
+                      <td
+                        style="
+                          padding: 18px 20px;
+                          font-size: 0.85rem;
+                          color: var(--text-2);
+                          border-bottom: 1px solid var(--border);
+                          text-align: center;
+                        "
+                      >
+                        <span style="color: var(--red); font-weight: 900; margin-right: 6px">✕</span> ₹500-1000
                       </td>
                     </tr>
                   </tbody>
