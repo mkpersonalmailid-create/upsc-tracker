@@ -413,7 +413,9 @@
     try {
       const [r1, r2, r3, r4, r5] = await Promise.all([
         // 👈 r5 add kiya
-        supa.from('profiles').select('id, name, email, is_admin, created_at, last_seen'),
+        supa
+          .from('profiles')
+          .select('id, name, email, is_admin, created_at, last_seen, app_installed, device_type, push_enabled'),
         supa.from('payments').select('user_id, amount, created_at, status'),
         supa.from('subscriptions').select('user_id, plan, status, amount, expiry_date'),
         supa.from('support_tickets').select('id, status'),
@@ -452,9 +454,10 @@
     const openTickets = tickets.filter((t) => t.status === 'open').length;
 
     // 👈 NAYA: Device Tracking KPI
-    const mobilePush = pushSubs.filter((s) => s.device_type === 'mobile').length;
-    const tabletPush = pushSubs.filter((s) => s.device_type === 'tablet').length;
-    const desktopPush = pushSubs.filter((s) => s.device_type === 'desktop' || !s.device_type).length;
+    const mobileUsers = profiles.filter((p) => p.device_type === 'mobile').length;
+    const desktopUsers = profiles.filter((p) => p.device_type === 'desktop').length;
+    const tabletUsers = profiles.filter((p) => p.device_type === 'tablet').length;
+    const pushOnUsers = profiles.filter((p) => p.push_enabled === true).length;
 
     /* ── KPI Row ── */
     wrap.appendChild(
@@ -465,11 +468,10 @@
       ${kpi('MAU', mau, 'active 30d', '#06B6D4', 'mau')}
       ${kpi('MRR', '₹' + (mrr / 100).toFixed(0), activeSubsList.length + ' active subs', '#FBBF24', 'mrr')}
       ${kpi('This Month', '₹' + (thisMonthRev / 100).toFixed(0), 'revenue', '#EC4899', 'thisMonthRev')}
-      ${kpi('Active Subs', activeSubsList.length, `${subs.filter((s) => s.plan === 'yearly').length} yearly`, '#8B5CF6', 'activeSubs')}
-      ${kpi('Open Tickets', openTickets, 'need reply', '#EF4444', 'openTickets')}
-      ${kpi('Desktop', desktopPush, 'devices', '#06B6D4', '')}
-${kpi('Mobile', mobilePush, 'devices', '#F97316', '')}
-${kpi('Tablet', tabletPush, 'devices', '#8B5CF6', '')}
+      ${kpi('📱 Mobile', mobileUsers, 'users', '#F97316', '')}
+      ${kpi('💻 Desktop', desktopUsers, 'users', '#06B6D4', '')}
+      ${kpi('📟 Tablet', tabletUsers, 'users', '#8B5CF6', '')}
+      ${kpi('🔔 Push ON', pushOnUsers, 'allowed notifs', '#10B981', '')}
     </div>`),
     );
 
@@ -860,15 +862,17 @@ ${kpi('Tablet', tabletPush, 'devices', '#8B5CF6', '')}
           </td>
         
           
-          <!-- 👇 YE NAYA CODE YAHAN ADD KARO 👇 -->
-          <td>
-            ${
-              p.app_installed
-                ? '<span class="anp-pill active" style="background:rgba(16,185,129,.15);color:#34D399;font-size:0.65rem;padding:4px 8px;border-radius:12px;font-weight:bold;">📱 Installed</span>'
-                : '<span class="anp-pill free" style="font-size:0.65rem;padding:4px 8px;border-radius:12px;">🌐 Web Only</span>'
-            }
+                    <td>
+            <div style="font-size:0.7rem; color:var(--text-2); font-weight:700;">
+              ${p.device_type === 'mobile' ? '📱 Mobile' : p.device_type === 'tablet' ? '📟 Tablet' : p.device_type === 'desktop' ? '💻 Desktop' : '🌐 Unknown'}
+            </div>
+            <div style="font-size:0.65rem; font-weight:800; color:${p.app_installed ? '#34D399' : '#6E5F8C'}; margin-top:2px;">
+              ${p.app_installed ? '✓ Installed (PWA)' : 'Web Only'}
+            </div>
+            <div style="font-size:0.65rem; font-weight:800; color:${p.push_enabled ? '#FBBF24' : '#EF4444'}; margin-top:2px;">
+              ${p.push_enabled ? '🔔 Push ON' : '🔕 Push OFF'}
+            </div>
           </td>
-          <!-- 👆 YAHAN TAK 👆 -->
         </tr>`;
         })
         .join('');
