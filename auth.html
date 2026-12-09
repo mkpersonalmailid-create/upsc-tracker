@@ -108,7 +108,7 @@
       /* ═══════════ MAIN AUTH LAYOUT ═══════════ */
       .auth-wrapper {
         width: 100%;
-        max-width: 1100px;
+        max-width: 1150px;
         padding: 20px;
         position: relative;
         z-index: 1;
@@ -118,7 +118,7 @@
 
       .auth-card {
         display: grid;
-        grid-template-columns: 1.1fr 1fr;
+        grid-template-columns: 1.15fr 1fr;
         width: 100%;
         background: rgba(23, 16, 38, 0.7);
         backdrop-filter: blur(20px);
@@ -126,7 +126,7 @@
         border-radius: 32px;
         overflow: hidden;
         box-shadow: var(--shadow-lg);
-        height: 720px; /* 🔥 FIXED HEIGHT TO STOP LAYOUT JUMP */
+        height: 760px; /* 🔥 FIXED HEIGHT TO STOP LAYOUT JUMP */
       }
 
       /* LEFT SIDE - IMAGE & DYNAMIC TEXT */
@@ -147,37 +147,49 @@
         z-index: 0;
       }
 
-      /* Dark gradient to make text readable */
+      /* Darker gradient to make text and features pop out */
       .auth-visual::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(8, 4, 15, 0.85) 0%, rgba(8, 4, 15, 0.98) 100%);
+        background: linear-gradient(135deg, rgba(8, 4, 15, 0.9) 0%, rgba(8, 4, 15, 0.98) 100%);
         z-index: 1;
       }
 
       .auth-visual-content {
         position: relative;
         z-index: 2;
-        text-align: left;
         display: flex;
         flex-direction: column;
         height: 100%;
-        justify-content: space-between;
+        justify-content: center;
+        max-width: 460px;
+      }
+
+      /* BRAND & LOGO */
+      .visual-brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .visual-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+      }
+      .visual-brand-text {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
       }
 
       .visual-top {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
       }
-      /* NEW LOGO STYLE */
-      .visual-logo {
-        width: 54px;
-        height: 54px;
-        border-radius: 14px;
-        margin-bottom: 20px;
-        box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
-      }
-
       .auth-motto {
         font-size: 0.8rem;
         font-weight: 800;
@@ -198,32 +210,49 @@
         color: var(--text-2);
       }
 
+      /* FEATURES LIST */
       .visual-features {
         display: flex;
         flex-direction: column;
         gap: 10px;
-        margin-top: auto;
       }
+      /* Premium Purple Glass Background for Features */
       .auth-feature {
         display: flex;
-        align-items: center;
-        gap: 12px;
+        align-items: flex-start;
+        gap: 14px;
         font-size: 0.85rem;
         color: #fff;
-        font-weight: 600;
-        background: rgba(0, 0, 0, 0.4);
-        padding: 10px 14px;
+        background: rgba(168, 85, 247, 0.12);
+        padding: 12px 16px;
         border-radius: 12px;
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: transform 0.2s;
+        border: 1px solid rgba(168, 85, 247, 0.25);
+        transition:
+          transform 0.2s,
+          background 0.2s;
       }
       .auth-feature:hover {
         transform: translateX(4px);
-        background: rgba(0, 0, 0, 0.5);
+        background: rgba(168, 85, 247, 0.2);
+        border-color: rgba(168, 85, 247, 0.4);
       }
       .auth-feature-ico {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .auth-feature-text strong {
+        color: #fff;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .auth-feature-text span {
+        color: var(--text-2);
+        font-size: 0.8rem;
+        line-height: 1.4;
+        display: block;
       }
 
       /* RIGHT SIDE - FORM */
@@ -668,41 +697,74 @@
 
     <main class="auth-wrapper">
       <div class="auth-card">
-        <!-- LEFT SIDE: IMAGE & DYNAMIC TEXT -->
+        <!-- LEFT SIDE: IMAGE, LOGO & FEATURES -->
         <div class="auth-visual">
           <img src="Cinematic UPSC Study Desk at Sunset.png" alt="UPSC Study Desk" class="bg-img" />
 
           <div class="auth-visual-content">
-            <div class="visual-top">
-              <!-- Added Logo Here -->
+            <!-- Logo & Brand -->
+            <div class="visual-brand">
               <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" class="visual-logo" />
+              <div class="visual-brand-text">UPSC<br />Study Tracker</div>
+            </div>
 
+            <div class="visual-top">
               <div class="auth-motto">Track · Analyze · Crack</div>
               <!-- Dynamic Heading -->
               <h1 class="visual-heading" id="visualHeading">Welcome back</h1>
               <p class="visual-subheading" id="visualSubheading">Sign in to continue your journey</p>
             </div>
 
+            <!-- 7 Premium Features -->
             <div class="visual-features">
               <div class="auth-feature">
-                <span class="auth-feature-ico">⏱</span>
-                <span>4-Mode Study Timer & PiP</span>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">📖</span>
-                <span>Pre-Integrated UPSC Syllabus</span>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">🤝</span>
-                <span>Study with Partner (NEW)</span>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">🔄</span>
-                <span>GoalMax Smart Revision</span>
+                <span class="auth-feature-ico">⏱️</span>
+                <div class="auth-feature-text">
+                  <strong>4-Mode Study Timer:</strong>
+                  <span>Stopwatch, Countdown, Pomodoro & Goal Study + PiP mode</span>
+                </div>
               </div>
               <div class="auth-feature">
                 <span class="auth-feature-ico">📊</span>
-                <span>Deep Work & PYQ Analytics</span>
+                <div class="auth-feature-text">
+                  <strong>Live Dashboard:</strong>
+                  <span>Exam countdown, daily/weekly/monthly hours & streak tracking</span>
+                </div>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">📖</span>
+                <div class="auth-feature-text">
+                  <strong>Pre-integrated UPSC Syllabus:</strong>
+                  <span>Prelims, CSAT & Mains with status badges</span>
+                </div>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">➕</span>
+                <div class="auth-feature-text">
+                  <strong>Custom Subjects:</strong>
+                  <span>Add State PCS or optional subjects anytime</span>
+                </div>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">🎯</span>
+                <div class="auth-feature-text">
+                  <strong>Daily & Weekly Goals:</strong>
+                  <span>Set target hours and track completion</span>
+                </div>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">📅</span>
+                <div class="auth-feature-text">
+                  <strong>Session History:</strong>
+                  <span>Filter past study logs by date, subject, or topic</span>
+                </div>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">📈</span>
+                <div class="auth-feature-text">
+                  <strong>Deep Work & PYQ Analytics:</strong>
+                  <span>Spot peak productivity hours and mock test accuracy trends</span>
+                </div>
               </div>
             </div>
           </div>
