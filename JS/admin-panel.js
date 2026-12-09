@@ -1674,24 +1674,33 @@
     /* ── Fetch announcements + notifications ── */
     let announcements = [],
       allNotifs = [],
-      pushData = []; // 👈 यहाँ pushData जोड़ें
+      pushData = [],
+      profiles = []; // 👈 profiles जोड़ें
     try {
-      const [r1, r2, r3] = await Promise.all([
-        // 👈 r3 जोड़ें
+      const [r1, r2, r3, r4] = await Promise.all([
         supa.from('site_announcements').select('*').order('updated_at', { ascending: false }).limit(50),
         supa
           .from('user_notifications')
           .select('id, user_id, title, message, type, read, created_at')
           .order('created_at', { ascending: false })
-          .limit(100),
-        supa.from('push_subscriptions').select('user_id, device_type'), // 👈 यह नई लाइन जोड़ें
+          .limit(200), // Limit बढ़ा दी ताकि सिस्टम मैसेज हटाने के बाद भी बाकी बचें
+        supa.from('push_subscriptions').select('user_id, device_type'),
+        supa.from('profiles').select('id, name'), // 👈 Users के नाम फेच करें
       ]);
       announcements = r1.data || [];
-      allNotifs = r2.data || [];
-      pushData = r3.data || []; // 👈 यहाँ डेटा सेव करें
+
+      // 👇 सिस्टम नोटिफिकेशन्स को हटा दें
+      const systemTitles = ['Study Partner Request Declined', 'New Study Partner Request'];
+      allNotifs = (r2.data || []).filter((n) => !systemTitles.includes(n.title));
+
+      pushData = r3.data || [];
+      profiles = r4.data || [];
     } catch (e) {
       console.warn('[admin content]', e);
     }
+
+    const profMap = {};
+    profiles.forEach((p) => (profMap[p.id] = p));
 
     /* ── Announcement Manager ── */
     const active = announcements.find((a) => a.active);
@@ -1771,9 +1780,12 @@
               .slice(0, 30)
               .map(
                 (n) => `
-              <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
+                            <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap">
-                  <strong style="font-size:.78rem;color:var(--text)">${escHtml(n.title || '—')}</strong>
+                  <div>
+                    <strong style="font-size:.78rem;color:var(--text)">${escHtml(n.title || '—')}</strong>
+                    <div style="font-size:.65rem;color:var(--text-3)">To: ${escHtml(profMap[n.user_id]?.name || 'Unknown User')}</div>
+                  </div>
                   <span class="anp-pill ${n.read ? 'closed' : 'open'}" style="font-size:.58rem">${n.read ? '✓ Read' : '● Unread'}</span>
                 </div>
                 <div style="font-size:.76rem;color:var(--text-2);line-height:1.5">${escHtml(n.message || '')}</div>
