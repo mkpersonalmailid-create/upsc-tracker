@@ -1,6 +1,13 @@
 export async function onRequest(context) {
   const { request, env } = context;
 
+  // 👇 NAYA CODE: Security Check (Webhook Secret)
+  const authHeader = request.headers.get('Authorization');
+  if (!authHeader || authHeader !== `Bearer ${env.PARTNER_WEBHOOK_SECRET}`) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+  // 👆 NAYA CODE KHATAM 👆
+
   if (request.method !== 'POST') {
     return new Response('Method Not Allowed', { status: 405 });
   }
