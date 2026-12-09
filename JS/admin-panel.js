@@ -1692,6 +1692,32 @@
       // 👇 सिस्टम नोटिफिकेशन्स को हटा दें
       const systemTitles = ['Study Partner Request Declined', 'New Study Partner Request'];
       allNotifs = (r2.data || []).filter((n) => !systemTitles.includes(n.title));
+      // 👇 नया कोड: एक जैसे मैसेज को ग्रुप करें 👇
+      const groupedMap = {};
+      allNotifs.forEach((n) => {
+        // टाइटल, मैसेज और टाइम (मिनट तक) को मिलाकर एक Key बनाएं
+        const timeKey = new Date(n.created_at).toISOString().slice(0, 16); // YYYY-MM-DDTHH:mm
+        const key = `${n.title}__${n.message}__${timeKey}`;
+
+        if (!groupedMap[key]) {
+          groupedMap[key] = {
+            title: n.title,
+            message: n.message,
+            type: n.type,
+            created_at: n.created_at,
+            read_count: 0,
+            total_count: 0,
+            user_ids: [],
+          };
+        }
+        groupedMap[key].total_count++;
+        groupedMap[key].user_ids.push(n.user_id);
+        if (n.read) groupedMap[key].read_count++;
+      });
+
+      // ग्रुप किए गए डेटा को ऐरे में बदलें और टाइम के हिसाब से सॉर्ट करें
+      allNotifs = Object.values(groupedMap).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      // 👆 --------------------------------------------- 👆
 
       pushData = r3.data || [];
       profiles = r4.data || [];
@@ -1780,13 +1806,25 @@
               .slice(0, 30)
               .map(
                 (n) => `
-                            <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
+                              <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap">
                   <div>
                     <strong style="font-size:.78rem;color:var(--text)">${escHtml(n.title || '—')}</strong>
-                    <div style="font-size:.65rem;color:var(--text-3)">To: ${escHtml(profMap[n.user_id]?.name || 'Unknown User')}</div>
+                    
+                    <div style="font-size:.65rem;color:var(--text-3)">
+                      ${
+                        n.total_count > 1
+                          ? `To: ${n.total_count} Users (${n.read_count} read)`
+                          : `To: ${escHtml(profMap[n.user_ids[0]]?.name || 'Unknown User')}`
+                      }
+                    </div>
                   </div>
-                  <span class="anp-pill ${n.read ? 'closed' : 'open'}" style="font-size:.58rem">${n.read ? '✓ Read' : '● Unread'}</span>
+                  
+                  ${
+                    n.total_count > 1
+                      ? '<span class="anp-pill open" style="font-size:.58rem;background:rgba(168,85,247,.15);color:#C4B5FD">📢 Broadcast</span>'
+                      : `<span class="anp-pill ${n.read_count > 0 ? 'closed' : 'open'}" style="font-size:.58rem">${n.read_count > 0 ? '✓ Read' : '● Unread'}</span>`
+                  }
                 </div>
                 <div style="font-size:.76rem;color:var(--text-2);line-height:1.5">${escHtml(n.message || '')}</div>
                 <div style="font-size:.66rem;color:var(--text-3);margin-top:6px">${relTime(n.created_at)}</div>
