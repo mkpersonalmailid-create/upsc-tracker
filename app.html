@@ -15271,60 +15271,75 @@ ${
       })();
     </script>
     <script>
-      // === FINAL 100% WORKING PAGE RESTORE FIX ===
+      // === FINAL HASH ROUTER FIX (No clash with app's native routing) ===
       (function () {
-        // 1. Jab user kisi page pe click kare, toh usko save karo
+        // 1. Click hone par URL me hash (#) update karo
         document.addEventListener('click', function (e) {
-          // Sidebar ke button ko dhundho
           const navItem = e.target.closest('.nav-item');
           if (navItem) {
-            // Button ka text nikaalo (jaise "Dashboard" ya "Study")
-            let pageName = navItem.innerText.trim().split('\n')[0].trim();
-
-            // Save kar do browser ki memory me
-            if (pageName) {
-              localStorage.setItem('upsc_saved_page', pageName);
+            // Button ka data-view ya text nikaalo
+            let viewName = navItem.getAttribute('data-view');
+            if (!viewName) {
+              // Agar data-view nahi hai, toh text se naam banao (e.g. "Study Partner" -> "study-partner")
+              viewName = navItem.innerText.trim().split('\n')[0].toLowerCase().replace(/\s+/g, '-');
+            }
+            // URL me #view-name add kar do (bina refresh kiye)
+            if (viewName && viewName !== 'home') {
+              history.replaceState(null, null, '#' + viewName);
+            } else if (viewName === 'home') {
+              history.replaceState(null, null, window.location.pathname);
             }
           }
         });
 
-        // 2. Jab user refresh kare, toh saved page ko wapas kholo
+        // 2. Page Refresh hone par URL ka hash padho aur wapas load karo
         window.addEventListener('load', function () {
-          const savedPage = localStorage.getItem('upsc_saved_page');
-          if (!savedPage) return; // Agar kuch save nahi hai, toh kuch mat karo
+          // URL se # hata kar naam nikaalo (jaise "dashboard" ya "study-partner")
+          const hash = window.location.hash.replace('#', '');
+
+          if (!hash) return; // Agar koi hash nahi hai (matlab home page hai), toh kuch mat karo
 
           let attempts = 0;
           const checkInterval = setInterval(() => {
             attempts++;
 
-            // Sidebar ke saare buttons lo
+            // Sidebar ke saare buttons dhundho
             const navItems = document.querySelectorAll('.nav-item');
+            if (navItems.length === 0) return;
 
-            if (navItems.length > 0) {
-              // Check karo ki kya hum pehle se hi sahi page pe hain?
-              const activeItem = document.querySelector('.nav-item.active');
-              if (activeItem) {
-                let activeName = activeItem.innerText.trim().split('\n')[0].trim();
-                if (activeName === savedPage) {
-                  clearInterval(checkInterval); // Hum sahi page pe hain, kuch karne ki zaroorat nahi
-                  return;
-                }
-              }
-
-              // Agar nahi, toh us button ko dhundo jiska naam savedPage hai
-              for (let item of navItems) {
-                let itemName = item.innerText.trim().split('\n')[0].trim();
-                if (itemName === savedPage) {
-                  item.click(); // Exact wahi button click karo
-                  clearInterval(checkInterval);
-                  return;
-                }
+            // Check karo ki kya pehle se hi sahi page khula hua hai?
+            const activeItem = document.querySelector('.nav-item.active');
+            if (activeItem) {
+              let activeView =
+                activeItem.getAttribute('data-view') ||
+                activeItem.innerText.trim().split('\n')[0].toLowerCase().replace(/\s+/g, '-');
+              if (activeView === hash) {
+                clearInterval(checkInterval); // Sahi page pe hain, kuch mat karo
+                return;
               }
             }
 
-            // 15 second tak try karne ke baad ruk jao (taaki infinite loop na chale)
-            if (attempts > 30) clearInterval(checkInterval);
-          }, 500);
+            // Agar nahi, toh match karo aur click karo
+            for (let item of navItems) {
+              let itemView =
+                item.getAttribute('data-view') ||
+                item.innerText.trim().split('\n')[0].toLowerCase().replace(/\s+/g, '-');
+
+              // Compare karo hash se
+              if (itemView === hash || item.innerText.toLowerCase().includes(hash.replace(/-/g, ' '))) {
+                item.click();
+                clearInterval(checkInterval);
+                return;
+              }
+            }
+
+            // 15 second baad try karna band kar do (agar button hi na mile toh)
+            if (attempts > 30) {
+              clearInterval(checkInterval);
+              // Failsafe: URL se hash hata do taaki user fasne na
+              history.replaceState(null, null, window.location.pathname);
+            }
+          }, 500); // Har 500ms me check karega
         });
       })();
     </script>
