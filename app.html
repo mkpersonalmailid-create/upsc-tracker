@@ -8842,6 +8842,7 @@ ${
         document.body.innerHTML = `
     <div style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999">
       <div style="max-width:440px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 28px;box-shadow:0 24px 64px rgba(0,0,0,.55)">
+        
         <div style="text-align:center;margin-bottom:24px">
           <div style="width:70px;height:70px;margin:0 auto 16px;border-radius:20px;background:linear-gradient(135deg,#8B5CF6,#EC4899);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 10px 32px rgba(168,85,247,.45)">🔐</div>
           <h1 style="font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px;color:var(--text)">Set Your Password</h1>
@@ -8852,16 +8853,24 @@ ${
 
         <div id="setPwMsg" style="padding:12px 14px;border-radius:11px;font-size:.83rem;margin-bottom:14px;display:none"></div>
 
+        <!-- NEW PASSWORD FIELD WITH EYE ICON -->
         <div style="margin-bottom:14px">
           <label style="font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--text-2);text-transform:uppercase;display:block;margin-bottom:6px">New Password</label>
-          <input type="password" id="newPw1" placeholder="At least 6 characters" 
-            style="width:100%;background:var(--bg-2);border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;font-size:.9rem;color:var(--text);outline:none">
+          <div style="position:relative;">
+            <input type="password" id="newPw1" placeholder="At least 6 characters" 
+              style="width:100%;background:var(--bg-2);border:1.5px solid var(--border);border-radius:11px;padding:12px 40px 12px 14px;font-size:.9rem;color:var(--text);outline:none">
+            <button type="button" onclick="togglePassword('newPw1', this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-3);padding:0;">👁️</button>
+          </div>
         </div>
 
+        <!-- CONFIRM PASSWORD FIELD WITH EYE ICON -->
         <div style="margin-bottom:20px">
           <label style="font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--text-2);text-transform:uppercase;display:block;margin-bottom:6px">Confirm Password</label>
-          <input type="password" id="newPw2" placeholder="Re-enter password"
-            style="width:100%;background:var(--bg-2);border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;font-size:.9rem;color:var(--text);outline:none">
+          <div style="position:relative;">
+            <input type="password" id="newPw2" placeholder="Re-enter password"
+              style="width:100%;background:var(--bg-2);border:1.5px solid var(--border);border-radius:11px;padding:12px 40px 12px 14px;font-size:.9rem;color:var(--text);outline:none">
+            <button type="button" onclick="togglePassword('newPw2', this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text-3);padding:0;">👁️</button>
+          </div>
         </div>
 
         <button id="savePwBtn" 
@@ -8925,6 +8934,19 @@ ${
             btn.textContent = '🔐 Set Password & Continue';
           }
         };
+      }
+
+      /* ═══════════════ TOGGLE PASSWORD VISIBILITY FUNCTION ═══════════════ */
+      // Ye function Eye icon pe click karne par password ko show/hide karega
+      function togglePassword(inputId, iconElement) {
+        const input = document.getElementById(inputId);
+        if (input.type === 'password') {
+          input.type = 'text';
+          iconElement.innerHTML = '🙈'; // Hide icon
+        } else {
+          input.type = 'password';
+          iconElement.innerHTML = '👁️'; // Show icon
+        }
       }
 
       /* ═══ APP LOADER HELPERS (UPDATED) ═══ */
