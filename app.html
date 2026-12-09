@@ -15271,41 +15271,58 @@ ${
       })();
     </script>
     <script>
-      // === 100% Safe Page Refresh Persistence ===
+      // === 100% SAFE PAGE REFRESH FIX (No URL conflict, No Layout break) ===
       (function () {
-        // 1. Jab page load ho, toh URL ka hash (#) check karo
-        window.addEventListener('DOMContentLoaded', () => {
-          const hash = window.location.hash.replace('#', '');
-
-          if (hash) {
-            // App ko load hone do (thoda wait karo)
-            setTimeout(() => {
-              // Sidebar me us page ka button dhundo
-              const navItems = document.querySelectorAll('.nav-item');
-              for (let item of navItems) {
-                // Button ke text ya data-attribute se match karo
-                const text = item.innerText.trim().toLowerCase();
-                const dataView = item.getAttribute('data-view') || item.getAttribute('onclick') || '';
-
-                if (text.includes(hash) || dataView.includes(hash)) {
-                  item.click(); // Sirf tab click karo jab page match ho jaye
-                  break;
-                }
-              }
-            }, 600); // 600ms ka time diya hai taaki Supabase aur app properly load ho jaye
-          }
+        // 1. PAGE SAVE LOGIC: Jab bhi koi page active ho, use browser memory me save karo
+        const observer = new MutationObserver((mutations) => {
+          mutations.forEach((m) => {
+            if (m.target.classList.contains('view') && m.target.classList.contains('active')) {
+              // View ka ID nikaalo (jaise: view-dashboard)
+              sessionStorage.setItem('upsc_last_view', m.target.id);
+            }
+          });
         });
 
-        // 2. Jab user kisi page pe click kare, toh URL me # add karo
-        document.addEventListener('click', (e) => {
-          const navItem = e.target.closest('.nav-item');
-          if (navItem) {
-            // Agar koi naya page click hua, toh uska naam nikaalo
-            const label = navItem.querySelector('.nav-label')?.innerText.trim();
-            if (label) {
-              // URL me #Notes, #Planner, #Home save ho jayega (bina refresh kiye)
-              history.replaceState(null, null, '#' + label.toLowerCase().replace(/\s+/g, '-'));
-            }
+        // App load hone par sabhi views ko track karna shuru karo
+        window.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+            document.querySelectorAll('.view').forEach((view) => {
+              observer.observe(view, { attributes: true, attributeFilter: ['class'] });
+            });
+          }, 1000); // 1 sec wait taaki app properly load ho jaye
+        });
+
+        // 2. PAGE RESTORE LOGIC: Jab user refresh kare, toh saved page wapas kholo
+        window.addEventListener('load', () => {
+          const savedViewId = sessionStorage.getItem('upsc_last_view');
+
+          // Agar user pehle se kisi dusre page pe tha (Home ko chhod kar)
+          if (savedViewId && savedViewId !== 'view-home') {
+            let attempts = 0;
+            const checkApp = setInterval(() => {
+              attempts++;
+              const viewName = savedViewId.replace('view-', ''); // 'dashboard', 'planner' etc.
+
+              // Check karo ki app ka showView function load hua ya nahi
+              if (typeof window.showView === 'function') {
+                window.showView(viewName); // Direct app ka function call karo
+                clearInterval(checkApp);
+              } else {
+                // Agar function nahi mila, toh sidebar ke button pe click karo
+                const navItems = document.querySelectorAll('.nav-item');
+                let clicked = false;
+                for (let item of navItems) {
+                  if (item.innerText.trim().toLowerCase().includes(viewName)) {
+                    item.click();
+                    clicked = true;
+                    break;
+                  }
+                }
+                if (clicked) clearInterval(checkApp);
+              }
+
+              if (attempts > 20) clearInterval(checkApp); // 10 sec baad try karna band kar do
+            }, 500);
           }
         });
       })();
