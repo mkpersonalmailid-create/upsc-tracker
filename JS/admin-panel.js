@@ -1348,9 +1348,29 @@
     /* ── Feature adoption (from user_activity) ── */
     const featureUsage = {};
     activities.forEach((a) => {
-      if (a.event_type === 'view_change' && a.event_data && a.event_data.view) {
-        const v = a.event_data.view;
-        featureUsage[v] = (featureUsage[v] || 0) + 1;
+      if (a.event_type && a.event_type.includes('view') && a.event_data) {
+        let viewName = null;
+
+        // अगर डेटा स्ट्रिंग (String) के रूप में है, तो उसे JSON में बदलें
+        if (typeof a.event_data === 'string') {
+          try {
+            const parsed = JSON.parse(a.event_data);
+            viewName = parsed.view || parsed.view_name || parsed.tab;
+          } catch (e) {
+            // अगर JSON नहीं है, तो शायद वो सीधा नाम ही है
+            if (a.event_data.length < 20) viewName = a.event_data;
+          }
+        }
+        // अगर डेटा पहले से Object है
+        else if (typeof a.event_data === 'object') {
+          viewName = a.event_data.view || a.event_data.view_name || a.event_data.tab;
+        }
+
+        if (viewName) {
+          // पहला अक्षर बड़ा करें (जैसे home -> Home)
+          const formattedName = viewName.charAt(0).toUpperCase() + viewName.slice(1);
+          featureUsage[formattedName] = (featureUsage[formattedName] || 0) + 1;
+        }
       }
     });
     const featureEntries = Object.entries(featureUsage)
