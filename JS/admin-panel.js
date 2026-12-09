@@ -2031,10 +2031,7 @@
         <label>Message</label>
         <textarea id="anpCronMsg" rows="3" style="min-height:80px" maxlength="200">Aaj ka target set karo aur padhai shuru karein!</textarea>
       </div>
-      <div class="field">
-        <label>Service Role Key (sb_secret_...)</label>
-        <input type="password" id="anpCronKey" placeholder="sb_secret_...">
-      </div>
+      
       
       <button class="btn btn-primary" id="anpCronSave" style="margin-top:8px">💾 Save Cron Job</button>
     </div>`),
@@ -2131,9 +2128,9 @@
       const time = document.getElementById('anpCronTime').value;
       const title = document.getElementById('anpCronTitle').value.trim();
       const msg = document.getElementById('anpCronMsg').value.trim();
-      const key = document.getElementById('anpCronKey').value.trim();
 
-      if (!jobName || !time || !title || !msg || !key) {
+      // 👈 'key' wala validation hata diya hai
+      if (!jobName || !time || !title || !msg) {
         toast('All fields are required!', 'err');
         return;
       }
@@ -2155,14 +2152,29 @@
       btn.textContent = '⏳ Saving...';
 
       try {
-        const { error } = await supa.rpc('manage_daily_cron', {
-          p_job_name: jobName, // 👈 Yahan naya naam jayega
-          p_time_utc: cronFormat,
-          p_title: title,
-          p_body: msg,
-          p_service_key: key,
+        // 👈 NAYA CODE: Cloudflare Function Call
+        const {
+          data: { session },
+        } = await supa.auth.getSession();
+        if (!session) throw new Error('No active session found');
+
+        const response = await fetch('/api/setup-cron', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + session.access_token,
+          },
+          body: JSON.stringify({
+            jobName: jobName,
+            cronFormat: cronFormat,
+            title: title,
+            msg: msg,
+          }),
         });
-        if (error) throw error;
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Failed to create job');
+
         toast('✅ Cron job scheduled successfully!', 'ok');
         window.renderAdmin(); // List refresh hogi
       } catch (e) {
