@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -12,8 +12,6 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <link rel="stylesheet" href="/CSS/website-theme.css" />
 
     <style>
       /* ═══════════ RESET & VARIABLES ═══════════ */
@@ -39,22 +37,6 @@
         --grad-1: linear-gradient(135deg, #8b5cf6, #ec4899);
         --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
         --t: 0.25s cubic-bezier(0.2, 0, 0, 1);
-        --max: 1400px;
-        --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
-      }
-
-      /* Light Theme Overrides */
-      html[data-theme='light'] {
-        --bg: #f7f4fb;
-        --bg-2: #ffffff;
-        --card: #ffffff;
-        --card-2: #f3edfb;
-        --border: rgba(15, 23, 42, 0.1);
-        --border-2: rgba(15, 23, 42, 0.2);
-        --text: #0f172a;
-        --text-2: #334155;
-        --text-3: #475569;
-        --shadow-lg: 0 24px 64px rgba(139, 92, 246, 0.15);
       }
 
       html,
@@ -68,13 +50,13 @@
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         min-height: 100vh;
-        overflow-x: hidden;
-        transition:
-          background 0.3s,
-          color 0.3s;
+        overflow: hidden;
       }
+
+      /* Ambient Background */
       body::before {
         content: '';
         position: fixed;
@@ -82,212 +64,78 @@
         pointer-events: none;
         z-index: 0;
         background:
-          radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
-          radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.1), transparent 45%);
+          radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.15), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12), transparent 45%);
       }
 
-      /* ═══════════ NAVBAR (Exact from about.html) ═══════════ */
-      .navbar {
+      /* ═══════════ BACK BUTTON (Floating) ═══════════ */
+      .back-home {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        padding: 18px 0;
-        background: rgba(8, 4, 15, 0.5);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border-bottom: 1px solid transparent;
-        transition: all 0.4s var(--ios-ease);
-      }
-      .navbar.scrolled {
-        background: rgba(8, 4, 15, 0.88);
-        border-bottom-color: var(--border);
-        padding: 12px 0;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-      }
-      html[data-theme='light'] .navbar {
-        background: rgba(255, 255, 255, 0.85);
-        border-bottom-color: rgba(0, 0, 0, 0.05);
-      }
-      html[data-theme='light'] .navbar.scrolled {
-        background: rgba(255, 255, 255, 0.95);
-      }
-
-      .nav-wrap {
-        max-width: var(--max);
-        margin: 0 auto;
-        padding: 0 32px;
-      }
-      .nav-inner {
-        display: flex;
-        justify-content: space-between;
+        top: 24px;
+        left: 24px;
+        display: inline-flex;
         align-items: center;
-      }
-      .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 800;
-        font-size: 1.05rem;
-        color: var(--text);
-        text-decoration: none;
-        transition: transform 0.3s var(--ios-spring);
-      }
-      .nav-logo:hover {
-        transform: scale(1.02);
-      }
-      .nav-logo img {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-      }
-      .nav-links a {
-        font-size: 0.9rem;
-        color: var(--text-2);
-        font-weight: 600;
-        text-decoration: none;
-        transition: color 0.25s;
-        white-space: nowrap;
-      }
-      .nav-links a:not(.nav-cta):hover {
-        color: var(--text);
-      }
-
-      .nav-dropdown {
-        position: relative;
-      }
-      .nav-dropdown-trigger {
-        background: none;
-        border: none;
-        font-size: 0.9rem;
-        color: var(--text-2);
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-family: inherit;
-      }
-      .nav-badge-new {
-        background: var(--grad-1);
-        color: #fff;
-        font-size: 0.6rem;
-        padding: 2px 6px;
-        border-radius: 10px;
-        font-weight: 800;
-      }
-      .nav-dropdown-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: var(--bg-2);
-        border: 1px solid var(--border);
+        gap: 8px;
+        padding: 10px 18px;
+        background: rgba(23, 16, 38, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(168, 85, 247, 0.25);
         border-radius: 12px;
-        padding: 8px;
-        width: 220px;
-        display: none;
-        flex-direction: column;
-        gap: 2px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        z-index: 10;
-      }
-      .nav-dropdown:hover .nav-dropdown-menu {
-        display: flex;
-      }
-      .nav-dropdown-menu a {
-        display: block;
-        padding: 8px 12px;
-        border-radius: 8px;
+        color: #a99bc7;
         font-size: 0.85rem;
-        color: var(--text-2);
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s var(--t);
+        z-index: 1000;
+        font-family: var(--font);
       }
-      .nav-dropdown-menu a:hover {
+      .back-home:hover {
         background: rgba(168, 85, 247, 0.15);
-        color: var(--text);
-      }
-
-      .nav-cta {
-        background: var(--grad-1);
-        color: #fff !important;
-        padding: 11px 22px;
-        border-radius: 12px;
-        font-weight: 800;
-        font-size: 0.86rem;
-        box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
-        transition: all 0.3s var(--ios-spring);
-      }
-      .nav-cta:hover {
+        border-color: rgba(168, 85, 247, 0.5);
+        color: #fff;
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(236, 72, 153, 0.55);
-        filter: brightness(1.08);
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
       }
-
-      .theme-toggle {
-        background: transparent;
-        border: none;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text-2);
-        font-size: 1.1rem;
-        transition: 0.3s;
+      .back-home svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s;
       }
-      .theme-toggle::before {
-        content: '☀️' !important;
-      }
-      html[data-theme='light'] .theme-toggle::before {
-        content: '🌙' !important;
-      }
-
-      @media (max-width: 960px) {
-        .nav-links {
-          display: none;
-        }
+      .back-home:hover svg {
+        transform: translateX(-3px);
       }
 
       /* ═══════════ MAIN AUTH LAYOUT ═══════════ */
       .auth-wrapper {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 120px 20px 60px;
+        width: 100%;
+        max-width: 1100px;
+        padding: 20px;
         position: relative;
         z-index: 1;
+        display: flex;
+        justify-content: center;
       }
 
       .auth-card {
         display: grid;
         grid-template-columns: 1.1fr 1fr;
         width: 100%;
-        max-width: 1050px;
-        background: var(--card);
+        background: rgba(23, 16, 38, 0.7);
+        backdrop-filter: blur(20px);
         border: 1px solid var(--border);
         border-radius: 32px;
         overflow: hidden;
         box-shadow: var(--shadow-lg);
-        min-height: 600px; /* Prevents layout jump on tab switch */
+        min-height: 650px;
       }
 
-      /* LEFT SIDE - IMAGE & BRANDING */
+      /* LEFT SIDE - IMAGE & DYNAMIC TEXT */
       .auth-visual {
         position: relative;
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        padding: 48px;
+        justify-content: center;
+        padding: 56px;
         overflow: hidden;
       }
       .auth-visual img.bg-img {
@@ -298,12 +146,13 @@
         object-fit: cover;
         z-index: 0;
       }
-      /* Dark gradient so text is ALWAYS readable in both themes */
+
+      /* Dark gradient to make text readable */
       .auth-visual::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(8, 4, 15, 0.98) 0%, rgba(8, 4, 15, 0.6) 50%, rgba(8, 4, 15, 0.2) 100%);
+        background: linear-gradient(135deg, rgba(8, 4, 15, 0.8) 0%, rgba(8, 4, 15, 0.95) 100%);
         z-index: 1;
       }
 
@@ -311,79 +160,96 @@
         position: relative;
         z-index: 2;
         text-align: left;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
       }
+
+      .visual-top {
+        margin-bottom: 40px;
+        margin-top: 20px;
+      } /* Spacing adjusted for back button */
       .auth-motto {
         font-size: 0.8rem;
         font-weight: 800;
         letter-spacing: 0.15em;
         color: var(--pink);
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         text-transform: uppercase;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
       }
-      .auth-visual-content h2 {
-        font-size: 2.2rem;
+      .visual-heading {
+        font-size: 2.4rem;
         font-weight: 900;
         line-height: 1.15;
-        margin-bottom: 24px;
-        color: #fff !important;
-        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        margin-bottom: 12px;
+        color: #fff;
+      }
+      .visual-subheading {
+        font-size: 1.05rem;
+        color: var(--text-2);
       }
 
-      .auth-features {
+      .visual-features {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
+        margin-top: auto;
       }
       .auth-feature {
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 0.88rem;
+        gap: 14px;
+        font-size: 0.9rem;
         color: #fff;
         font-weight: 600;
         background: rgba(0, 0, 0, 0.4);
-        padding: 10px 14px;
-        border-radius: 12px;
+        padding: 12px 16px;
+        border-radius: 14px;
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: transform 0.2s;
+      }
+      .auth-feature:hover {
+        transform: translateX(4px);
+        background: rgba(0, 0, 0, 0.5);
       }
       .auth-feature-ico {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
       }
 
       /* RIGHT SIDE - FORM */
       .auth-form-side {
-        padding: 48px 56px;
+        padding: 56px 64px;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        background: var(--card);
+        background: transparent;
       }
 
-      .auth-form-header {
-        margin-bottom: 32px;
+      /* Mobile Headings (Hidden on Desktop) */
+      .mobile-headings {
+        display: none;
+        margin-bottom: 24px;
       }
-      .auth-form-header h2 {
-        font-size: 2rem;
+      .mobile-headings h2 {
+        font-size: 1.8rem;
         font-weight: 900;
-        letter-spacing: -0.02em;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
         color: var(--text);
       }
-      .auth-form-header .sub {
+      .mobile-headings p {
+        font-size: 0.95rem;
         color: var(--text-2);
-        font-size: 1rem;
       }
 
       /* TABS */
       .auth-tabs {
         display: flex;
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.3);
         border-radius: 14px;
         padding: 6px;
-        margin-bottom: 28px;
+        margin-bottom: 32px;
         border: 1px solid var(--border);
       }
       .auth-tab {
@@ -420,7 +286,7 @@
         text-transform: uppercase;
       }
       .field input {
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.3);
         border: 1.5px solid var(--border);
         border-radius: 12px;
         padding: 15px 16px;
@@ -433,7 +299,7 @@
       .field input:focus {
         border-color: var(--purple);
         box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
-        background: var(--card);
+        background: rgba(0, 0, 0, 0.5);
       }
 
       /* Email Suffix */
@@ -441,7 +307,7 @@
         position: relative;
         display: flex;
         align-items: center;
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.3);
         border: 1.5px solid var(--border);
         border-radius: 12px;
         transition: var(--t);
@@ -449,7 +315,7 @@
       .email-input-wrap:focus-within {
         border-color: var(--purple);
         box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
-        background: var(--card);
+        background: rgba(0, 0, 0, 0.5);
       }
       .email-input-wrap input {
         flex: 1;
@@ -589,7 +455,7 @@
         border-radius: 12px;
         font-weight: 800;
         font-size: 0.95rem;
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.3);
         border: 1.5px solid var(--border);
         color: var(--text);
         cursor: pointer;
@@ -600,7 +466,7 @@
         gap: 10px;
       }
       .google-btn:hover {
-        background: var(--card);
+        background: rgba(0, 0, 0, 0.5);
         border-color: var(--border-2);
       }
       .auth-foot {
@@ -729,200 +595,84 @@
       }
 
       /* ═══════════ RESPONSIVE (MOBILE) ═══════════ */
-      @media (max-width: 960px) {
+      @media (max-width: 900px) {
+        body {
+          overflow-y: auto;
+          align-items: flex-start;
+          padding-top: 80px;
+          padding-bottom: 40px;
+        }
         .auth-card {
           grid-template-columns: 1fr;
           max-width: 500px;
+          min-height: auto;
         }
         .auth-visual {
           display: none;
-        }
+        } /* Hide image on mobile */
+        .mobile-headings {
+          display: block;
+        } /* Show headings on mobile */
         .auth-form-side {
           padding: 40px 32px;
         }
-      }
-      @media (max-width: 600px) {
-        .auth-wrapper {
-          padding: 100px 16px 40px;
+
+        .back-home {
+          top: 20px;
+          left: 20px;
+          padding: 8px 14px;
+          font-size: 0.8rem;
         }
+      }
+      @media (max-width: 500px) {
         .auth-form-side {
           padding: 32px 24px;
         }
-        .auth-form-header h2 {
-          font-size: 1.7rem;
+        .mobile-headings h2 {
+          font-size: 1.6rem;
         }
-      }
-
-      /* ═══════════ FOOTER (Exact from about.html) ═══════════ */
-      footer {
-        padding: 60px 0 40px;
-        border-top: 1px solid var(--border);
-        background: var(--bg-2);
-        position: relative;
-        z-index: 1;
-        margin-top: auto;
-      }
-      .footer-wrap {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
-        gap: 60px;
-        margin-bottom: 64px;
-      }
-      @media (max-width: 768px) {
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 44px;
-        }
-      }
-      .footer-brand img {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        margin-bottom: 20px;
-        box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
-      }
-      .footer-brand p {
-        color: var(--text-3);
-        font-size: 0.9rem;
-        max-width: 320px;
-        line-height: 1.7;
-        margin-bottom: 24px;
-      }
-      .footer-social {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .footer-social a {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--text-2);
-        transition: all 0.3s ease;
-      }
-      .footer-social a svg {
-        width: 20px;
-        height: 20px;
-        fill: currentColor;
-      }
-      .footer-social a:hover {
-        background: var(--grad-1);
-        color: #fff;
-        border-color: transparent;
-        transform: translateY(-3px) scale(1.06);
-        box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45);
-      }
-      .footer-col h4 {
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--text);
-        margin-bottom: 22px;
-      }
-      .footer-col a {
-        display: block;
-        color: var(--text-3);
-        font-size: 0.9rem;
-        margin-bottom: 14px;
-        transition: all 0.3s ease;
-      }
-      .footer-col a:hover {
-        color: var(--purple);
-        transform: translateX(4px);
-      }
-      .footer-bottom {
-        padding-top: 36px;
-        border-top: 1px solid var(--border);
-        text-align: center;
-        color: var(--text-3);
-        font-size: 0.85rem;
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-      @media (max-width: 600px) {
-        .footer-bottom {
-          justify-content: center;
-          text-align: center;
+        .back-home {
+          top: 16px;
+          left: 16px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-      <div class="nav-wrap">
-        <div class="nav-inner">
-          <a href="/" class="nav-logo">
-            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker" />
-            <span>UPSC Study Tracker</span>
-          </a>
-          <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/#how">How it works</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#comparison">Compare</a>
-            <a href="/blog/">Blog</a>
+    <!-- Back to Home Button -->
+    <a href="/" class="back-home" title="Back to homepage">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      <span>Home</span>
+    </a>
 
-            <div class="nav-dropdown">
-              <button type="button" class="nav-dropdown-trigger">
-                Features <span class="nav-badge-new">NEW</span> ▾
-              </button>
-              <div class="nav-dropdown-menu">
-                <a href="/?tab=home#preview">Home Command Center</a>
-                <a href="/?tab=study#preview">Study Timer & PiP</a>
-                <a href="/?tab=dashboard#preview">Live Dashboard</a>
-                <a href="/?tab=calendar#preview">Study Calendar</a>
-                <a href="/?tab=analytics#preview">Deep Work Analytics</a>
-                <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
-                <a href="/?tab=insights#preview">Smart Insights</a>
-                <a href="/#features">Syllabus, Revision & Tests</a>
-              </div>
-            </div>
-
-            <a href="/#faq">FAQ</a>
-            <button
-              type="button"
-              class="theme-toggle"
-              id="themeToggle"
-              aria-label="Toggle light/dark theme"
-              title="Toggle theme"
-            ></button>
-            <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- MAIN AUTH SECTION -->
     <main class="auth-wrapper">
       <div class="auth-card">
-        <!-- LEFT SIDE: IMAGE & FEATURES -->
+        <!-- LEFT SIDE: IMAGE & DYNAMIC TEXT -->
         <div class="auth-visual">
           <img src="Cinematic UPSC Study Desk at Sunset.png" alt="UPSC Study Desk" class="bg-img" />
+
           <div class="auth-visual-content">
-            <div class="auth-motto">Track · Analyze · Crack</div>
-            <h2>Your complete UPSC prep workspace.</h2>
-            <div class="auth-features">
+            <div class="visual-top">
+              <div class="auth-motto">Track · Analyze · Crack</div>
+              <!-- Dynamic Heading goes here -->
+              <h1 class="visual-heading" id="visualHeading">Welcome back</h1>
+              <p class="visual-subheading" id="visualSubheading">Sign in to continue your journey</p>
+            </div>
+
+            <div class="visual-features">
               <div class="auth-feature">
                 <span class="auth-feature-ico">⏱</span>
                 <span>Big interactive timer with Picture-in-Picture</span>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">📖</span>
-                <span>Exact UPSC syllabus integrated</span>
               </div>
               <div class="auth-feature">
                 <span class="auth-feature-ico">🤝</span>
@@ -938,9 +688,10 @@
 
         <!-- RIGHT SIDE: FORM -->
         <div class="auth-form-side">
-          <div class="auth-form-header">
-            <h2 id="authHeading">Welcome back</h2>
-            <p class="sub" id="authSubheading">Sign in to continue your journey</p>
+          <!-- Mobile Headings (Visible only on mobile) -->
+          <div class="mobile-headings">
+            <h2 id="mobileHeading">Welcome back</h2>
+            <p id="mobileSubheading">Sign in to continue your journey</p>
           </div>
 
           <div class="auth-tabs">
@@ -1018,70 +769,9 @@
       </div>
     </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-wrap">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" />
-            <p>
-              The all-in-one study tracker for serious UPSC aspirants. Track, analyze, and crack UPSC with a partner.
-            </p>
-            <div class="footer-social">
-              <a href="https://www.instagram.com/upscstudytracker/" target="_blank" rel="noopener" title="Instagram"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
-                  /></svg
-              ></a>
-              <a href="https://x.com/upscstudytracke" target="_blank" rel="noopener" title="X"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  /></svg
-              ></a>
-              <a href="https://www.youtube.com/@UPSCSTUDYTRACKER" target="_blank" rel="noopener" title="YouTube"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
-                  /></svg
-              ></a>
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4>Product</h4>
-            <a href="/auth.html">App</a>
-            <a href="/#partner">Study with Partner</a>
-            <a href="/#features">Features</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
-            <h4>Resources</h4>
-            <a href="/blog/">Blog</a>
-            <a href="/blog/">Beginner's Guide</a>
-            <a href="/blog/">Book List</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="/about.html">About</a>
-            <a href="/contact.html">Contact</a>
-            <a href="/privacy.html">Privacy</a>
-            <a href="/terms.html">Terms</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div>© 2026 UPSC Study Tracker · Built with ❤️ for aspirants</div>
-          <div>Made in India 🇮🇳</div>
-        </div>
-      </div>
-    </footer>
-
     <!-- Modals & Toasts -->
     <div class="modal-overlay" id="modalRoot"><div class="modal" id="modalBox"></div></div>
     <div class="toasts" id="toasts"></div>
-
-    <script src="/JS/website-theme.js"></script>
 
     <!-- ═══════════ JAVASCRIPT LOGIC (Advanced Rules Intact) ═══════════ -->
     <script>
@@ -1145,16 +835,27 @@
         }
       }
 
-      /* ═══════════════ AUTH MODE ═══════════════ */
+      /* ═══════════════ AUTH MODE (Updates text on left & mobile) ═══════════════ */
       function setAuthMode(mode) {
         authMode = mode;
         $$('.auth-tab').forEach((t) => t.classList.toggle('active', t.dataset.authMode === mode));
         $('#nameField').style.display = mode === 'signup' ? 'flex' : 'none';
         $('#mobileField').style.display = mode === 'signup' ? 'flex' : 'none';
+
+        // Update Button Text
         $('#authSubmitText').textContent = mode === 'signup' ? 'Create Account' : 'Sign In';
-        $('#authHeading').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
-        $('#authSubheading').textContent =
-          mode === 'signup' ? 'Start your UPSC journey today' : 'Sign in to continue your journey';
+
+        // Update Headings (Desktop left side)
+        const headingText = mode === 'signup' ? 'Create your account' : 'Welcome back';
+        const subText = mode === 'signup' ? 'Start your UPSC journey today' : 'Sign in to continue your journey';
+
+        if ($('#visualHeading')) $('#visualHeading').textContent = headingText;
+        if ($('#visualSubheading')) $('#visualSubheading').textContent = subText;
+
+        // Update Headings (Mobile inside form)
+        if ($('#mobileHeading')) $('#mobileHeading').textContent = headingText;
+        if ($('#mobileSubheading')) $('#mobileSubheading').textContent = subText;
+
         authMsg('');
       }
 
@@ -1451,9 +1152,6 @@
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeModal();
-        });
-        window.addEventListener('scroll', () => {
-          document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
         });
       }
 
