@@ -5,13 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Sign In · UPSC Tracker</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0A0612" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,7 +12,12 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Website Theme -->
+    <link rel="stylesheet" href="/CSS/website-theme.css" />
+
     <style>
+      /* ═══════════ RESET & VARIABLES ═══════════ */
       * {
         margin: 0;
         padding: 0;
@@ -29,27 +27,21 @@
       :root {
         --font: 'Inter', system-ui, sans-serif;
         --mono: 'JetBrains Mono', monospace;
-        --bg: #0a0612;
-        --bg-2: #120a1e;
-        --card: #171026;
-        --card-2: #1f1633;
-        --border: #2a1e42;
-        --border-2: #3d2c5e;
+        --bg: #08040f;
+        --bg-2: #0f0818;
+        --card: rgba(20, 16, 36, 0.75);
+        --card-2: #1c1630;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-2: rgba(255, 255, 255, 0.15);
         --text: #ffffff;
-        --text-2: #b8a8d9;
-        --text-3: #6e5f8c;
-        --pink: #ec4899;
+        --text-2: #a99bc7;
+        --text-3: #645682;
         --purple: #a855f7;
-        --violet: #8b5cf6;
-        --orange: #f97316;
-        --amber: #fbbf24;
-        --teal: #14b8a6;
-        --emerald: #34d399;
-        --red: #ef4444;
+        --pink: #ec4899;
         --grad-1: linear-gradient(135deg, #8b5cf6, #ec4899);
-        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
-        --r-xl: 32px;
+        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
         --t: 0.25s cubic-bezier(0.2, 0, 0, 1);
+        --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
       }
       html,
       body {
@@ -60,9 +52,11 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
-        font-size: 15px;
         -webkit-font-smoothing: antialiased;
-        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-x: hidden;
       }
       body::before {
         content: '';
@@ -72,303 +66,269 @@
         z-index: 0;
         background:
           radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
-          radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.1), transparent 45%),
-          radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.05), transparent 60%);
-      }
-      button,
-      input,
-      select,
-      textarea {
-        font-family: inherit;
-        color: inherit;
-      }
-      button {
-        cursor: pointer;
-        border: none;
-        background: none;
+          radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.1), transparent 45%);
       }
       a {
         color: var(--pink);
         text-decoration: none;
       }
-      .hidden {
-        display: none !important;
-      }
-      ::-webkit-scrollbar {
-        width: 9px;
-        height: 9px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, var(--purple), var(--pink));
-        border-radius: 10px;
-        border: 2px solid var(--bg);
-      }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes cardIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px) scale(0.97);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes spin {
-        from {
-          transform: rotate(0);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes glow {
-        0%,
-        100% {
-          box-shadow: 0 0 24px rgba(168, 85, 247, 0.4);
-        }
-        50% {
-          box-shadow: 0 0 56px rgba(236, 72, 153, 0.6);
-        }
-      }
-
-      .auth-screen {
+      /* ═══════════ NAVBAR (From Privacy Page) ═══════════ */
+      .navbar {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 14px 24px;
+        background: rgba(10, 6, 18, 0.75);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid transparent;
+        transition: all 0.4s var(--ios-ease);
+      }
+      .navbar.scrolled {
+        background: rgba(10, 6, 18, 0.95);
+        border-bottom-color: var(--border);
+        padding: 10px 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      .nav-wrap {
+        max-width: 1360px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: 20px;
-        z-index: 500;
-        overflow-y: auto;
-        background: var(--bg);
+        justify-content: space-between;
+        gap: 24px;
       }
-      .auth-screen::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.4), transparent 45%),
-          radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.35), transparent 45%),
-          radial-gradient(circle at 50% 90%, rgba(249, 115, 22, 0.25), transparent 50%);
-        pointer-events: none;
-      }
-      .auth-card {
-        width: 100%;
-        max-width: 960px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--r-xl);
-        box-shadow:
-          var(--shadow-lg),
-          0 0 80px rgba(168, 85, 247, 0.25);
-        overflow: hidden;
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        animation: cardIn 0.6s;
-      }
-      @media (max-width: 768px) {
-        .auth-card {
-          grid-template-columns: 1fr;
-          max-width: 440px;
-        }
-      }
-
-      .auth-visual {
-        padding: 44px 36px;
-        background: linear-gradient(
-          135deg,
-          rgba(139, 92, 246, 0.15),
-          rgba(236, 72, 153, 0.12),
-          rgba(249, 115, 22, 0.08)
-        );
-        border-right: 1px solid var(--border);
-        position: relative;
-        overflow: hidden;
+      .nav-inner {
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+        justify-content: space-between;
       }
-      .auth-visual::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.25), transparent 60%);
-        pointer-events: none;
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: #fff;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+      .nav-logo img {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-2);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: all 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        background: rgba(168, 85, 247, 0.15);
+      }
+      .nav-cta {
+        background: var(--grad-1);
+        color: #fff !important;
+        padding: 9px 18px;
+        border-radius: 11px;
+        font-weight: 800;
+        font-size: 0.83rem;
+        box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+        transition: all 0.3s var(--ios-ease);
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(236, 72, 153, 0.5);
+        color: #fff !important;
       }
       @media (max-width: 768px) {
-        .auth-visual {
+        .nav-links {
           display: none;
         }
       }
-      .auth-brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 32px;
-        position: relative;
-      }
-      .auth-brand-mark {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: var(--grad-1);
+
+      /* Theme Toggle Icon Style (from privacy page logic) */
+      .theme-toggle {
+        background: transparent;
+        border: 1px solid var(--border-2);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.5rem;
-        font-weight: 900;
-        color: #fff;
-        box-shadow: 0 10px 32px rgba(168, 85, 247, 0.45);
-        animation: glow 3s ease-in-out infinite;
+        cursor: pointer;
+        color: var(--text-2);
+        font-size: 1.1rem;
+        transition: 0.3s;
       }
-      .auth-brand-title {
-        font-size: 1.5rem;
+      .theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+      }
+
+      /* ═══════════ MAIN AUTH LAYOUT ═══════════ */
+      .auth-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 20px 60px;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-card {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        width: 100%;
+        max-width: 1050px;
+        background: var(--card);
+        backdrop-filter: blur(24px);
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* LEFT SIDE - IMAGE & BRANDING */
+      .auth-visual {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 48px;
+        overflow: hidden;
+      }
+      .auth-visual img.bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+      .auth-visual::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8, 4, 15, 0.95) 0%, rgba(8, 4, 15, 0.4) 60%, transparent 100%);
+        z-index: 1;
+      }
+      .auth-visual-content {
+        position: relative;
+        z-index: 2;
+        text-align: left;
+      }
+
+      .auth-motto {
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        color: var(--pink);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .auth-visual-content h2 {
+        font-size: 2rem;
         font-weight: 900;
-        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin-bottom: 16px;
         background: linear-gradient(135deg, #fff, #c4b5fd);
         -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
         background-clip: text;
-      }
-      .auth-brand-sub {
-        font-size: 0.72rem;
-        color: var(--text-2);
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-top: 2px;
-      }
-      .auth-headline {
-        font-size: 1.7rem;
-        font-weight: 800;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
-        margin-bottom: 14px;
-        position: relative;
-        background: linear-gradient(135deg, var(--text), var(--text-2));
-        -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        background-clip: text;
       }
-      .auth-desc {
-        font-size: 0.9rem;
-        color: var(--text-2);
-        line-height: 1.6;
-        margin-bottom: 24px;
-        position: relative;
-        max-width: 340px;
-      }
+
       .auth-features {
         display: flex;
         flex-direction: column;
         gap: 12px;
-        position: relative;
-        flex: 1;
+        margin-top: 24px;
       }
       .auth-feature {
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         color: var(--text-2);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 8px 12px;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
       }
       .auth-feature-ico {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.05rem;
-        flex-shrink: 0;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      }
-      .auth-feature-ico.c1 {
-        background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(139, 92, 246, 0.15));
-        color: var(--purple);
-      }
-      .auth-feature-ico.c2 {
-        background: linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(244, 63, 94, 0.15));
-        color: var(--pink);
-      }
-      .auth-feature-ico.c3 {
-        background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(251, 191, 36, 0.15));
-        color: var(--orange);
-      }
-      .auth-feature-ico.c4 {
-        background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(6, 182, 212, 0.15));
-        color: var(--teal);
+        font-size: 1.1rem;
       }
 
+      /* RIGHT SIDE - FORM */
       .auth-form-side {
-        padding: 44px 40px;
+        padding: 48px;
         display: flex;
         flex-direction: column;
         justify-content: center;
-      }
-      @media (max-width: 600px) {
-        .auth-form-side {
-          padding: 32px 24px;
-        }
+        background: rgba(15, 8, 24, 0.8);
       }
       .auth-form-side h2 {
-        font-size: 1.4rem;
+        font-size: 1.6rem;
         font-weight: 800;
-        letter-spacing: -0.02em;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
       }
       .auth-form-side .sub {
-        font-size: 0.85rem;
         color: var(--text-2);
-        margin-bottom: 24px;
+        font-size: 0.9rem;
+        margin-bottom: 28px;
       }
 
+      /* TABS */
       .auth-tabs {
         display: flex;
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.3);
         border-radius: 12px;
         padding: 4px;
-        gap: 4px;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
+        border: 1px solid var(--border);
       }
       .auth-tab {
         flex: 1;
         padding: 10px;
         border-radius: 9px;
         font-weight: 700;
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         color: var(--text-3);
+        background: none;
+        border: none;
+        cursor: pointer;
         transition: var(--t);
       }
       .auth-tab.active {
         background: var(--grad-1);
         color: #fff;
-        box-shadow: 0 6px 18px rgba(168, 85, 247, 0.4);
+        box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
       }
-      .auth-form {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
+
+      /* FORM FIELDS */
       .field {
         display: flex;
         flex-direction: column;
         gap: 6px;
+        margin-bottom: 16px;
         position: relative;
       }
       .field label {
@@ -378,85 +338,59 @@
         color: var(--text-2);
         text-transform: uppercase;
       }
-      .field input,
-      .field select,
-      .field textarea {
-        background: var(--bg-2);
+      .field input {
+        background: rgba(0, 0, 0, 0.4);
         border: 1.5px solid var(--border);
         border-radius: 11px;
-        padding: 12px 14px;
+        padding: 13px 14px;
         font-size: 0.9rem;
         width: 100%;
-        transition: var(--t);
         color: var(--text);
-      }
-      .field input:focus,
-      .field select:focus,
-      .field textarea:focus {
         outline: none;
+        transition: var(--t);
+      }
+      .field input:focus {
         border-color: var(--purple);
         box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
-        background: var(--card);
+        background: var(--card-2);
       }
 
+      /* Email Suffix */
       .email-input-wrap {
         position: relative;
         display: flex;
         align-items: center;
-        background: var(--bg-2);
+        background: rgba(0, 0, 0, 0.4);
         border: 1.5px solid var(--border);
         border-radius: 11px;
-        transition:
-          border-color 0.25s,
-          box-shadow 0.25s,
-          background 0.25s;
-        overflow: hidden;
+        transition: var(--t);
       }
       .email-input-wrap:focus-within {
         border-color: var(--purple);
         box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
-        background: var(--card);
+        background: var(--card-2);
       }
       .email-input-wrap input {
         flex: 1;
         background: transparent !important;
         border: none !important;
         outline: none !important;
-        box-shadow: none !important;
-        padding: 12px 4px 12px 14px;
-        font-size: 0.9rem;
-        color: var(--text);
+        padding: 13px 4px 13px 14px;
         min-width: 0;
       }
-      .email-input-wrap input:focus {
-        background: transparent !important;
-        box-shadow: none !important;
-      }
-      .email-input-wrap input::placeholder {
-        color: var(--text-3);
-      }
       .email-suffix {
-        padding: 12px 14px 12px 4px;
+        padding: 13px 14px 13px 4px;
         color: var(--text-3);
         font-size: 0.9rem;
         font-weight: 600;
         user-select: none;
         pointer-events: none;
-        white-space: nowrap;
-        transition: opacity 0.2s cubic-bezier(0.32, 0.72, 0, 1);
       }
-      .email-input-wrap.hide-suffix .email-suffix,
-      .email-suffix[style*='display: none'],
-      .email-suffix.hidden-suffix {
+      .email-input-wrap.hide-suffix .email-suffix {
         display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        width: 0 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        overflow: hidden !important;
       }
 
+      /* Eye Icon */
       .input-wrap {
         position: relative;
       }
@@ -468,27 +402,46 @@
         color: var(--text-3);
         padding: 6px 8px;
         border-radius: 6px;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         background: transparent;
         border: none;
         cursor: pointer;
         z-index: 2;
       }
-      .toggle-pw:hover {
+      button.toggle-pw:hover {
         color: var(--text);
         background: var(--card-2);
       }
 
+      .forgot-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -4px;
+        margin-bottom: 20px;
+      }
+      .auth-link {
+        background: none;
+        border: none;
+        color: var(--pink);
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .auth-link:hover {
+        text-decoration: underline;
+      }
+
       .auth-btn {
+        width: 100%;
         padding: 14px;
         border-radius: 12px;
         font-weight: 800;
         font-size: 0.95rem;
         background: var(--grad-1);
         color: #fff;
+        border: none;
+        cursor: pointer;
         transition: var(--t);
-        position: relative;
-        overflow: hidden;
         box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
         display: inline-flex;
         align-items: center;
@@ -498,30 +451,21 @@
       .auth-btn:hover:not(:disabled) {
         transform: translateY(-2px);
         box-shadow: 0 14px 32px rgba(236, 72, 153, 0.5);
-        filter: brightness(1.1);
       }
       .auth-btn:disabled {
         opacity: 0.6;
         cursor: not-allowed;
       }
 
-      .auth-link {
-        background: none;
-        color: var(--pink);
-        font-weight: 700;
-        font-size: 0.82rem;
-        padding: 4px 6px;
-      }
-      .auth-link:hover {
-        text-decoration: underline;
-      }
+      /* Alerts */
       .auth-msg {
+        display: none;
         padding: 12px 14px;
         border-radius: 11px;
-        font-size: 0.83rem;
-        margin-bottom: 12px;
-        display: none;
+        font-size: 0.85rem;
+        margin-bottom: 16px;
         animation: fadeIn 0.3s;
+        line-height: 1.5;
       }
       .auth-msg.show {
         display: block;
@@ -541,18 +485,52 @@
         color: #c4b5fd;
         border: 1px solid rgba(168, 85, 247, 0.3);
       }
+
+      /* Google Login */
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+        color: var(--text-3);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .auth-divider::before,
+      .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .google-btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+        transition: var(--t);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .google-btn:hover {
+        background: var(--card-2);
+        border-color: var(--border-2);
+      }
       .auth-foot {
         text-align: center;
-        margin-top: 20px;
-        font-size: 0.72rem;
+        margin-top: 24px;
+        font-size: 0.75rem;
         color: var(--text-3);
-        line-height: 1.6;
       }
-      .forgot-row {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: -4px;
-      }
+
+      /* Spinner & Animations */
       .spinner {
         width: 16px;
         height: 16px;
@@ -562,7 +540,23 @@
         animation: spin 0.8s linear infinite;
         display: inline-block;
       }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
+      /* Modal / Toasts */
       .modal-overlay {
         position: fixed;
         inset: 0;
@@ -573,7 +567,6 @@
         justify-content: center;
         z-index: 900;
         padding: 20px;
-        overflow-y: auto;
       }
       .modal-overlay.active {
         display: flex;
@@ -583,10 +576,8 @@
         background: var(--bg-2);
         border: 1px solid var(--border-2);
         border-radius: 24px;
-        max-width: 540px;
+        max-width: 440px;
         width: 100%;
-        max-height: 92vh;
-        overflow-y: auto;
         padding: 28px;
         box-shadow: var(--shadow-lg);
       }
@@ -594,253 +585,254 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 10px;
         margin-bottom: 20px;
       }
       .modal-head h3 {
         font-size: 1.2rem;
         font-weight: 800;
-        letter-spacing: -0.02em;
         background: var(--grad-1);
         -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
         background-clip: text;
-      }
-      .modal-head .sub {
-        font-size: 0.82rem;
-        color: var(--text-2);
-        margin-top: 3px;
+        -webkit-text-fill-color: transparent;
       }
       .modal-close {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
         color: var(--text-3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        transition: var(--t);
-        flex-shrink: 0;
-      }
-      .modal-close:hover {
-        background: var(--card);
-        color: var(--text);
-        transform: rotate(90deg);
-      }
-      .modal-body {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        background: none;
+        border: none;
       }
       .modal-foot {
         display: flex;
         gap: 10px;
         justify-content: flex-end;
         margin-top: 22px;
-        flex-wrap: wrap;
-      }
-      .modal-foot .btn {
-        min-width: 110px;
       }
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
         padding: 10px 18px;
         border-radius: 11px;
         font-weight: 700;
         font-size: 0.86rem;
+        cursor: pointer;
+        border: none;
         transition: var(--t);
-        white-space: nowrap;
       }
       .btn-primary {
         background: var(--grad-1);
         color: #fff;
-        box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
-      }
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 26px rgba(236, 72, 153, 0.45);
       }
       .btn-ghost {
         color: var(--text-2);
-        padding: 8px 14px;
+        background: transparent;
       }
-      .btn-ghost:hover {
-        background: var(--card-2);
-        color: var(--text);
-      }
-
       .toasts {
         position: fixed;
         bottom: 24px;
         right: 24px;
+        z-index: 9999;
         display: flex;
         flex-direction: column;
         gap: 10px;
-        z-index: 1100;
-        pointer-events: none;
       }
       .toast {
-        background: var(--card);
+        background: var(--card-2);
         border: 1px solid var(--border-2);
+        padding: 12px 20px;
         border-radius: 12px;
-        padding: 13px 18px;
-        font-size: 0.85rem;
+        font-size: 0.9rem;
         font-weight: 600;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        box-shadow: var(--shadow-lg);
         display: flex;
         align-items: center;
-        gap: 12px;
-        pointer-events: auto;
-        max-width: 360px;
+        gap: 10px;
         animation: fadeIn 0.35s;
       }
-      .toast.ok {
-        border-left: 4px solid #10b981;
+
+      /* ═══════════ RESPONSIVE (MOBILE) ═══════════ */
+      @media (max-width: 900px) {
+        .auth-card {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+        }
+        .auth-visual {
+          display: none;
+        } /* Mobile pe image hide */
+        .auth-form-side {
+          padding: 36px 24px;
+        }
       }
-      .toast.err {
-        border-left: 4px solid #ef4444;
+
+      /* ═══════════ FOOTER (From Privacy Page) ═══════════ */
+      footer {
+        padding: 60px 0 40px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-2);
+        position: relative;
+        z-index: 1;
+        margin-top: auto;
       }
-      .toast.info {
-        border-left: 4px solid var(--purple);
+      .footer-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
-      .back-home {
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 16px;
-        background: rgba(20, 10, 40, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(168, 85, 247, 0.25);
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 64px;
+      }
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 44px;
+        }
+      }
+      .footer-brand img {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+      }
+      .footer-brand p {
+        color: var(--text-3);
+        font-size: 0.9rem;
+        max-width: 320px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .footer-social a {
+        width: 42px;
+        height: 42px;
         border-radius: 12px;
-        color: #b8a8d9;
-        font-size: 0.82rem;
-        font-weight: 700;
-        text-decoration: none;
-        transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-        z-index: 1000;
-        font-family: 'Inter', system-ui, sans-serif;
+        background: var(--card);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-2);
+        transition: all 0.3s var(--ios-spring);
       }
-      .back-home:hover {
-        background: rgba(168, 85, 247, 0.15);
-        border-color: rgba(168, 85, 247, 0.5);
+      .footer-social a svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      .footer-social a:hover {
+        background: var(--grad-1);
         color: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+        border-color: transparent;
+        transform: translateY(-3px) scale(1.06);
+        box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45);
       }
-      .back-home svg {
-        width: 14px;
-        height: 14px;
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      .footer-col h4 {
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text);
+        margin-bottom: 22px;
       }
-      .back-home:hover svg {
-        transform: translateX(-3px);
+      .footer-col a {
+        display: block;
+        color: var(--text-3);
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+        transition: all 0.3s var(--ios-ease);
+      }
+      .footer-col a:hover {
+        color: var(--purple);
+        transform: translateX(4px);
+      }
+      .footer-bottom {
+        padding-top: 36px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--text-3);
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
       }
       @media (max-width: 600px) {
-        .back-home {
-          top: 14px;
-          left: 14px;
-          padding: 8px 12px;
-          font-size: 0.75rem;
+        .footer-bottom {
+          justify-content: center;
+          text-align: center;
         }
       }
-      /* ═══════════════ MOBILE FIX v2 — auth layout ═══════════════ */
-      /* 1. Tablets/small screens: card ko top se start karo (center-cut fix) */
-      /* 2. Small phones: text wrap allow + tighter padding (right-clip fix) */
-      @media (max-width: 768px) {
-        .auth-screen {
-          align-items: flex-start !important;
-          padding: 60px 14px 40px !important;
-        }
-      }
-      @media (max-width: 420px) {
-        .auth-form-side {
-          padding: 24px 16px !important;
-        }
-        #authMsg {
-          padding: 10px 12px !important;
-        }
-        #authMsg .btn,
-        #authMsg button {
-          white-space: normal !important;
-          word-break: break-word !important;
-          line-height: 1.35 !important;
-          height: auto !important;
-          min-height: 42px !important;
-          padding: 10px 10px !important;
-          font-size: 0.82rem !important;
-        }
-        .auth-link {
-          font-size: 0.78rem !important;
-          padding: 2px 4px !important;
-        }
-        .email-suffix {
-          font-size: 0.82rem !important;
-          padding: 12px 10px 12px 4px !important;
-        }
-      }
-      /* ═══════════════════════════════════════════════════════════ */
     </style>
   </head>
   <body>
-    <a href="/" class="back-home" title="Back to homepage">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <line x1="19" y1="12" x2="5" y2="12" />
-        <polyline points="12 19 5 12 12 5" />
-      </svg>
-      <span>Home</span>
-    </a>
-    <!-- AUTH SCREEN -->
-    <div id="authScreen" class="auth-screen">
-      <div class="auth-card">
-        <!-- LEFT VISUAL -->
-        <div class="auth-visual">
-          <div class="auth-brand">
-            <div class="auth-brand-mark">U</div>
-            <div>
-              <div class="auth-brand-title">UPSC Tracker</div>
-              <div class="auth-brand-sub">Study Smarter</div>
-            </div>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-wrap">
+        <div class="nav-inner">
+          <a href="/" class="nav-logo">
+            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker" />
+            <span>UPSC Study Tracker</span>
+          </a>
+          <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#how">How it works</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#comparison">Compare</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#faq">FAQ</a>
+            <button
+              type="button"
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle light/dark theme"
+              title="Toggle theme"
+            ></button>
+            <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
           </div>
-          <h1 class="auth-headline">Your complete UPSC prep workspace.</h1>
-          <p class="auth-desc">
-            Track sessions, master syllabus, analyse progress — all in one colorful, distraction-free app.
-          </p>
-          <div class="auth-features">
-            <div class="auth-feature">
-              <div class="auth-feature-ico c1">⏱</div>
-              <div>Big interactive timer with Picture-in-Picture</div>
-            </div>
-            <div class="auth-feature">
-              <div class="auth-feature-ico c2">📖</div>
-              <div>Exact UPSC syllabus integrated</div>
-            </div>
-            <div class="auth-feature">
-              <div class="auth-feature-ico c3">📊</div>
-              <div>Deep analytics with smart insights</div>
-            </div>
-            <div class="auth-feature">
-              <div class="auth-feature-ico c4">🎯</div>
-              <div>Goals, revisions, mocks, PYQs tracked</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN AUTH SECTION -->
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <!-- LEFT SIDE: CINEMATIC IMAGE & FEATURES -->
+        <div class="auth-visual">
+          <img src="Cinematic UPSC Study Desk at Sunset.png" alt="UPSC Study Desk" class="bg-img" />
+          <div class="auth-visual-content">
+            <div class="auth-motto">Track · Analyze · Crack</div>
+            <h2>Your complete UPSC prep workspace.</h2>
+            <div class="auth-features">
+              <div class="auth-feature">
+                <span class="auth-feature-ico">⏱</span>
+                <span>Big interactive timer with Picture-in-Picture</span>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">📖</span>
+                <span>Exact UPSC syllabus integrated</span>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">🤝</span>
+                <span>Study with Partner (NEW)</span>
+              </div>
+              <div class="auth-feature">
+                <span class="auth-feature-ico">📊</span>
+                <span>Deep analytics with smart insights</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT FORM -->
+        <!-- RIGHT SIDE: FORM -->
         <div class="auth-form-side">
           <h2 id="authHeading">Welcome back</h2>
           <p class="sub" id="authSubheading">Sign in to continue your journey</p>
@@ -852,24 +844,25 @@
 
           <div id="authMsg" class="auth-msg"></div>
 
-          <form id="authForm" class="auth-form" autocomplete="on">
+          <form id="authForm" autocomplete="on">
             <div class="field" id="nameField" style="display: none">
-              <label for="authName">Your Name</label>
-              <input type="text" id="authName" placeholder="e.g. Mukund" maxlength="80" autocomplete="name" />
+              <label>Your Name</label>
+              <input type="text" id="authName" placeholder="Your Name" maxlength="80" autocomplete="name" />
             </div>
+
             <div class="field" id="mobileField" style="display: none">
-              <label for="authMobile">Mobile Number</label>
-              <input type="tel" id="authMobile" placeholder="e.g. 98......" maxlength="15" autocomplete="tel" />
+              <label>Mobile Number</label>
+              <input type="tel" id="authMobile" placeholder="Your Mobile Number" maxlength="15" autocomplete="tel" />
             </div>
 
             <div class="field">
-              <label for="authEmail">Email</label>
+              <label>Email</label>
               <div class="email-input-wrap">
                 <input
                   type="text"
                   id="authEmail"
                   name="email"
-                  placeholder="email"
+                  placeholder="Your Email"
                   required
                   autocomplete="email"
                   inputmode="email"
@@ -879,7 +872,7 @@
             </div>
 
             <div class="field">
-              <label for="authPassword">Password</label>
+              <label>Password</label>
               <div class="input-wrap">
                 <input
                   type="password"
@@ -903,45 +896,89 @@
             </button>
           </form>
 
-          <!-- Google Login Button -->
-          <div style="margin-top: 20px; text-align: center">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px">
-              <div style="flex: 1; height: 1px; background: var(--border)"></div>
-              <span style="font-size: 0.75rem; color: var(--text-3); font-weight: 700">OR</span>
-              <div style="flex: 1; height: 1px; background: var(--border)"></div>
-            </div>
-            <button
-              type="button"
-              id="googleLoginBtn"
-              class="btn"
-              style="
-                width: 100%;
-                background: var(--card);
-                border: 1.5px solid var(--border);
-                color: var(--text);
-                padding: 12px;
-              "
-            >
-              <img
-                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-                alt="Google"
-                style="width: 18px; height: 18px; margin-right: 8px"
-              />
-              Continue with Google
-            </button>
-          </div>
+          <div class="auth-divider">OR</div>
+
+          <button type="button" id="googleLoginBtn" class="google-btn">
+            <img
+              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              alt="Google"
+              style="width: 18px; height: 18px"
+            />
+            Continue with Google
+          </button>
 
           <p class="auth-foot">Your data is private and securely synced.</p>
         </div>
       </div>
-    </div>
+    </main>
 
-    <!-- Modal Root -->
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" />
+            <p>
+              The all-in-one study tracker for serious UPSC aspirants. Track, analyze, and crack UPSC with a partner.
+            </p>
+            <div class="footer-social">
+              <a href="https://www.instagram.com/upscstudytracker/" target="_blank" rel="noopener" title="Instagram"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                  /></svg
+              ></a>
+              <a href="https://x.com/upscstudytracke" target="_blank" rel="noopener" title="X"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  /></svg
+              ></a>
+              <a href="https://www.youtube.com/@UPSCSTUDYTRACKER" target="_blank" rel="noopener" title="YouTube"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="/auth.html">App</a>
+            <a href="/#partner">Study with Partner</a>
+            <a href="/#features">Features</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#faq">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="/blog/">Blog</a>
+            <a href="/blog/">Beginner's Guide</a>
+            <a href="/blog/">Book List</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>© 2026 UPSC Study Tracker · Built with ❤️ for aspirants</div>
+          <div>Made in India 🇮🇳</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modals & Toasts -->
     <div class="modal-overlay" id="modalRoot"><div class="modal" id="modalBox"></div></div>
-
-    <!-- Toasts -->
     <div class="toasts" id="toasts"></div>
 
+    <!-- Website Theme Script (Navbar ke liye) -->
+    <script src="/JS/website-theme.js"></script>
+
+    <!-- ═══════════ JAVASCRIPT LOGIC (Advanced Rules Intact) ═══════════ -->
     <script>
       'use strict';
 
@@ -949,18 +986,15 @@
       const SUPABASE_URL = 'https://zkmsgheoanyjvjfklqtg.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_nTr7Fmk_6G2u5F3dxjgxww_-dpQx5xN';
       const DEFAULT_EMAIL_DOMAIN = '@gmail.com';
-      const APP_URL = '/app.html';
+      const APP_URL = '/app';
 
       // ═══════════════ DEV PREVIEW RESTRICTION CONFIG ═══════════════
       const OWNER_EMAILS = ['mkpersonalmailid@gmail.com', 'upscstudytracker@gmail.com', 'freetrial@gmail.com'];
-
-      // Only dev.* subdomain is treated as dev preview
       function checkIsDevPreview() {
         const h = (window.location.hostname || '').toLowerCase();
         return h.startsWith('dev.');
       }
       const isDevPreview = checkIsDevPreview();
-      // ═══════════════════════════════════════════════════════════════
 
       let supa = null;
       let authMode = 'signin';
@@ -1027,29 +1061,24 @@
         return val + DEFAULT_EMAIL_DOMAIN;
       }
 
-      /* ═══════════════ SUFFIX AUTO-HIDE ═══════════════ */
       function toggleEmailSuffix(input) {
         if (!input) return;
         const wrap = input.closest('.email-input-wrap');
         if (!wrap) return;
         const suffix = wrap.querySelector('.email-suffix');
         if (!suffix) return;
-
         const hasAt = (input.value || '').includes('@');
-
         if (hasAt) {
           wrap.classList.add('hide-suffix');
           suffix.style.display = 'none';
-          suffix.classList.add('hidden-suffix');
         } else {
           wrap.classList.remove('hide-suffix');
           suffix.style.display = '';
-          suffix.classList.remove('hidden-suffix');
         }
       }
       window.toggleEmailSuffix = toggleEmailSuffix;
 
-      /* ═══════════════ SUBMIT HANDLER (EMAIL/PASSWORD) ═══════════════ */
+      /* ═══════════════ SUBMIT HANDLER ═══════════════ */
       async function handleAuthSubmit(e) {
         e.preventDefault();
         if (!supa) {
@@ -1071,22 +1100,16 @@
           return;
         }
 
-        if (isDevPreview) {
-          if (!OWNER_EMAILS.includes(email.toLowerCase())) {
-            authMsg(
-              `
-              ⚠️ <strong>This is a dev preview environment.</strong><br>
-              Please use the production site.<br><br>
-              <a href="https://upscstudytracker.co.in"
-                 class="btn btn-primary"
-                 style="text-decoration:none; display:flex; width:100%; justify-content:center; box-sizing:border-box; padding:10px;">
-                 Go to Live Production Site
-              </a>
-            `,
-              'err',
-            );
-            return;
-          }
+        if (isDevPreview && !OWNER_EMAILS.includes(email.toLowerCase())) {
+          authMsg(
+            `
+            ⚠️ <strong>This is a dev preview environment.</strong><br>
+            Please use the production site.<br><br>
+            <a href="https://upscstudytracker.co.in" class="btn btn-primary" style="text-decoration:none; display:flex; width:100%; justify-content:center; box-sizing:border-box; padding:10px;">Go to Live Production Site</a>
+          `,
+            'err',
+          );
+          return;
         }
 
         if (!email || !password) {
@@ -1115,11 +1138,8 @@
               email,
               password,
               options: {
-                data: {
-                  full_name: name || email.split('@')[0],
-                  phone_number: mobile || null,
-                },
-                emailRedirectTo: window.location.origin + '/auth.html',
+                data: { full_name: name || email.split('@')[0], phone_number: mobile || null },
+                emailRedirectTo: window.location.origin + '/auth',
               },
             });
             if (error) throw error;
@@ -1136,7 +1156,6 @@
           }
         } catch (err) {
           const msg = (err.message || '').toLowerCase();
-
           if (
             authMode === 'signin' &&
             (msg.includes('invalid login') || msg.includes('invalid credentials') || msg.includes('user not found'))
@@ -1146,56 +1165,39 @@
               `
               ⚠️ <strong>Invalid Email or Password.</strong><br>
               Please check your password and try again. If you don't have an account yet, you can create one below.<br><br>
-              <button type="button" class="btn btn-primary" id="switchToSignupBtn"
-                style="text-decoration:none; display:flex; width:100%; justify-content:center; padding:10px;">
-                ✨ Create New Account
-              </button>
+              <button type="button" class="btn btn-primary" id="switchToSignupBtn" style="display:flex; width:100%; justify-content:center; padding:10px;">✨ Create New Account</button>
             `,
               'err',
             );
-
             setTimeout(() => {
               const b = document.getElementById('switchToSignupBtn');
-              if (b) {
+              if (b)
                 b.onclick = () => {
                   setAuthMode('signup');
                   $('#authEmail').value = emailVal.split('@')[0];
                   toggleEmailSuffix($('#authEmail'));
                   authMsg('');
-                  setTimeout(() => $('#authPassword').focus(), 100);
                 };
-              }
             }, 50);
           } else if (authMode === 'signup' && msg.includes('already registered')) {
             authMsg(
               `
               ℹ️ <strong>Account already exists.</strong><br>
-              Account already exists. Please sign in.<br><br>
-              <button type="button" class="btn btn-primary" id="switchToSigninBtn"
-                style="display:flex; width:100%; justify-content:center; padding:10px;">
-                🔑 Sign In Instead
-              </button>
+              Please sign in instead.<br><br>
+              <button type="button" class="btn btn-primary" id="switchToSigninBtn" style="display:flex; width:100%; justify-content:center; padding:10px;">🔑 Sign In Instead</button>
             `,
               'info',
             );
-
             setTimeout(() => {
               const b = document.getElementById('switchToSigninBtn');
-              if (b) {
+              if (b)
                 b.onclick = () => {
                   setAuthMode('signin');
                   $('#authEmail').value = email.split('@')[0];
                   toggleEmailSuffix($('#authEmail'));
                   authMsg('');
-                  setTimeout(() => $('#authPassword').focus(), 100);
                 };
-              }
             }, 50);
-          } else if (msg.includes('email not confirmed')) {
-            authMsg(
-              '🎉 Welcome aboard! Please check your email inbox and click the verification link to activate your account.',
-              'info',
-            );
           } else {
             authMsg(err.message || 'Authentication failed.', 'err');
           }
@@ -1203,21 +1205,19 @@
         btn.disabled = false;
         $('#authSubmitText').textContent = authMode === 'signup' ? 'Create Account' : 'Sign In';
       }
+
       async function signInWithGoogle() {
         if (!supa) {
           toast('Supabase not ready.', 'err');
           return;
         }
-
         const btn = document.getElementById('googleLoginBtn');
         const originalText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner"></span> Connecting...';
 
         try {
-          // Tauri desktop app? → system browser me kholo (deep link se wapas aayega)
           const isTauri = !!(window.__TAURI_INTERNALS__ || window.__TAURI__);
-
           const { data, error } = await supa.auth.signInWithOAuth({
             provider: 'google',
             options: {
@@ -1225,11 +1225,9 @@
               skipBrowserRedirect: isTauri,
             },
           });
-
           if (error) throw error;
 
           if (isTauri && data?.url) {
-            // Tauri me URL manually system browser me kholo
             const { openUrl } = window.__TAURI__.opener;
             await openUrl(data.url);
             btn.disabled = false;
@@ -1243,7 +1241,8 @@
           btn.innerHTML = originalText;
         }
       }
-      /* ═══════════════ MODAL HELPERS ═══════════════ */
+
+      /* ═══════════════ MODAL & FORGOT PASSWORD ═══════════════ */
       function openModal(html, opts = {}) {
         const box = $('#modalBox');
         box.innerHTML = html;
@@ -1253,43 +1252,33 @@
       function closeModal() {
         $('#modalRoot').classList.remove('active');
       }
-
       function modalShell({ title, subtitle = '', body, actions }) {
         return `
         <div class="modal-head">
-          <div>
-            <h3>${esc(title)}</h3>
-            ${subtitle ? `<div class="sub">${esc(subtitle)}</div>` : ''}
-          </div>
+          <div><h3>${esc(title)}</h3>${subtitle ? `<div style="font-size:.82rem;color:var(--text-2);margin-top:3px">${esc(subtitle)}</div>` : ''}</div>
           <button class="modal-close" data-close>✕</button>
         </div>
-        <div class="modal-body">${body}</div>
+        <div style="display:flex;flex-direction:column;gap:14px">${body}</div>
         ${actions ? `<div class="modal-foot">${actions}</div>` : ''}
       `;
       }
 
-      /* ═══════════════ FORGOT PASSWORD ═══════════════ */
       async function handleForgotPassword() {
         const body = `
         <div class="field">
           <label>Email address</label>
           <div class="email-input-wrap">
-            <input type="text" id="resetEmailInput" placeholder="yourname" autocomplete="email" inputmode="email">
+            <input type="text" id="resetEmailInput" placeholder="Your Email" autocomplete="email" inputmode="email">
             <span class="email-suffix">@gmail.com</span>
           </div>
         </div>
-        <p style="font-size:.82rem;color:var(--text-3)">We'll send a password reset link to your email.</p>
-      `;
-
+        <p style="font-size:.82rem;color:var(--text-3)">We'll send a password reset link to your email.</p>`;
         openModal(
           modalShell({
             title: 'Reset Password',
             subtitle: 'Enter your registered email',
             body,
-            actions: `
-          <button class="btn btn-ghost" data-close>Cancel</button>
-          <button class="btn btn-primary" id="resetSendBtn">Send Reset Link</button>
-        `,
+            actions: `<button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="resetSendBtn">Send Reset Link</button>`,
           }),
           {
             onMount() {
@@ -1305,16 +1294,13 @@
 
               const doSend = async () => {
                 const inputEmail = normalizeEmail($('#resetEmailInput').value);
-
                 if (!inputEmail || !inputEmail.includes('@')) {
                   toast('Enter a valid email.', 'err');
                   return;
                 }
-
                 const btn = $('#resetSendBtn');
                 btn.disabled = true;
                 btn.textContent = '⏳ Sending…';
-
                 try {
                   const { error } = await supa.auth.resetPasswordForEmail(inputEmail, {
                     redirectTo: window.location.origin + APP_URL,
@@ -1328,7 +1314,6 @@
                   btn.textContent = 'Send Reset Link';
                 }
               };
-
               $('#resetSendBtn').onclick = doSend;
               $('#resetEmailInput').onkeydown = (e) => {
                 if (e.key === 'Enter') doSend();
@@ -1342,20 +1327,13 @@
       function wireEvents() {
         $$('.auth-tab').forEach((t) => (t.onclick = () => setAuthMode(t.dataset.authMode)));
         $('#authForm').onsubmit = handleAuthSubmit;
-
-        const googleBtn = document.getElementById('googleLoginBtn');
-        if (googleBtn) {
-          googleBtn.addEventListener('click', signInWithGoogle);
-        }
-
+        if ($('#googleLoginBtn')) $('#googleLoginBtn').addEventListener('click', signInWithGoogle);
         $('#forgotPwBtn').onclick = handleForgotPassword;
-
         $('#togglePw').onclick = () => {
           const p = $('#authPassword');
           p.type = p.type === 'password' ? 'text' : 'password';
           $('#togglePw').textContent = p.type === 'password' ? '👁' : '🙈';
         };
-
         const emailInput = $('#authEmail');
         if (emailInput) {
           emailInput.addEventListener('input', function () {
@@ -1363,26 +1341,23 @@
           });
           toggleEmailSuffix(emailInput);
         }
-
         document.addEventListener('click', (e) => {
-          if (e.target.closest('[data-close]')) closeModal();
-          if (e.target.id === 'modalRoot') closeModal();
+          if (e.target.closest('[data-close]') || e.target.id === 'modalRoot') closeModal();
         });
-
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeModal();
+        });
+        window.addEventListener('scroll', () => {
+          document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
         });
       }
 
       /* ═══════════════ BOOT ═══════════════ */
-      /* ✅ FIX: Boot pe auto-redirect HATA diya. Ab sirf login ke baad redirect hoga.
-       Isse stale session wala redirect loop khatam ho jayega. */
       async function boot() {
         if (!initSupabase()) {
           console.error('Supabase failed to load');
           return;
         }
-
         wireEvents();
         setAuthMode('signin');
 
@@ -1390,16 +1365,6 @@
           const authEmailInput = document.getElementById('authEmail');
           if (authEmailInput && authEmailInput.value) toggleEmailSuffix(authEmailInput);
         }, 150);
-
-        // ═══════════════════════════════════════════════════════════════
-        // ✅ AUTO-REDIRECT ON BOOT REMOVED
-        // Reason: agar purana/stale session browser me pada hai, toh ye
-        // block har baar /auth pe aane pe /app bhej deta tha, aur /app
-        // wapas /auth pe bhejta tha — infinite redirect loop ban jata tha.
-        //
-        // Ab: User ko login form dikhega. Login karne ke baad hi
-        // onAuthStateChange se redirect hoga (neeche dekho).
-        // ═══════════════════════════════════════════════════════════════
 
         // Redirect ONLY after actual sign-in event
         supa.auth.onAuthStateChange(async (event, session) => {
@@ -1410,10 +1375,10 @@
                 await supa.auth.signOut();
                 authMsg(
                   `
-                ⚠️ <strong>This is a dev preview environment.</strong><br>
-                Please use the production site.<br><br>
-                <a href="https://upscstudytracker.co.in" class="btn btn-primary" style="text-decoration:none; display:flex; width:100%; justify-content:center; box-sizing:border-box; padding:10px;">Go to Live Production Site</a>
-              `,
+                  ⚠️ <strong>This is a dev preview environment.</strong><br>
+                  Please use the production site.<br><br>
+                  <a href="https://upscstudytracker.co.in" class="btn btn-primary" style="text-decoration:none; display:flex; width:100%; justify-content:center; box-sizing:border-box; padding:10px;">Go to Live Production Site</a>
+                `,
                   'err',
                 );
                 return;
@@ -1428,22 +1393,18 @@
         if (isTauri && window.__TAURI__?.event?.listen) {
           try {
             await window.__TAURI__.event.listen('oauth-callback', async (event) => {
-              console.log('Deep link URL:', event.payload);
               try {
                 const url = new URL(event.payload);
                 const hash = url.hash.startsWith('#') ? url.hash.slice(1) : url.hash;
                 const params = new URLSearchParams(hash);
                 const access_token = params.get('access_token');
                 const refresh_token = params.get('refresh_token');
-
                 if (!access_token || !refresh_token) {
                   toast('Login tokens missing. Please try again.', 'err');
                   return;
                 }
-
                 const { error } = await supa.auth.setSession({ access_token, refresh_token });
                 if (error) throw error;
-
                 toast('Signed in! Redirecting…', 'ok', 1500);
                 setTimeout(() => (window.location.href = APP_URL), 800);
               } catch (e) {
@@ -1458,7 +1419,7 @@
 
         // ═══ EXISTING SESSION CHECK ═══
         try {
-          const { data } = await supa.auth.getSession();
+          const data = await supa.auth.getSession();
           if (data?.session) {
             console.log('Existing session found, redirecting to app…');
             window.location.href = APP_URL;
