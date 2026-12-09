@@ -15271,65 +15271,42 @@ ${
       })();
     </script>
     <script>
-      // === 100% SAFE PAGE REFRESH FIX (No URL change, No JS break) ===
+      // === 100% Safe Page Refresh Persistence ===
       (function () {
-        // 1. Jab user page change kare, toh us page ka naam save karo
-        document.addEventListener('click', function (e) {
-          // Sirf navigation links ya tabs pe click track karo
-          const target = e.target.closest('a, button, .nav-item, .menu-item, [data-page], [data-view], [data-tab]');
-          if (!target) return;
+        // 1. Jab page load ho, toh URL ka hash (#) check karo
+        window.addEventListener('DOMContentLoaded', () => {
+          const hash = window.location.hash.replace('#', '');
 
-          // Page ka naam nikaalo (Jaise "Syllabus", "Admin Panel")
-          const text = target.innerText.trim().split('\n')[0].trim();
+          if (hash) {
+            // App ko load hone do (thoda wait karo)
+            setTimeout(() => {
+              // Sidebar me us page ka button dhundo
+              const navItems = document.querySelectorAll('.nav-item');
+              for (let item of navItems) {
+                // Button ke text ya data-attribute se match karo
+                const text = item.innerText.trim().toLowerCase();
+                const dataView = item.getAttribute('data-view') || item.getAttribute('onclick') || '';
 
-          // 🛑 SAFETY FILTER: In buttons ko click hone se roko, taaki function break na ho
-          const ignoreList = [
-            'Logout',
-            'Settings',
-            'Save',
-            'Delete',
-            'Submit',
-            'Cancel',
-            'Refresh',
-            'Close',
-            'Got it',
-            'Upgrade',
-            'Theme',
-            'Login',
-            'Sign up',
-            'Profile',
-            'Remove',
-            'Cancel',
-          ];
-
-          // Agar button inme se koi hai, toh save mat karo
-          if (ignoreList.some((word) => text.toLowerCase().includes(word.toLowerCase()))) return;
-
-          // Agar sahi page ka naam hai, toh browser me save kar lo (URL nahi badlega)
-          if (text && text.length > 1 && text.length < 40) {
-            localStorage.setItem('upsc_last_page_visited', text);
+                if (text.includes(hash) || dataView.includes(hash)) {
+                  item.click(); // Sirf tab click karo jab page match ho jaye
+                  break;
+                }
+              }
+            }, 600); // 600ms ka time diya hai taaki Supabase aur app properly load ho jaye
           }
         });
 
-        // 2. Jab user page refresh kare, toh saved page wapas click karo
-        window.addEventListener('load', function () {
-          const lastPage = localStorage.getItem('upsc_last_page_visited');
-          if (!lastPage) return; // Agar pehli baar aaya hai, toh kuch mat karo
-
-          // App load hone me thoda time lagta hai, isliye 500ms wait karo
-          setTimeout(() => {
-            // Poore page me dhundho ki kahan "Syllabus" ya "Admin Panel" likha hai
-            const elements = document.querySelectorAll(
-              'a, button, .nav-item, .menu-item, [data-page], [data-view], [data-tab]',
-            );
-            for (let el of elements) {
-              const elText = el.innerText.trim().split('\n')[0].trim();
-              if (elText === lastPage) {
-                el.click(); // Automatic click ho jayega aur app wahi page khol degi
-                break;
-              }
+        // 2. Jab user kisi page pe click kare, toh URL me # add karo
+        document.addEventListener('click', (e) => {
+          const navItem = e.target.closest('.nav-item');
+          if (navItem) {
+            // Agar koi naya page click hua, toh uska naam nikaalo
+            const label = navItem.querySelector('.nav-label')?.innerText.trim();
+            if (label) {
+              // URL me #Notes, #Planner, #Home save ho jayega (bina refresh kiye)
+              history.replaceState(null, null, '#' + label.toLowerCase().replace(/\s+/g, '-'));
             }
-          }, 500);
+          }
         });
       })();
     </script>
