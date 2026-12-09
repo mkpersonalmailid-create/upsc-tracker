@@ -15271,59 +15271,60 @@ ${
       })();
     </script>
     <script>
-      // === 100% SAFE PAGE REFRESH FIX (No URL conflict, No Layout break) ===
+      // === FINAL 100% WORKING PAGE RESTORE FIX ===
       (function () {
-        // 1. PAGE SAVE LOGIC: Jab bhi koi page active ho, use browser memory me save karo
-        const observer = new MutationObserver((mutations) => {
-          mutations.forEach((m) => {
-            if (m.target.classList.contains('view') && m.target.classList.contains('active')) {
-              // View ka ID nikaalo (jaise: view-dashboard)
-              sessionStorage.setItem('upsc_last_view', m.target.id);
+        // 1. Jab user kisi page pe click kare, toh usko save karo
+        document.addEventListener('click', function (e) {
+          // Sidebar ke button ko dhundho
+          const navItem = e.target.closest('.nav-item');
+          if (navItem) {
+            // Button ka text nikaalo (jaise "Dashboard" ya "Study")
+            let pageName = navItem.innerText.trim().split('\n')[0].trim();
+
+            // Save kar do browser ki memory me
+            if (pageName) {
+              localStorage.setItem('upsc_saved_page', pageName);
             }
-          });
+          }
         });
 
-        // App load hone par sabhi views ko track karna shuru karo
-        window.addEventListener('DOMContentLoaded', () => {
-          setTimeout(() => {
-            document.querySelectorAll('.view').forEach((view) => {
-              observer.observe(view, { attributes: true, attributeFilter: ['class'] });
-            });
-          }, 1000); // 1 sec wait taaki app properly load ho jaye
-        });
+        // 2. Jab user refresh kare, toh saved page ko wapas kholo
+        window.addEventListener('load', function () {
+          const savedPage = localStorage.getItem('upsc_saved_page');
+          if (!savedPage) return; // Agar kuch save nahi hai, toh kuch mat karo
 
-        // 2. PAGE RESTORE LOGIC: Jab user refresh kare, toh saved page wapas kholo
-        window.addEventListener('load', () => {
-          const savedViewId = sessionStorage.getItem('upsc_last_view');
+          let attempts = 0;
+          const checkInterval = setInterval(() => {
+            attempts++;
 
-          // Agar user pehle se kisi dusre page pe tha (Home ko chhod kar)
-          if (savedViewId && savedViewId !== 'view-home') {
-            let attempts = 0;
-            const checkApp = setInterval(() => {
-              attempts++;
-              const viewName = savedViewId.replace('view-', ''); // 'dashboard', 'planner' etc.
+            // Sidebar ke saare buttons lo
+            const navItems = document.querySelectorAll('.nav-item');
 
-              // Check karo ki app ka showView function load hua ya nahi
-              if (typeof window.showView === 'function') {
-                window.showView(viewName); // Direct app ka function call karo
-                clearInterval(checkApp);
-              } else {
-                // Agar function nahi mila, toh sidebar ke button pe click karo
-                const navItems = document.querySelectorAll('.nav-item');
-                let clicked = false;
-                for (let item of navItems) {
-                  if (item.innerText.trim().toLowerCase().includes(viewName)) {
-                    item.click();
-                    clicked = true;
-                    break;
-                  }
+            if (navItems.length > 0) {
+              // Check karo ki kya hum pehle se hi sahi page pe hain?
+              const activeItem = document.querySelector('.nav-item.active');
+              if (activeItem) {
+                let activeName = activeItem.innerText.trim().split('\n')[0].trim();
+                if (activeName === savedPage) {
+                  clearInterval(checkInterval); // Hum sahi page pe hain, kuch karne ki zaroorat nahi
+                  return;
                 }
-                if (clicked) clearInterval(checkApp);
               }
 
-              if (attempts > 20) clearInterval(checkApp); // 10 sec baad try karna band kar do
-            }, 500);
-          }
+              // Agar nahi, toh us button ko dhundo jiska naam savedPage hai
+              for (let item of navItems) {
+                let itemName = item.innerText.trim().split('\n')[0].trim();
+                if (itemName === savedPage) {
+                  item.click(); // Exact wahi button click karo
+                  clearInterval(checkInterval);
+                  return;
+                }
+              }
+            }
+
+            // 15 second tak try karne ke baad ruk jao (taaki infinite loop na chale)
+            if (attempts > 30) clearInterval(checkInterval);
+          }, 500);
         });
       })();
     </script>
