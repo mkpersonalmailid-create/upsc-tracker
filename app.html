@@ -14585,35 +14585,21 @@ ${
         setTimeout(autoSubscribeIfGranted, 3000);
         // ══════════════════════════════════════════════════════════════════════════════════
         // 1. Sundar Notification Banner
-        if ('Notification' in window && Notification.permission !== 'granted') {
+        if ('Notification' in window && Notification.permission === 'default') {
+          // 👈 Sirf 'default' pe chalega
           const banner = document.createElement('div');
 
-          let contentHTML = '';
-          if (Notification.permission === 'denied') {
-            // Agar pehle se blocked hai
-            contentHTML = `
-              <div style="display:flex; align-items:center; gap:14px;">
-                <div style="width:44px; height:44px; background:rgba(239,68,68,0.2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">🔕</div>
-                <div style="text-align:left;">
-                  <div style="font-weight:800; color:#fff; font-size:0.95rem;">Notifications Blocked</div>
-                  <div style="font-size:0.78rem; color:#b8a8d9; margin-top:2px;">Please allow from browser settings (🔒 icon).</div>
-                </div>
-              </div>
-            `;
-          } else {
-            // Normal state (jab user ne kabhi block nahi kiya)
-            contentHTML = `
-              <div style="display:flex; align-items:center; gap:14px;">
-                <div style="width:44px; height:44px; background:rgba(168,85,247,0.2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">🔔</div>
-                <div style="text-align:left;">
-                  <div style="font-weight:800; color:#fff; font-size:0.95rem;">Enable Notifications</div>
-                  <div style="font-size:0.78rem; color:#b8a8d9; margin-top:2px;">Never miss your daily study goals!</div>
-                </div>
-              </div>
-              <button id="notif-enable-btn" style="background:var(--grad-1); color:#fff; border:none; padding:10px 22px; border-radius:10px; font-weight:800; cursor:pointer; font-size:0.85rem; box-shadow:0 4px 14px rgba(236,72,153,0.4); transition:transform 0.2s;">Allow</button>
-            `;
-          }
-
+          // Ab sirf ek hi state bachi hai (Enable Notifications)
+          let contentHTML = `
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="width:44px; height:44px; background:rgba(168,85,247,0.2); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">🔔</div>
+        <div style="text-align:left;">
+          <div style="font-weight:800; color:#fff; font-size:0.95rem;">Enable Notifications</div>
+          <div style="font-size:0.78rem; color:#b8a8d9; margin-top:2px;">Never miss your daily study goals!</div>
+        </div>
+      </div>
+      <button id="notif-enable-btn" style="background:var(--grad-1); color:#fff; border:none; padding:10px 22px; border-radius:10px; font-weight:800; cursor:pointer; font-size:0.85rem; box-shadow:0 4px 14px rgba(236,72,153,0.4); transition:transform 0.2s;">Allow</button>
+  `;
           banner.innerHTML = contentHTML;
 
           banner.style.cssText = `
