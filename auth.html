@@ -13,7 +13,7 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- Website Theme -->
+    <!-- Aapki Website Theme CSS -->
     <link rel="stylesheet" href="/CSS/website-theme.css" />
 
     <style>
@@ -26,7 +26,6 @@
       }
       :root {
         --font: 'Inter', system-ui, sans-serif;
-        --mono: 'JetBrains Mono', monospace;
         --bg: #08040f;
         --bg-2: #0f0818;
         --card: rgba(20, 16, 36, 0.75);
@@ -41,7 +40,6 @@
         --grad-1: linear-gradient(135deg, #8b5cf6, #ec4899);
         --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
         --t: 0.25s cubic-bezier(0.2, 0, 0, 1);
-        --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
       }
       html,
       body {
@@ -68,12 +66,8 @@
           radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
           radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.1), transparent 45%);
       }
-      a {
-        color: var(--pink);
-        text-decoration: none;
-      }
 
-      /* ═══════════ NAVBAR (From Privacy Page) ═══════════ */
+      /* ═══════════ NAVBAR (Exact Privacy Page) ═══════════ */
       .navbar {
         position: fixed;
         top: 0;
@@ -82,29 +76,26 @@
         z-index: 100;
         padding: 14px 24px;
         background: rgba(10, 6, 18, 0.75);
-        backdrop-filter: blur(20px) saturate(180%);
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px);
         border-bottom: 1px solid transparent;
-        transition: all 0.4s var(--ios-ease);
+        transition: all 0.4s;
       }
       .navbar.scrolled {
         background: rgba(10, 6, 18, 0.95);
         border-bottom-color: var(--border);
         padding: 10px 24px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
       }
       .nav-wrap {
-        max-width: 1360px;
+        max-width: 1400px;
         margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
       }
       .nav-inner {
         display: flex;
         align-items: center;
-        gap: 40px;
+        gap: 20px;
         width: 100%;
         justify-content: space-between;
       }
@@ -118,16 +109,14 @@
         text-decoration: none;
       }
       .nav-logo img {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
       }
       .nav-links {
         display: flex;
         align-items: center;
         gap: 8px;
-        list-style: none;
       }
       .nav-links a {
         color: var(--text-2);
@@ -135,63 +124,123 @@
         font-weight: 600;
         padding: 8px 12px;
         border-radius: 8px;
-        transition: all 0.25s;
+        transition: 0.25s;
+        text-decoration: none;
+        white-space: nowrap;
       }
       .nav-links a:hover {
         color: var(--text);
         background: rgba(168, 85, 247, 0.15);
       }
-      .nav-cta {
+
+      /* Features Dropdown */
+      .nav-dropdown {
+        position: relative;
+      }
+      .nav-dropdown-trigger {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-2);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: inherit;
+      }
+      .nav-badge-new {
         background: var(--grad-1);
-        color: #fff !important;
+        color: #fff;
+        font-size: 0.6rem;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: 800;
+      }
+      .nav-dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        width: 220px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      .nav-dropdown:hover .nav-dropdown-menu {
+        display: flex;
+      }
+      .nav-dropdown-menu a {
+        display: block;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: var(--text-2);
+      }
+      .nav-dropdown-menu a:hover {
+        background: rgba(168, 85, 247, 0.15);
+        color: #fff;
+      }
+
+      /* Login Button Fix */
+      .nav-cta {
+        background: var(--grad-1) !important;
+        color: #ffffff !important;
         padding: 9px 18px;
         border-radius: 11px;
         font-weight: 800;
         font-size: 0.83rem;
         box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
-        transition: all 0.3s var(--ios-ease);
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
       }
       .nav-cta:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 26px rgba(236, 72, 153, 0.5);
-        color: #fff !important;
       }
-      @media (max-width: 768px) {
+
+      /* Theme Toggle Fix */
+      .theme-toggle-wrapper {
+        display: flex;
+        align-items: center;
+        margin-left: 10px;
+        margin-right: 10px;
+      }
+      /* Removing external text if it appears */
+      .theme-toggle::before {
+        display: none !important;
+      }
+
+      @media (max-width: 960px) {
         .nav-links {
           display: none;
         }
-      }
-
-      /* Theme Toggle Icon Style (from privacy page logic) */
-      .theme-toggle {
-        background: transparent;
-        border: 1px solid var(--border-2);
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text-2);
-        font-size: 1.1rem;
-        transition: 0.3s;
-      }
-      .theme-toggle:hover {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text);
+        .nav-inner {
+          justify-content: center;
+        }
       }
 
       /* ═══════════ MAIN AUTH LAYOUT ═══════════ */
+      /* Padding top increased to avoid overlapping navbar */
       .auth-wrapper {
         flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 100px 20px 60px;
+        padding: 120px 20px 60px;
         position: relative;
         z-index: 1;
       }
+
       .auth-card {
         display: grid;
         grid-template-columns: 1.1fr 1fr;
@@ -222,11 +271,12 @@
         object-fit: cover;
         z-index: 0;
       }
+      /* Darker gradient for better text visibility */
       .auth-visual::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(8, 4, 15, 0.95) 0%, rgba(8, 4, 15, 0.4) 60%, transparent 100%);
+        background: linear-gradient(to top, rgba(8, 4, 15, 0.98) 0%, rgba(8, 4, 15, 0.6) 60%, transparent 100%);
         z-index: 1;
       }
       .auth-visual-content {
@@ -242,6 +292,7 @@
         color: var(--pink);
         margin-bottom: 10px;
         text-transform: uppercase;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
       }
       .auth-visual-content h2 {
         font-size: 2rem;
@@ -252,6 +303,7 @@
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       }
 
       .auth-features {
@@ -265,13 +317,14 @@
         align-items: center;
         gap: 12px;
         font-size: 0.88rem;
-        color: var(--text-2);
+        color: #fff;
         font-weight: 600;
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(0, 0, 0, 0.4);
         padding: 8px 12px;
         border-radius: 10px;
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
       }
       .auth-feature-ico {
         font-size: 1.1rem;
@@ -663,6 +716,9 @@
         .auth-form-side {
           padding: 36px 24px;
         }
+        .auth-wrapper {
+          padding: 100px 20px 40px;
+        }
       }
 
       /* ═══════════ FOOTER (From Privacy Page) ═══════════ */
@@ -720,7 +776,7 @@
         align-items: center;
         justify-content: center;
         color: var(--text-2);
-        transition: all 0.3s var(--ios-spring);
+        transition: all 0.3s;
       }
       .footer-social a svg {
         width: 20px;
@@ -747,7 +803,7 @@
         color: var(--text-3);
         font-size: 0.9rem;
         margin-bottom: 14px;
-        transition: all 0.3s var(--ios-ease);
+        transition: all 0.3s;
       }
       .footer-col a:hover {
         color: var(--purple);
@@ -774,7 +830,7 @@
     </style>
   </head>
   <body>
-    <!-- NAVBAR -->
+    <!-- NAVBAR (Exact Privacy Page Setup) -->
     <nav class="navbar" id="navbar">
       <div class="nav-wrap">
         <div class="nav-inner">
@@ -788,14 +844,34 @@
             <a href="/#pricing">Pricing</a>
             <a href="/#comparison">Compare</a>
             <a href="/blog/">Blog</a>
+
+            <div class="nav-dropdown">
+              <button type="button" class="nav-dropdown-trigger">
+                Features <span class="nav-badge-new">NEW</span> ▾
+              </button>
+              <div class="nav-dropdown-menu">
+                <a href="/?tab=home#preview">Home Command Center</a>
+                <a href="/?tab=study#preview">Study Timer & PiP</a>
+                <a href="/?tab=dashboard#preview">Live Dashboard</a>
+                <a href="/?tab=calendar#preview">Study Calendar</a>
+                <a href="/?tab=analytics#preview">Deep Work Analytics</a>
+                <a href="/#partner">Study With Partner <span class="nav-badge-new">NEW</span></a>
+              </div>
+            </div>
+
             <a href="/#faq">FAQ</a>
-            <button
-              type="button"
-              class="theme-toggle"
-              id="themeToggle"
-              aria-label="Toggle light/dark theme"
-              title="Toggle theme"
-            ></button>
+
+            <!-- Theme Toggle -->
+            <div class="theme-toggle-wrapper">
+              <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle light/dark theme"
+                title="Toggle theme"
+              ></button>
+            </div>
+
             <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
           </div>
         </div>
@@ -805,7 +881,7 @@
     <!-- MAIN AUTH SECTION -->
     <main class="auth-wrapper">
       <div class="auth-card">
-        <!-- LEFT SIDE: CINEMATIC IMAGE & FEATURES -->
+        <!-- LEFT SIDE: IMAGE & FEATURES -->
         <div class="auth-visual">
           <img src="Cinematic UPSC Study Desk at Sunset.png" alt="UPSC Study Desk" class="bg-img" />
           <div class="auth-visual-content">
@@ -975,7 +1051,6 @@
     <div class="modal-overlay" id="modalRoot"><div class="modal" id="modalBox"></div></div>
     <div class="toasts" id="toasts"></div>
 
-    <!-- Website Theme Script (Navbar ke liye) -->
     <script src="/JS/website-theme.js"></script>
 
     <!-- ═══════════ JAVASCRIPT LOGIC (Advanced Rules Intact) ═══════════ -->
@@ -1419,7 +1494,7 @@
 
         // ═══ EXISTING SESSION CHECK ═══
         try {
-          const data = await supa.auth.getSession();
+          const { data } = await supa.auth.getSession();
           if (data?.session) {
             console.log('Existing session found, redirecting to app…');
             window.location.href = APP_URL;
