@@ -15271,36 +15271,65 @@ ${
       })();
     </script>
     <script>
-      // === UNIVERSAL PAGE REFRESH FIX (Zero Code Change) ===
+      // === 100% SAFE PAGE REFRESH FIX (No URL change, No JS break) ===
       (function () {
-        // 1. Jab user kisi page pe click kare, toh URL me #page-name save karo
+        // 1. Jab user page change kare, toh us page ka naam save karo
         document.addEventListener('click', function (e) {
-          // Sidebar ka koi bhi clickable link ya button pakdo
-          const target = e.target.closest('a, button, .nav-item, .menu-item, [data-page]');
-          if (target) {
-            // Uska text nikaalo (jaise "Short Notes", "Admin Panel", "Planner")
-            let pageName = target.getAttribute('data-page') || target.textContent.trim().split('\n')[0].trim();
-            // Agar text sahi lag raha hai, toh URL me save kar do
-            if (pageName && pageName.length > 1 && pageName.length < 30) {
-              window.location.hash = encodeURIComponent(pageName);
-            }
+          // Sirf navigation links ya tabs pe click track karo
+          const target = e.target.closest('a, button, .nav-item, .menu-item, [data-page], [data-view], [data-tab]');
+          if (!target) return;
+
+          // Page ka naam nikaalo (Jaise "Syllabus", "Admin Panel")
+          const text = target.innerText.trim().split('\n')[0].trim();
+
+          // 🛑 SAFETY FILTER: In buttons ko click hone se roko, taaki function break na ho
+          const ignoreList = [
+            'Logout',
+            'Settings',
+            'Save',
+            'Delete',
+            'Submit',
+            'Cancel',
+            'Refresh',
+            'Close',
+            'Got it',
+            'Upgrade',
+            'Theme',
+            'Login',
+            'Sign up',
+            'Profile',
+            'Remove',
+            'Cancel',
+          ];
+
+          // Agar button inme se koi hai, toh save mat karo
+          if (ignoreList.some((word) => text.toLowerCase().includes(word.toLowerCase()))) return;
+
+          // Agar sahi page ka naam hai, toh browser me save kar lo (URL nahi badlega)
+          if (text && text.length > 1 && text.length < 40) {
+            localStorage.setItem('upsc_last_page_visited', text);
           }
         });
 
-        // 2. Jab user refresh kare, toh URL se page name nikaal kar wapas load karo
+        // 2. Jab user page refresh kare, toh saved page wapas click karo
         window.addEventListener('load', function () {
-          const hash = decodeURIComponent(window.location.hash.replace('#', ''));
-          if (hash) {
-            // Saare links/buttons ko check karo, jiska text match kare usko click kar do
-            const elements = document.querySelectorAll('a, button, .nav-item, .menu-item, [data-page]');
+          const lastPage = localStorage.getItem('upsc_last_page_visited');
+          if (!lastPage) return; // Agar pehli baar aaya hai, toh kuch mat karo
+
+          // App load hone me thoda time lagta hai, isliye 500ms wait karo
+          setTimeout(() => {
+            // Poore page me dhundho ki kahan "Syllabus" ya "Admin Panel" likha hai
+            const elements = document.querySelectorAll(
+              'a, button, .nav-item, .menu-item, [data-page], [data-view], [data-tab]',
+            );
             for (let el of elements) {
-              let text = el.getAttribute('data-page') || el.textContent.trim().split('\n')[0].trim();
-              if (text === hash) {
-                el.click(); // App khud us page par chala jayega
+              const elText = el.innerText.trim().split('\n')[0].trim();
+              if (elText === lastPage) {
+                el.click(); // Automatic click ho jayega aur app wahi page khol degi
                 break;
               }
             }
-          }
+          }, 500);
         });
       })();
     </script>
