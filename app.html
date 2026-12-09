@@ -15270,5 +15270,39 @@ ${
         }, 500);
       })();
     </script>
+    <script>
+      // === UNIVERSAL PAGE REFRESH FIX (Zero Code Change) ===
+      (function () {
+        // 1. Jab user kisi page pe click kare, toh URL me #page-name save karo
+        document.addEventListener('click', function (e) {
+          // Sidebar ka koi bhi clickable link ya button pakdo
+          const target = e.target.closest('a, button, .nav-item, .menu-item, [data-page]');
+          if (target) {
+            // Uska text nikaalo (jaise "Short Notes", "Admin Panel", "Planner")
+            let pageName = target.getAttribute('data-page') || target.textContent.trim().split('\n')[0].trim();
+            // Agar text sahi lag raha hai, toh URL me save kar do
+            if (pageName && pageName.length > 1 && pageName.length < 30) {
+              window.location.hash = encodeURIComponent(pageName);
+            }
+          }
+        });
+
+        // 2. Jab user refresh kare, toh URL se page name nikaal kar wapas load karo
+        window.addEventListener('load', function () {
+          const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+          if (hash) {
+            // Saare links/buttons ko check karo, jiska text match kare usko click kar do
+            const elements = document.querySelectorAll('a, button, .nav-item, .menu-item, [data-page]');
+            for (let el of elements) {
+              let text = el.getAttribute('data-page') || el.textContent.trim().split('\n')[0].trim();
+              if (text === hash) {
+                el.click(); // App khud us page par chala jayega
+                break;
+              }
+            }
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
