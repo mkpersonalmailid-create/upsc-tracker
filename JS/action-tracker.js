@@ -4,9 +4,12 @@
 (function () {
   'use strict';
 
-  // 1. Supabase में डेटा भेजने वाला फंक्शन
+  // 1. Supabase में डेटा भेजने वाला फंक्शन (यह ब्लॉक के अंदर है)
   function logActivity(type, data) {
     if (typeof supa !== 'undefined' && typeof state !== 'undefined' && state.user) {
+      // अगर एडमिन है, तो ट्रैक मत करो
+      if (state.profile && state.profile.is_admin === true) return;
+
       supa
         .from('user_activity')
         .insert({
