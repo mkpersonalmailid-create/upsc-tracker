@@ -1348,11 +1348,36 @@
     /* ── Feature adoption (from user_activity) ── */
     const featureUsage = {};
     activities.forEach((a) => {
-      if (a.event_type === 'view_change' && a.event_data && a.event_data.view) {
-        const v = a.event_data.view;
-        featureUsage[v] = (featureUsage[v] || 0) + 1;
+      let name = null;
+      let data = a.event_data;
+
+      // अगर डेटा स्ट्रिंग (String) के रूप में है, तो उसे JSON में बदलें
+      if (typeof data === 'string') {
+        try {
+          data = JSON.parse(data);
+        } catch (e) {
+          if (data.length < 20) name = data; // अगर सीधा नाम है
+        }
+      }
+
+      // डेटा से नाम और एक्शन निकालें
+      if (data && typeof data === 'object') {
+        if (a.event_type === 'view_change' && data.view) {
+          name = `📄 Page: ${data.view}`;
+        } else if (a.event_type === 'action' && data.action) {
+          name = `⚡ ${data.action}`;
+        } else if (data.view || data.view_name || data.tab) {
+          name = `📄 Page: ${data.view || data.view_name || data.tab}`;
+        }
+      }
+
+      if (name) {
+        // पहला अक्षर बड़ा करें
+        const formatted = name.charAt(0).toUpperCase() + name.slice(1);
+        featureUsage[formatted] = (featureUsage[formatted] || 0) + 1;
       }
     });
+
     const featureEntries = Object.entries(featureUsage)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10);
@@ -1362,14 +1387,14 @@
       const values = featureEntries.map(([, v]) => v);
       wrap.appendChild(
         elFrom(`<div class="anp-card">
-        ${sectionHead('📊', 'Feature Usage', 'Based on view tracking', '')}
+        ${sectionHead('📊', 'Feature Usage', 'Based on view & action tracking', '')}
         <div class="anp-chart-wrap" style="height:160px"><canvas id="anpFeatureChart"></canvas></div>
       </div>`),
       );
       registerChart(
         'anpFeatureChart',
         'Feature Usage',
-        'Views per section',
+        'Views & Actions',
         (cv) => {
           drawBar(cv, labels, values, { unit: '', minMax: 5 });
         },
@@ -1383,8 +1408,8 @@
     } else {
       wrap.appendChild(
         elFrom(`<div class="anp-card">
-        ${sectionHead('📊', 'Feature Usage', 'Based on view tracking', '')}
-        ${emptyState('🔍', 'No activity data yet', 'As users navigate the app, this will show which sections are most used.')}
+        ${sectionHead('📊', 'Feature Usage', 'Based on view & action tracking', '')}
+        ${emptyState('🔍', 'No activity data yet', 'As users navigate the app and perform actions, this will show what is most used.')}
       </div>`),
       );
     }
@@ -1674,24 +1699,59 @@
     /* ── Fetch announcements + notifications ── */
     let announcements = [],
       allNotifs = [],
-      pushData = []; // 👈 यहाँ pushData जोड़ें
+      pushData = [],
+      profiles = []; // 👈 profiles जोड़ें
     try {
-      const [r1, r2, r3] = await Promise.all([
-        // 👈 r3 जोड़ें
+      const [r1, r2, r3, r4] = await Promise.all([
         supa.from('site_announcements').select('*').order('updated_at', { ascending: false }).limit(50),
         supa
           .from('user_notifications')
           .select('id, user_id, title, message, type, read, created_at')
           .order('created_at', { ascending: false })
-          .limit(100),
-        supa.from('push_subscriptions').select('user_id, device_type'), // 👈 यह नई लाइन जोड़ें
+          .limit(200), // Limit बढ़ा दी ताकि सिस्टम मैसेज हटाने के बाद भी बाकी बचें
+        supa.from('push_subscriptions').select('user_id, device_type'),
+        supa.from('profiles').select('id, name'), // 👈 Users के नाम फेच करें
       ]);
       announcements = r1.data || [];
-      allNotifs = r2.data || [];
-      pushData = r3.data || []; // 👈 यहाँ डेटा सेव करें
+
+      // 👇 सिस्टम नोटिफिकेशन्स को हटा दें
+      const systemTitles = ['Study Partner Request Declined', 'New Study Partner Request'];
+      allNotifs = (r2.data || []).filter((n) => !systemTitles.includes(n.title));
+      // 👇 नया कोड: एक जैसे मैसेज को ग्रुप करें 👇
+      const groupedMap = {};
+      allNotifs.forEach((n) => {
+        // टाइटल, मैसेज और टाइम (मिनट तक) को मिलाकर एक Key बनाएं
+        const timeKey = new Date(n.created_at).toISOString().slice(0, 16); // YYYY-MM-DDTHH:mm
+        const key = `${n.title}__${n.message}__${timeKey}`;
+
+        if (!groupedMap[key]) {
+          groupedMap[key] = {
+            title: n.title,
+            message: n.message,
+            type: n.type,
+            created_at: n.created_at,
+            read_count: 0,
+            total_count: 0,
+            user_ids: [],
+          };
+        }
+        groupedMap[key].total_count++;
+        groupedMap[key].user_ids.push(n.user_id);
+        if (n.read) groupedMap[key].read_count++;
+      });
+
+      // ग्रुप किए गए डेटा को ऐरे में बदलें और टाइम के हिसाब से सॉर्ट करें
+      allNotifs = Object.values(groupedMap).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      // 👆 --------------------------------------------- 👆
+
+      pushData = r3.data || [];
+      profiles = r4.data || [];
     } catch (e) {
       console.warn('[admin content]', e);
     }
+
+    const profMap = {};
+    profiles.forEach((p) => (profMap[p.id] = p));
 
     /* ── Announcement Manager ── */
     const active = announcements.find((a) => a.active);
@@ -1771,10 +1831,25 @@
               .slice(0, 30)
               .map(
                 (n) => `
-              <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
+                              <div style="padding:10px 12px;background:var(--card-2);border:1px solid var(--border);border-radius:10px">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap">
-                  <strong style="font-size:.78rem;color:var(--text)">${escHtml(n.title || '—')}</strong>
-                  <span class="anp-pill ${n.read ? 'closed' : 'open'}" style="font-size:.58rem">${n.read ? '✓ Read' : '● Unread'}</span>
+                  <div>
+                    <strong style="font-size:.78rem;color:var(--text)">${escHtml(n.title || '—')}</strong>
+                    
+                    <div style="font-size:.65rem;color:var(--text-3)">
+                      ${
+                        n.total_count > 1
+                          ? `To: ${n.total_count} Users (${n.read_count} read)`
+                          : `To: ${escHtml(profMap[n.user_ids[0]]?.name || 'Unknown User')}`
+                      }
+                    </div>
+                  </div>
+                  
+                  ${
+                    n.total_count > 1
+                      ? '<span class="anp-pill open" style="font-size:.58rem;background:rgba(168,85,247,.15);color:#C4B5FD">📢 Broadcast</span>'
+                      : `<span class="anp-pill ${n.read_count > 0 ? 'closed' : 'open'}" style="font-size:.58rem">${n.read_count > 0 ? '✓ Read' : '● Unread'}</span>`
+                  }
                 </div>
                 <div style="font-size:.76rem;color:var(--text-2);line-height:1.5">${escHtml(n.message || '')}</div>
                 <div style="font-size:.66rem;color:var(--text-3);margin-top:6px">${relTime(n.created_at)}</div>
