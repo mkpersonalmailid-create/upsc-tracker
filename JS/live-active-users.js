@@ -1,7 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   UPSC TRACKER — Live Active Users Widget (Standalone)
-   Auto-injects into Admin Panel → Overview tab
-   No modification needed in admin-panel.js
+   UPSC TRACKER — Live Active Users Widget (Standalone Fixed)
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -25,7 +23,7 @@
         border: 1px solid rgba(16,185,129,.35);
         border-radius: 12px; padding: 12px;
         position: relative; overflow: hidden;
-        width: 100%; box-sizing: border-box;
+        width: 100%; box-sizing: border-box; margin-top: 10px;
       }
       .anp-live-card::before {
         content: ''; position: absolute; top: -40px; right: -40px;
@@ -190,7 +188,8 @@
   async function refresh(container) {
     if (!container || !document.body.contains(container)) return;
     try {
-      const { data, error } = await window.supa.from('profiles').select('id, name, email, last_seen, device_type');
+      // FIX: window.supa hata kar direct supa use kiya
+      const { data, error } = await supa.from('profiles').select('id, name, email, last_seen, device_type');
       if (error) throw error;
       if (!container || !document.body.contains(container)) return;
       const temp = document.createElement('div');
@@ -260,7 +259,13 @@
 
   /* ─── boot ─── */
   function boot() {
-    if (!window.supa) {
+    // FIX: window.supa check hata kar safe check lagaya hai
+    let isSupaLibReady = false;
+    try {
+      isSupaLibReady = typeof supa !== 'undefined';
+    } catch (e) {}
+
+    if (!isSupaLibReady) {
       setTimeout(boot, 500);
       return;
     }
