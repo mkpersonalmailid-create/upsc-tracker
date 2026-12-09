@@ -1348,31 +1348,36 @@
     /* ── Feature adoption (from user_activity) ── */
     const featureUsage = {};
     activities.forEach((a) => {
-      if (a.event_type && a.event_type.includes('view') && a.event_data) {
-        let viewName = null;
+      let name = null;
+      let data = a.event_data;
 
-        // अगर डेटा स्ट्रिंग (String) के रूप में है, तो उसे JSON में बदलें
-        if (typeof a.event_data === 'string') {
-          try {
-            const parsed = JSON.parse(a.event_data);
-            viewName = parsed.view || parsed.view_name || parsed.tab;
-          } catch (e) {
-            // अगर JSON नहीं है, तो शायद वो सीधा नाम ही है
-            if (a.event_data.length < 20) viewName = a.event_data;
-          }
-        }
-        // अगर डेटा पहले से Object है
-        else if (typeof a.event_data === 'object') {
-          viewName = a.event_data.view || a.event_data.view_name || a.event_data.tab;
-        }
-
-        if (viewName) {
-          // पहला अक्षर बड़ा करें (जैसे home -> Home)
-          const formattedName = viewName.charAt(0).toUpperCase() + viewName.slice(1);
-          featureUsage[formattedName] = (featureUsage[formattedName] || 0) + 1;
+      // अगर डेटा स्ट्रिंग (String) के रूप में है, तो उसे JSON में बदलें
+      if (typeof data === 'string') {
+        try {
+          data = JSON.parse(data);
+        } catch (e) {
+          if (data.length < 20) name = data; // अगर सीधा नाम है
         }
       }
+
+      // डेटा से नाम और एक्शन निकालें
+      if (data && typeof data === 'object') {
+        if (a.event_type === 'view_change' && data.view) {
+          name = `📄 Page: ${data.view}`;
+        } else if (a.event_type === 'action' && data.action) {
+          name = `⚡ ${data.action}`;
+        } else if (data.view || data.view_name || data.tab) {
+          name = `📄 Page: ${data.view || data.view_name || data.tab}`;
+        }
+      }
+
+      if (name) {
+        // पहला अक्षर बड़ा करें
+        const formatted = name.charAt(0).toUpperCase() + name.slice(1);
+        featureUsage[formatted] = (featureUsage[formatted] || 0) + 1;
+      }
     });
+
     const featureEntries = Object.entries(featureUsage)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10);
@@ -1382,14 +1387,14 @@
       const values = featureEntries.map(([, v]) => v);
       wrap.appendChild(
         elFrom(`<div class="anp-card">
-        ${sectionHead('📊', 'Feature Usage', 'Based on view tracking', '')}
+        ${sectionHead('📊', 'Feature Usage', 'Based on view & action tracking', '')}
         <div class="anp-chart-wrap" style="height:160px"><canvas id="anpFeatureChart"></canvas></div>
       </div>`),
       );
       registerChart(
         'anpFeatureChart',
         'Feature Usage',
-        'Views per section',
+        'Views & Actions',
         (cv) => {
           drawBar(cv, labels, values, { unit: '', minMax: 5 });
         },
@@ -1403,8 +1408,8 @@
     } else {
       wrap.appendChild(
         elFrom(`<div class="anp-card">
-        ${sectionHead('📊', 'Feature Usage', 'Based on view tracking', '')}
-        ${emptyState('🔍', 'No activity data yet', 'As users navigate the app, this will show which sections are most used.')}
+        ${sectionHead('📊', 'Feature Usage', 'Based on view & action tracking', '')}
+        ${emptyState('🔍', 'No activity data yet', 'As users navigate the app and perform actions, this will show what is most used.')}
       </div>`),
       );
     }
