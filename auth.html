@@ -108,7 +108,7 @@
       /* ═══════════ MAIN AUTH LAYOUT ═══════════ */
       .auth-wrapper {
         width: 100%;
-        max-width: 1150px;
+        max-width: 1100px;
         padding: 20px;
         position: relative;
         z-index: 1;
@@ -118,7 +118,7 @@
 
       .auth-card {
         display: grid;
-        grid-template-columns: 1.15fr 1fr;
+        grid-template-columns: 1fr 1fr;
         width: 100%;
         background: rgba(23, 16, 38, 0.7);
         backdrop-filter: blur(20px);
@@ -126,7 +126,7 @@
         border-radius: 32px;
         overflow: hidden;
         box-shadow: var(--shadow-lg);
-        height: 760px; /* 🔥 FIXED HEIGHT TO STOP LAYOUT JUMP */
+        height: 680px; /* 🔥 FIXED HEIGHT TO STOP LAYOUT JUMP */
       }
 
       /* LEFT SIDE - IMAGE & DYNAMIC TEXT */
@@ -147,12 +147,12 @@
         z-index: 0;
       }
 
-      /* Darker gradient to make text and features pop out */
+      /* Darker gradient to make text pop */
       .auth-visual::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(8, 4, 15, 0.9) 0%, rgba(8, 4, 15, 0.98) 100%);
+        background: linear-gradient(135deg, rgba(8, 4, 15, 0.88) 0%, rgba(8, 4, 15, 0.98) 100%);
         z-index: 1;
       }
 
@@ -163,96 +163,87 @@
         flex-direction: column;
         height: 100%;
         justify-content: center;
-        max-width: 460px;
       }
 
-      /* BRAND & LOGO */
+      /* BRAND & LOGO (Horizontal) */
       .visual-brand {
         display: flex;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 12px;
+        margin-bottom: 32px;
       }
       .visual-logo {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
       }
       .visual-brand-text {
-        font-size: 1.4rem;
+        font-size: 1.25rem;
         font-weight: 900;
         color: #fff;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
       }
 
       .visual-top {
         margin-bottom: 32px;
       }
       .auth-motto {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 800;
         letter-spacing: 0.15em;
         color: var(--pink);
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         text-transform: uppercase;
       }
       .visual-heading {
-        font-size: 2.2rem;
+        font-size: 2rem;
         font-weight: 900;
         line-height: 1.15;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         color: #fff;
       }
       .visual-subheading {
-        font-size: 1rem;
+        font-size: 0.95rem;
         color: var(--text-2);
       }
 
-      /* FEATURES LIST */
+      /* FEATURES LIST (Compact) */
       .visual-features {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
-      /* Premium Purple Glass Background for Features */
       .auth-feature {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 14px;
         font-size: 0.85rem;
-        color: #fff;
-        background: rgba(168, 85, 247, 0.12);
-        padding: 12px 16px;
-        border-radius: 12px;
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(168, 85, 247, 0.25);
+        color: var(--text-2);
         transition:
           transform 0.2s,
-          background 0.2s;
+          color 0.2s;
       }
       .auth-feature:hover {
         transform: translateX(4px);
-        background: rgba(168, 85, 247, 0.2);
-        border-color: rgba(168, 85, 247, 0.4);
+        color: #fff;
       }
       .auth-feature-ico {
-        font-size: 1.2rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        background: rgba(168, 85, 247, 0.15);
+        border: 1px solid rgba(168, 85, 247, 0.3);
         flex-shrink: 0;
-        margin-top: 2px;
       }
       .auth-feature-text strong {
         color: #fff;
-        font-weight: 800;
-        display: block;
-        margin-bottom: 2px;
-      }
-      .auth-feature-text span {
-        color: var(--text-2);
-        font-size: 0.8rem;
-        line-height: 1.4;
-        display: block;
+        font-weight: 700;
       }
 
       /* RIGHT SIDE - FORM */
@@ -287,7 +278,7 @@
         background: rgba(0, 0, 0, 0.3);
         border-radius: 14px;
         padding: 6px;
-        margin-bottom: 28px;
+        margin-bottom: 24px;
         border: 1px solid var(--border);
       }
       .auth-tab {
@@ -702,10 +693,10 @@
           <img src="Cinematic UPSC Study Desk at Sunset.png" alt="UPSC Study Desk" class="bg-img" />
 
           <div class="auth-visual-content">
-            <!-- Logo & Brand -->
+            <!-- Logo & Brand (Horizontal) -->
             <div class="visual-brand">
               <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" class="visual-logo" />
-              <div class="visual-brand-text">UPSC<br />Study Tracker</div>
+              <div class="visual-brand-text">UPSC STUDY TRACKER</div>
             </div>
 
             <div class="visual-top">
@@ -715,55 +706,44 @@
               <p class="visual-subheading" id="visualSubheading">Sign in to continue your journey</p>
             </div>
 
-            <!-- 7 Premium Features -->
+            <!-- 7 Compact Features -->
             <div class="visual-features">
               <div class="auth-feature">
-                <span class="auth-feature-ico">⏱️</span>
+                <div class="auth-feature-ico">⏱️</div>
                 <div class="auth-feature-text">
-                  <strong>4-Mode Study Timer:</strong>
-                  <span>Stopwatch, Countdown, Pomodoro & Goal Study + PiP mode</span>
+                  <strong>4-Mode Study Timer:</strong> Stopwatch, Countdown, Pomodoro & PiP
                 </div>
               </div>
               <div class="auth-feature">
-                <span class="auth-feature-ico">📊</span>
+                <div class="auth-feature-ico">📊</div>
                 <div class="auth-feature-text">
-                  <strong>Live Dashboard:</strong>
-                  <span>Exam countdown, daily/weekly/monthly hours & streak tracking</span>
+                  <strong>Live Dashboard:</strong> Exam countdown, daily hours & streak
                 </div>
               </div>
               <div class="auth-feature">
-                <span class="auth-feature-ico">📖</span>
+                <div class="auth-feature-ico">📖</div>
+                <div class="auth-feature-text"><strong>Pre-integrated Syllabus:</strong> Prelims, CSAT & Mains</div>
+              </div>
+              <div class="auth-feature">
+                <div class="auth-feature-ico">➕</div>
+                <div class="auth-feature-text"><strong>Custom Subjects:</strong> Add State PCS or optional anytime</div>
+              </div>
+              <div class="auth-feature">
+                <div class="auth-feature-ico">🎯</div>
                 <div class="auth-feature-text">
-                  <strong>Pre-integrated UPSC Syllabus:</strong>
-                  <span>Prelims, CSAT & Mains with status badges</span>
+                  <strong>Daily & Weekly Goals:</strong> Set targets & track completion
                 </div>
               </div>
               <div class="auth-feature">
-                <span class="auth-feature-ico">➕</span>
+                <div class="auth-feature-ico">📅</div>
                 <div class="auth-feature-text">
-                  <strong>Custom Subjects:</strong>
-                  <span>Add State PCS or optional subjects anytime</span>
+                  <strong>Session History:</strong> Filter logs by date, subject or topic
                 </div>
               </div>
               <div class="auth-feature">
-                <span class="auth-feature-ico">🎯</span>
+                <div class="auth-feature-ico">📈</div>
                 <div class="auth-feature-text">
-                  <strong>Daily & Weekly Goals:</strong>
-                  <span>Set target hours and track completion</span>
-                </div>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">📅</span>
-                <div class="auth-feature-text">
-                  <strong>Session History:</strong>
-                  <span>Filter past study logs by date, subject, or topic</span>
-                </div>
-              </div>
-              <div class="auth-feature">
-                <span class="auth-feature-ico">📈</span>
-                <div class="auth-feature-text">
-                  <strong>Deep Work & PYQ Analytics:</strong>
-                  <span>Spot peak productivity hours and mock test accuracy trends</span>
+                  <strong>Deep Analytics:</strong> Peak productivity & mock test trends
                 </div>
               </div>
             </div>
