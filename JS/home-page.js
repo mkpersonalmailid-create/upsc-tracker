@@ -82,8 +82,6 @@
     </section>
   `;
 
-  // ... (baaki functions same rahenge)
-
   function styleTopbarIcons() {
     const planBtn = document.getElementById('planBadgeBtn');
     if (planBtn) planBtn.style.display = 'none';
@@ -257,7 +255,6 @@
       document.getElementById('topPerformerName').textContent = `🏅 ${data.user_name || 'Aspirant'} 🏅`;
       card.style.display = 'block';
 
-      // 🔥 NAYA: Check if current user is the top performer
       if (typeof state !== 'undefined' && state.user && state.profile) {
         const currentUserName = state.profile.name || state.user.email.split('@')[0];
         if (currentUserName === data.user_name) {
@@ -280,9 +277,12 @@
     const nav = document.querySelector('.nav');
     if (content && nav && nav.children.length > 0) {
       clearInterval(checkInterval);
-      injectHomePage();
-      setTimeout(checkUserPlanAndHideBox, 1500);
-      setTimeout(loadTopPerformer, 2000);
+      // 1.5 second delay taaki Install Banner pehle load ho jaye
+      setTimeout(() => {
+        injectHomePage();
+        setTimeout(checkUserPlanAndHideBox, 1500);
+        setTimeout(loadTopPerformer, 2000);
+      }, 1500);
     }
     if (attempts > 600) clearInterval(checkInterval);
   }, 500);
