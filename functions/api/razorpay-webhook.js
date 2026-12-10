@@ -19,7 +19,7 @@ export async function onRequestPost(context) {
 
   try {
     const rawBody = await request.text();
-    const signature = request.headers.get('x-razorpay-signature') || '';
+    const signature = (request.headers.get('x-razorpay-signature') || '').toLowerCase().trim();
     if (!signature) return json({ error: 'Missing signature' }, 400);
 
     // ═══ Verify webhook signature ═══
@@ -32,8 +32,14 @@ export async function onRequestPost(context) {
       ['sign'],
     );
     const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(rawBody));
-    const expected = hex(sigBuf);
-    if (expected.length !== signature.length) return json({ error: 'Invalid signature' }, 400);
+    const expected = hex(sigBuf).toLowerCase();
+
+    if (expected !== signature) {
+      console.log('SIGNATURE MISMATCH!');
+      console.log('Expected:', expected);
+      console.log('Received:', signature);
+      return json({ error: 'Invalid signature' }, 400);
+    }
 
     let m = 0;
     for (let i = 0; i < expected.length; i++) m |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
