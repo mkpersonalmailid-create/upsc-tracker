@@ -11,8 +11,8 @@
       <div id="topPerformerCard" class="card" style="display: none; margin-bottom: 24px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(236, 72, 153, 0.15)); border: 2px solid rgba(251, 191, 36, 0.6); padding: 24px; border-radius: var(--r-md); text-align: center; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(251, 191, 36, 0.2);">
         <div style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 200px; height: 200px; background: rgba(251, 191, 36, 0.15); filter: blur(50px); border-radius: 50%; pointer-events: none;"></div>
         <div style="position: relative; z-index: 1;">
-<div style="font-size: 0.8rem; color: var(--amber); font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;">🏆 LEADING THIS WEEK</div>
-        <h2 id="topPerformerName" style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: #1a1a1a; margin-bottom: 4px;">🏅 Loading... 🏅</h2>
+          <div style="font-size: 0.8rem; color: var(--amber); font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px;">🏆 LEADING THIS WEEK</div>
+          <h2 id="topPerformerName" style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; color: var(--text); margin-bottom: 4px;">🏅 Loading... 🏅</h2>
           <p style="font-size: 0.95rem; color: var(--text-2); margin: 0;">Consistently studying hard and leading the race! 🚀</p>
         </div>
       </div>
