@@ -94,6 +94,13 @@
     if (!bellBtn) return;
     bellBtn.style.position = 'relative';
     let badge = bellBtn.querySelector('.notif-badge');
+    // 👇 YEH NAYI LINE ADD KAREIN 👇
+    // Agar data abhi load nahi hua hai (unreadCount null/undefined), toh kuch na dikhayein
+    if (typeof unreadCount === 'undefined') {
+      if (badge) badge.style.display = 'none';
+      return;
+    }
+    // 👆 YEH NAYI LINE ADD KAREIN 👆
     if (unreadCount > 0) {
       if (!badge) {
         badge = document.createElement('span');
