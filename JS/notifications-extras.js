@@ -94,13 +94,13 @@
     if (!bellBtn) return;
     bellBtn.style.position = 'relative';
     let badge = bellBtn.querySelector('.notif-badge');
-    // 👇 YEH NAYI LINE ADD KAREIN 👇
+
     // Agar data abhi load nahi hua hai (unreadCount null/undefined), toh kuch na dikhayein
     if (typeof unreadCount === 'undefined') {
       if (badge) badge.style.display = 'none';
       return;
     }
-    // 👆 YEH NAYI LINE ADD KAREIN 👆
+
     if (unreadCount > 0) {
       if (!badge) {
         badge = document.createElement('span');
@@ -108,11 +108,11 @@
         bellBtn.appendChild(badge);
       }
       badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+      badge.style.display = 'flex'; // 👈 YEH LINE ADD KAREIN (Force show)
     } else if (badge) {
-      badge.remove();
+      badge.style.display = 'none'; // 👈 YEH LINE ADD KAREIN (Hide instead of remove)
     }
   }
-
   /* ═══════════════ LOAD FROM DB ═══════════════ */
   async function loadNotifications() {
     if (!supa || !state.user) return;
