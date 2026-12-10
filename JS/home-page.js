@@ -256,6 +256,18 @@
       }
       document.getElementById('topPerformerName').textContent = `🏅 ${data.user_name || 'Aspirant'} 🏅`;
       card.style.display = 'block';
+
+      // 🔥 NAYA: Check if current user is the top performer
+      if (typeof state !== 'undefined' && state.user && state.profile) {
+        const currentUserName = state.profile.name || state.user.email.split('@')[0];
+        if (currentUserName === data.user_name) {
+          setTimeout(() => {
+            if (typeof toast === 'function') {
+              toast('🎉 Congratulations! You are leading this week! Keep it up! 🚀', 'ok', 6000);
+            }
+          }, 2000);
+        }
+      }
     } catch (e) {
       console.warn('[top-performer] error:', e);
     }
