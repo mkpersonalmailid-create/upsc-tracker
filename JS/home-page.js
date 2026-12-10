@@ -252,19 +252,28 @@
         console.log('[top-performer] No data found');
         return;
       }
-      document.getElementById('topPerformerName').textContent = `🏅 ${data.user_name || 'Aspirant'} 🏅`;
-      card.style.display = 'block';
 
+      document.getElementById('topPerformerName').textContent = `🏅 ${data.user_name || 'Aspirant'} 🏅`;
+
+      // 👇 YAHAN CHANGE KAREIN 👇
+      // Agar current user top performer hai, toh message badal dein
       if (typeof state !== 'undefined' && state.user && state.profile) {
-        const currentUserName = state.profile.name || state.user.email.split('@')[0];
-        if (currentUserName === data.user_name) {
-          setTimeout(() => {
-            console.log('🎉 Congratulations! You are leading this week!');
-            // toast ki jagah alert use karke check karein
-            alert('🎉 Congratulations! You are leading this week! Keep it up! 🚀');
-          }, 2000);
+        const currentUserName = (state.profile.name || state.user.email.split('@')[0]).trim().toLowerCase();
+        const topUserName = (data.user_name || '').trim().toLowerCase();
+
+        if (currentUserName === topUserName) {
+          // Message ko "You are leading this week!" kar dein
+          const msgEl = card.querySelector('p');
+          if (msgEl) {
+            msgEl.innerHTML = 'You are leading this week! Keep up the great work! 🚀';
+            msgEl.style.color = 'var(--amber)'; // Thoda highlight karne ke liye
+            msgEl.style.fontWeight = '700';
+          }
         }
       }
+      // 👆 YAHAN TAK 👆
+
+      card.style.display = 'block';
     } catch (e) {
       console.warn('[top-performer] error:', e);
     }
