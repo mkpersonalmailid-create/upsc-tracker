@@ -308,46 +308,28 @@
   async function loadTopPerformer() {
     const card = document.getElementById('topPerformerCard');
     if (!card) return;
+
     try {
-      const now = new Date();
-      const dayOfWeek = now.getDay();
-      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-      const monday = new Date(now);
-      monday.setDate(now.getDate() - diffToMonday);
-      monday.setHours(0, 0, 0, 0);
-      const weekStart = monday.toISOString().slice(0, 10);
+      const { data, error } = await supa
+        .from('weekly_top_performers')
+        .select('user_name, total_seconds, week_start')
+        .order('week_start', { ascending: false })
+        .limit(1)
+        .single();
 
-      const { data: sessions, error } = await supa
-        .from('study_sessions')
-        .select('user_id, duration_seconds')
-        .gte('date', weekStart);
-      if (error || !sessions || sessions.length === 0) return;
+      if (error || !data) {
+        console.log('[top-performer] No data found');
+        return;
+      }
 
-      const userTimeMap = {};
-      sessions.forEach((s) => {
-        userTimeMap[s.user_id] = (userTimeMap[s.user_id] || 0) + (s.duration_seconds || 0);
-      });
+      const hours = Math.floor(data.total_seconds / 3600);
+      const mins = Math.floor((data.total_seconds % 3600) / 60);
 
-      let topUserId = null;
-      let topTime = 0;
-      Object.entries(userTimeMap).forEach(([uid, sec]) => {
-        if (sec > topTime) {
-          topTime = sec;
-          topUserId = uid;
-        }
-      });
-      if (!topUserId) return;
-
-      const { data: profile } = await supa.from('profiles').select('name').eq('id', topUserId).single();
-      if (!profile) return;
-
-      const hours = Math.floor(topTime / 3600);
-      const mins = Math.floor((topTime % 3600) / 60);
-      document.getElementById('topPerformerName').textContent = profile.name || 'Aspirant';
+      document.getElementById('topPerformerName').textContent = data.user_name || 'Aspirant';
       document.getElementById('topPerformerTime').textContent = `${hours}h ${mins}m`;
       card.style.display = 'block';
     } catch (e) {
-      console.warn('[top-performer]', e);
+      console.warn('[top-performer] error:', e);
     }
   }
 
