@@ -259,9 +259,9 @@
         const currentUserName = state.profile.name || state.user.email.split('@')[0];
         if (currentUserName === data.user_name) {
           setTimeout(() => {
-            if (typeof toast === 'function') {
-              toast('🎉 Congratulations! You are leading this week! Keep it up! 🚀', 'ok', 6000);
-            }
+            console.log('🎉 Congratulations! You are leading this week!');
+            // toast ki jagah alert use karke check karein
+            alert('🎉 Congratulations! You are leading this week! Keep it up! 🚀');
           }, 2000);
         }
       }
