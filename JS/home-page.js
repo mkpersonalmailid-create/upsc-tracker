@@ -282,7 +282,7 @@
         injectHomePage();
         setTimeout(checkUserPlanAndHideBox, 1500);
         setTimeout(loadTopPerformer, 2000);
-      }, 2500);
+      }, 1000);
     }
     if (attempts > 600) clearInterval(checkInterval);
   }, 500);
