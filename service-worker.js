@@ -1,5 +1,5 @@
 // Version badal diya hai taaki browser force update kare aur purana cache clear ho jaye
-const CACHE_NAME = 'upsc-tracker-v7';
+const CACHE_NAME = 'upsc-tracker-v8';
 const PRECACHE_URLS = ['/', '/index.html', '/auth.html', '/app.html'];
 
 self.addEventListener('install', (event) => {
@@ -20,12 +20,18 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// 👇 FIXED FETCH EVENT: Ab yeh pehle Cache check karega, phir Network (Cache-First Strategy) 👇
 self.addEventListener('fetch', (event) => {
-  // Sirf GET requests handle karein (POST, API requests ko touch mat karein)
+  // Sirf GET requests handle karein
   if (event.request.method !== 'GET') return;
 
-  // HTML pages (navigation) ke liye Network-First taaki latest HTML mile
+  // 👇 YEH NAYI LINE ADD KAREIN: Auth/Supabase/API requests ko bypass karein 👇
+  const url = event.request.url;
+  if (url.includes('supabase.co') || url.includes('/auth') || url.includes('/api/') || url.includes('razorpay')) {
+    return; // Browser ko direct network par jaane dein (cache bilkul nahi)
+  }
+  // 👆 YEH NAYI LINE ADD KAREIN 👆
+
+  // HTML pages (navigation) ke liye Network-First
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
     return;
@@ -36,11 +42,9 @@ self.addEventListener('fetch', (event) => {
     caches
       .match(event.request)
       .then((cachedResponse) => {
-        // Agar cache mein hai, turant dikhao (0ms load, koi network wait nahi)
         if (cachedResponse) {
           return cachedResponse;
         }
-        // Agar cache mein nahi hai, toh network se laao aur cache mein save karo
         return fetch(event.request).then((networkResponse) => {
           return caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, networkResponse.clone());
@@ -49,14 +53,12 @@ self.addEventListener('fetch', (event) => {
         });
       })
       .catch(() => {
-        // Agar network aur cache dono fail ho jayein
         return new Response('Network error', { status: 408, headers: { 'Content-Type': 'text/plain' } });
       }),
   );
 });
-// 👆 FIXED FETCH EVENT KHATAM 👆
 
-// ⬇️ Notification receive karne ka code (Bilkul waisa hi hai, kuch nahi badla) ⬇️
+// ⬇️ Notification receive karne ka code (Bilkul waisa hi hai) ⬇️
 self.addEventListener('push', function (event) {
   console.log('[Service Worker] Push Received.');
 
