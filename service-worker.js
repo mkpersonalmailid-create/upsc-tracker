@@ -1,5 +1,5 @@
 // Version badal diya hai taaki browser force update kare aur purana cache clear ho jaye
-const CACHE_NAME = 'upsc-tracker-v5';
+const CACHE_NAME = 'upsc-tracker-v7';
 const PRECACHE_URLS = ['/', '/index.html', '/auth.html', '/app.html'];
 
 self.addEventListener('install', (event) => {

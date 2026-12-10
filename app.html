@@ -8986,6 +8986,18 @@ ${
           }, 500);
         }, timeToWait);
       }
+      // ═══ HEARTBEAT: Update last_seen every 60 seconds ═══
+      setInterval(async () => {
+        if (!window.supa || !window.state || !state.user) return;
+        try {
+          await supa
+            .from('profiles')
+            .update({
+              last_seen: new Date().toISOString(),
+            })
+            .eq('id', state.user.id);
+        } catch (e) {}
+      }, 60000);
       function updateSidebarUser() {
         const name = state.profile.name || state.user?.email?.split('@')[0] || 'Student';
         $('#sbUserName').textContent = name;
