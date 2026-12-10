@@ -310,6 +310,7 @@
     if (!card) return;
 
     try {
+      // Sabse latest week ka top performer fetch karein
       const { data, error } = await supa
         .from('weekly_top_performers')
         .select('user_name, total_seconds, week_start')
@@ -328,6 +329,8 @@
       document.getElementById('topPerformerName').textContent = data.user_name || 'Aspirant';
       document.getElementById('topPerformerTime').textContent = `${hours}h ${mins}m`;
       card.style.display = 'block';
+
+      console.log('[top-performer] Successfully loaded:', data.user_name);
     } catch (e) {
       console.warn('[top-performer] error:', e);
     }
