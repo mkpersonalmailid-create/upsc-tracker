@@ -246,7 +246,16 @@
   async function loadTopPerformer() {
     const card = document.getElementById('topPerformerCard');
     if (!card) return;
+
     try {
+      // 1. Check if leaderboard is visible (optional - agar aapko poora section hide karna ho)
+      const { data: settings } = await supa.from('leaderboard_settings').select('is_visible').eq('id', 1).single();
+      if (settings && settings.is_visible === false) {
+        card.style.display = 'none';
+        return;
+      }
+
+      // 2. Fetch top performer
       const { data, error } = await supa.from('weekly_top_performer_view').select('*').single();
       if (error || !data) {
         console.log('[top-performer] No data found');
@@ -255,23 +264,20 @@
 
       document.getElementById('topPerformerName').textContent = `🏅 ${data.user_name || 'Aspirant'} 🏅`;
 
-      // 👇 YAHAN CHANGE KAREIN 👇
-      // Agar current user top performer hai, toh message badal dein
+      // 3. Check if current user is top performer
       if (typeof state !== 'undefined' && state.user && state.profile) {
         const currentUserName = (state.profile.name || state.user.email.split('@')[0]).trim().toLowerCase();
         const topUserName = (data.user_name || '').trim().toLowerCase();
 
         if (currentUserName === topUserName) {
-          // Message ko "You are leading this week!" kar dein
           const msgEl = card.querySelector('p');
           if (msgEl) {
             msgEl.innerHTML = 'You are leading this week! Keep up the great work! 🚀';
-            msgEl.style.color = 'var(--amber)'; // Thoda highlight karne ke liye
+            msgEl.style.color = 'var(--amber)';
             msgEl.style.fontWeight = '700';
           }
         }
       }
-      // 👆 YAHAN TAK 👆
 
       card.style.display = 'block';
     } catch (e) {

@@ -1819,6 +1819,75 @@
     </div>`),
     );
 
+    /* ── Leaderboard Settings ── */
+    wrap.appendChild(
+      elFrom(`<div class="anp-card">
+      ${sectionHead('🏆', 'Leaderboard Settings', 'Control Leading This Week section', '')}
+      
+      <div class="field">
+        <label>Show Leaderboard on Home Page?</label>
+        <select id="anpLeaderboardVisible">
+          <option value="true">✅ Yes (Show to everyone)</option>
+          <option value="false">❌ No (Hide from everyone)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Hidden Users (Comma separated names)</label>
+        <input type="text" id="anpHiddenUsers" placeholder="e.g. Ganda Naam, Bad User" />
+        <div style="font-size:0.72rem;color:var(--text-3);margin-top:4px">These users will not appear in Top Performer.</div>
+      </div>
+
+      <button class="btn btn-primary btn-sm" id="anpSaveLeaderboard" style="margin-top:8px">💾 Save Settings</button>
+    </div>`),
+    );
+
+    // Load current settings
+    setTimeout(async () => {
+      try {
+        const { data } = await supa.from('leaderboard_settings').select('*').eq('id', 1).single();
+        if (data) {
+          document.getElementById('anpLeaderboardVisible').value = data.is_visible ? 'true' : 'false';
+          document.getElementById('anpHiddenUsers').value = (data.hidden_users || []).join(', ');
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+    }, 100);
+
+    // Save settings
+    setTimeout(() => {
+      const saveBtn = document.getElementById('anpSaveLeaderboard');
+      if (!saveBtn) return;
+      saveBtn.onclick = async () => {
+        const isVisible = document.getElementById('anpLeaderboardVisible').value === 'true';
+        const hiddenUsersRaw = document.getElementById('anpHiddenUsers').value;
+        const hiddenUsers = hiddenUsersRaw
+          .split(',')
+          .map((s) => s.trim())
+          .filter((s) => s);
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ Saving...';
+        try {
+          const { error } = await supa
+            .from('leaderboard_settings')
+            .update({
+              is_visible: isVisible,
+              hidden_users: hiddenUsers,
+            })
+            .eq('id', 1);
+          if (error) throw error;
+          toast('✅ Leaderboard settings saved!', 'ok');
+        } catch (e) {
+          toast('Failed: ' + e.message, 'err');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = '💾 Save Settings';
+        }
+      };
+    }, 150);
+
     /* ── Recent Sent Notifications ── */
     wrap.appendChild(
       elFrom(`<div class="anp-card">
