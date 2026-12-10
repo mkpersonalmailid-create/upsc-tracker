@@ -310,13 +310,7 @@
     if (!card) return;
 
     try {
-      // Sabse latest week ka top performer fetch karein
-      const { data, error } = await supa
-        .from('weekly_top_performers')
-        .select('user_name, total_seconds, week_start')
-        .order('week_start', { ascending: false })
-        .limit(1)
-        .single();
+      const { data, error } = await supa.from('weekly_top_performer_view').select('*').single();
 
       if (error || !data) {
         console.log('[top-performer] No data found');
