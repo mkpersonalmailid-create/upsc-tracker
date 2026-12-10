@@ -41,10 +41,6 @@ export async function onRequestPost(context) {
       return json({ error: 'Invalid signature' }, 400);
     }
 
-    let m = 0;
-    for (let i = 0; i < expected.length; i++) m |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
-    if (m !== 0) return json({ error: 'Invalid signature' }, 400);
-
     const payload = JSON.parse(rawBody);
     const event = payload.event;
     const sub = payload.payload?.subscription?.entity;
