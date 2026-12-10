@@ -8977,6 +8977,12 @@ ${
           loader.classList.add('fade-out');
           setTimeout(() => {
             loader.classList.remove('active', 'fade-out');
+            // 👇 YEH NAYI LINE ADD KAREIN 👇
+            // Loader hatne ke baad notification badge update karo
+            if (typeof window.loadNotifications === 'function') {
+              window.loadNotifications();
+            }
+            // 👆 YEH NAYI LINE ADD KAREIN 👆
           }, 500);
         }, timeToWait);
       }
