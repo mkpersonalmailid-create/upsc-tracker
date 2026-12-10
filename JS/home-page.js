@@ -7,19 +7,7 @@
   const homeHTML = `
     <section class="view" id="view-home" style="animation: fadeIn 0.3s ease;">
       
-      <!-- ═══ 1. INSTALL APP BANNER (TOP) ═══ -->
-      <div id="homeInstallBanner" class="card" style="display: none; margin-bottom: 24px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.05)); border: 1px solid rgba(168, 85, 247, 0.3); padding: 16px 20px; border-radius: var(--r-md); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--grad-1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; flex-shrink: 0;">📱</div>
-          <div>
-            <div style="font-weight: 900; font-size: 1.05rem; color: var(--text);">Install UPSC Tracker App</div>
-            <div style="font-size: 0.85rem; color: var(--text-2);">Fast access & daily updates directly on your home screen.</div>
-          </div>
-        </div>
-        <button id="homeInstallBtn" style="background: var(--grad-1); color: #fff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);">Install</button>
-      </div>
-
-      <!-- ═══ 2. HERO SECTION ═══ -->
+      <!-- ═══ 1. HERO SECTION ═══ -->
       <div class="hero" style="background: var(--card); text-align: center; padding: 50px 20px; border-radius: var(--r-xl); border: 1px solid var(--border); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow-md);">
         
         <div style="position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 300px; height: 300px; background: rgba(168, 85, 247, 0.15); filter: blur(80px); border-radius: 50%; pointer-events: none;"></div>
@@ -56,7 +44,7 @@
         </div>
       </div>
 
-      <!-- ═══ 3. TOP PERFORMER OF THE WEEK ═══ -->
+      <!-- ═══ 2. TOP PERFORMER OF THE WEEK ═══ -->
       <div id="topPerformerCard" class="card" style="margin-top: 24px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(236, 72, 153, 0.05)); border: 1px solid rgba(251, 191, 36, 0.3); display: none;">
         <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
           <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #FBBF24, #EC4899); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);">
@@ -72,7 +60,7 @@
         </div>
       </div>
 
-      <!-- ═══ 4. FEATURE CARDS GRID ═══ -->
+      <!-- ═══ 3. FEATURE CARDS GRID ═══ -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px;">
         <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(168, 85, 247, 0.03)); border: 1px solid rgba(168, 85, 247, 0.3);">
           <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.2); color: var(--purple); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">📖</div>
@@ -96,7 +84,7 @@
         </div>
       </div>
 
-      <!-- ═══ 5. FREE SESSION CARD ═══ -->
+      <!-- ═══ 4. FREE SESSION CARD ═══ -->
       <div class="card" style="margin-top: 24px; background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(6, 182, 212, 0.05)); border: 1px solid rgba(20, 184, 166, 0.3); border-radius: var(--r-md); padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
         <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
           <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(20, 184, 166, 0.2); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">🧑‍🏫</div>
@@ -112,7 +100,7 @@
         </a>
       </div>
 
-      <!-- ═══ 6. PREMIUM UPGRADE BOX ═══ -->
+      <!-- ═══ 5. PREMIUM UPGRADE BOX ═══ -->
       <div id="premiumUpgradeBox" class="card" style="margin-top: 24px; background: linear-gradient(135deg, rgba(23, 16, 38, 1) 0%, rgba(45, 27, 78, 1) 100%); border: 1px solid rgba(251, 191, 36, 0.4); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
         <div style="position: absolute; top: 0; right: 0; background: var(--amber); color: #000; font-size: 0.75rem; font-weight: 900; padding: 6px 16px; border-bottom-left-radius: 12px; letter-spacing: 0.05em; z-index: 10;">PREMIUM</div>
         <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 10px;">
@@ -141,7 +129,7 @@
     </section>
   `;
 
-  // ... (baaki functions: styleTopbarIcons, updateUserName, injectHomePage) same rahenge
+  // ... (baaki functions: styleTopbarIcons, updateUserName, injectHomePage, etc. same rahenge)
   // Main ne sirf homeHTML change kiya hai.
 
   function styleTopbarIcons() {
@@ -308,53 +296,21 @@
   async function loadTopPerformer() {
     const card = document.getElementById('topPerformerCard');
     if (!card) return;
-
     try {
       const { data, error } = await supa.from('weekly_top_performer_view').select('*').single();
-
       if (error || !data) {
         console.log('[top-performer] No data found');
         return;
       }
-
       const hours = Math.floor(data.total_seconds / 3600);
       const mins = Math.floor((data.total_seconds % 3600) / 60);
-
       document.getElementById('topPerformerName').textContent = data.user_name || 'Aspirant';
       document.getElementById('topPerformerTime').textContent = `${hours}h ${mins}m`;
       card.style.display = 'block';
-
-      console.log('[top-performer] Successfully loaded:', data.user_name);
+      console.log('[top-performer] Live data loaded:', data.user_name);
     } catch (e) {
       console.warn('[top-performer] error:', e);
     }
-  }
-
-  // ═══ INSTALL BANNER LOGIC ═══
-  function setupInstallBanner() {
-    const banner = document.getElementById('homeInstallBanner');
-    const installBtn = document.getElementById('homeInstallBtn');
-    if (!banner || !installBtn) return;
-
-    if (window.deferredPrompt) {
-      banner.style.display = 'flex';
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      window.deferredPrompt = e;
-      banner.style.display = 'flex';
-    });
-
-    installBtn.onclick = async () => {
-      if (!window.deferredPrompt) return;
-      window.deferredPrompt.prompt();
-      const { outcome } = await window.deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        banner.style.display = 'none';
-      }
-      window.deferredPrompt = null;
-    };
   }
 
   let attempts = 0;
@@ -367,7 +323,6 @@
       injectHomePage();
       setTimeout(checkUserPlanAndHideBox, 1500);
       setTimeout(loadTopPerformer, 2000);
-      setTimeout(setupInstallBanner, 2500); // 👈 Install banner setup
     }
     if (attempts > 600) clearInterval(checkInterval);
   }, 500);
