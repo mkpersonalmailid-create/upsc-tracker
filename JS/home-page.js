@@ -266,14 +266,15 @@
 
       // 3. Check if current user is top performer
       if (typeof state !== 'undefined' && state.user && state.profile) {
-        const currentUserName = (state.profile.name || state.user.email.split('@')[0]).trim().toLowerCase();
-        const topUserName = (data.user_name || '').trim().toLowerCase();
+        const currentUserId = state.user.id;
+        const topUserId = data.user_id;
 
-        if (currentUserName === topUserName) {
+        if (currentUserId === topUserId) {
+          // Message ko "You are leading this week!" kar dein
           const msgEl = card.querySelector('p');
           if (msgEl) {
             msgEl.innerHTML = 'You are leading this week! Keep up the great work! 🚀';
-            msgEl.style.color = 'var(--amber)';
+            msgEl.style.color = 'var(--amber)'; // Thoda highlight karne ke liye
             msgEl.style.fontWeight = '700';
           }
         }
