@@ -8954,6 +8954,8 @@ ${
         const loader = document.getElementById('appLoader');
         if (loader) {
           loader.classList.add('active');
+          window._loaderStartTime = Date.now(); // 👈 YEH NAYI LINE ADD KAREIN
+
           const sub = document.getElementById('appLoaderSub');
           if (sub && msg) sub.textContent = msg;
         }
@@ -8962,10 +8964,21 @@ ${
       function hideAppLoader() {
         const loader = document.getElementById('appLoader');
         if (!loader) return;
-        loader.classList.add('fade-out');
+
+        // Minimum 1.5 seconds tak loader dikhao
+        const minLoaderTime = 1500; // 1.5 seconds
+        const loaderStartTime = window._loaderStartTime || Date.now();
+        const elapsedTime = Date.now() - loaderStartTime;
+
+        // Agar 1.5s se pehle aa gaya, toh thoda wait karo
+        const timeToWait = Math.max(0, minLoaderTime - elapsedTime);
+
         setTimeout(() => {
-          loader.classList.remove('active', 'fade-out');
-        }, 500);
+          loader.classList.add('fade-out');
+          setTimeout(() => {
+            loader.classList.remove('active', 'fade-out');
+          }, 500);
+        }, timeToWait);
       }
       function updateSidebarUser() {
         const name = state.profile.name || state.user?.email?.split('@')[0] || 'Student';
