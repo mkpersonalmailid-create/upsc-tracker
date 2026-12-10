@@ -140,6 +140,13 @@
 
       unreadCount = myNotifications.filter((n) => !n.read).length;
       updateBadge();
+      // 👇 YEH NAYI LINE ADD KAREIN 👇
+      const bellBtn = document.getElementById('notifBtn');
+      if (bellBtn) {
+        bellBtn.style.opacity = '1'; // Wapas normal
+        bellBtn.title = '';
+      }
+      // 👆 YEH NAYI LINE ADD KAREIN 👆
     } catch (e) {
       console.warn('[notifications] load error:', e);
     }
@@ -463,6 +470,14 @@
       const checkUser = setInterval(function () {
         if (state.user && supa) {
           clearInterval(checkUser);
+          // 👇 YEH NAYI LINE ADD KAREIN 👇
+          // Jab tak data fetch nahi hota, tab tak badge ko hide rakhein (ya loading state dikhayein)
+          const bellBtn = document.getElementById('notifBtn');
+          if (bellBtn) {
+            bellBtn.style.opacity = '0.5'; // Thoda dull dikhao
+            bellBtn.title = 'Loading notifications...';
+          }
+          // 👆 YEH NAYI LINE ADD KAREIN 👆
           loadNotifications();
           if (refreshInterval) clearInterval(refreshInterval);
           refreshInterval = setInterval(loadNotifications, 60000);
