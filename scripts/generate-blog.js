@@ -1199,6 +1199,34 @@ const rows = [
 
 const TOPICS = rows.map(([title, gs, area, focus]) => ({ title, gs, area, focus }));
 
+const SEO_KEYWORDS = [
+  'UPSC 2027',
+  'UPSC 2028',
+  'UPSC prelims tracker',
+  'UPSC study app',
+  'best UPSC app',
+  'UPSC preparation',
+  'UPSC current affairs',
+  'UPSC syllabus',
+  'UPSC prelims strategy',
+  'UPSC mains answer writing',
+  'UPSC time management',
+  'UPSC revision plan',
+  'UPSC mock tests',
+  'UPSC optional subject',
+  'UPSC study material',
+  'UPSC daily current affairs',
+  'UPSC exam pattern',
+  'UPSC coaching free',
+  'UPSC notes',
+  'UPSC previous year questions',
+  'UPSC study tracker',
+  'UPSC preparation app',
+  'UPSC 2026',
+  'UPSC 2029',
+  'UPSC 2030',
+];
+
 /* ═══════════════════════════════════════════════════════════
    HELPERS
    ═══════════════════════════════════════════════════════════ */
@@ -1795,6 +1823,18 @@ ${NAVBAR_HTML}
 
     <p><strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a>, with timer, syllabus tracker, revision scheduler and PYQ tracker.</p>
 
+        <div style="margin: 30px 0; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px;">
+      <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--text);">🏷️ Trending UPSC Searches</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        ${SEO_KEYWORDS.slice(0, 12)
+          .map(
+            (kw) =>
+              `<span style="padding: 6px 14px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); border-radius: 20px; font-size: 0.8rem; color: var(--text-2);">#${kw.replace(/\s+/g, '')}</span>`,
+          )
+          .join('')}
+      </div>
+    </div>
+    
     <div class="read-next">
       <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
       <ul style="list-style:none;margin:0;padding:0">
