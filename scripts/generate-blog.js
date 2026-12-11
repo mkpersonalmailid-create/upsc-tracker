@@ -3,18 +3,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = process.env.GEMINI_API_KEY;
+// Purani line: const API_KEY = process.env.GEMINI_API_KEY;
+const API_KEY = process.env.OPENROUTER_API_KEY;
 const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
 
-// Line 9: Exact names from your dashboard, sorted by highest Daily Limit (RPD) first
 const MODELS = [
   process.env.GEMINI_MODEL,
-  'gemini-3.5-flash-lite', // 500 RPD (Sabse behtar)
-  'gemini-3.1-flash-lite', // 500 RPD (Backup)
-  'gemini-3.8-flash', // 20 RPD
-  'gemini-3.6-flash', // 20 RPD
-  'gemini-3-flash', // 20 RPD
-  'gemini-2.5-flash-lite', // 20 RPD
+  'deepseek/deepseek-chat-v3.1:free', // Fallback ke liye
+  'qwen/qwen3.6-plus:free', // Dusra fallback
 ].filter(Boolean);
 
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
@@ -1253,7 +1249,7 @@ Write the complete article again from the beginning. Fix every problem, keep the
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function requestCompletion(messages) {
-  let lastError = null;
+  const apiKey = process.env.OPENROUTER_API_KEY;
   const prompt = messages.map((m) => m.content).join('\n\n');
   const MAX_RETRIES = 3;
 
@@ -1261,63 +1257,50 @@ async function requestCompletion(messages) {
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
       try {
         console.log(`🔄 Trying: ${model} (Attempt ${attempt}/${MAX_RETRIES})`);
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              tools: [{ google_search: {} }],
-              generationConfig: { temperature: 0.3, maxOutputTokens: 12000 },
-            }),
-            signal: AbortSignal.timeout(240000),
+
+        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${apiKey}`,
+            'HTTP-Referer': 'https://upscstudytracker.co.in', // Optional, for OpenRouter rankings
+            'X-Title': 'UPSC Tracker Blog', // Optional
           },
-        );
+          body: JSON.stringify({
+            model: model,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.3,
+            max_tokens: 4000, // 1000-1300 words ke liye
+            // Google Search grounding ke liye koi direct parameter nahi hai
+          }),
+        });
 
         if (!response.ok) {
-          let detail = '';
-          try {
-            const err = await response.json();
-            detail = String((err && err.error && err.error.message) || '')
-              .replace(/\s+/g, ' ')
-              .slice(0, 200);
-          } catch (_) {}
-
-          // 🚨 Agar 429 (Rate Limit) aaya, toh wait karein
           if (response.status === 429) {
-            console.log(`⏳ Rate limit hit (429). Waiting ${15 * attempt} seconds before retrying...`);
-            await sleep(15000 * attempt); // Pehli baar 15s, phir 30s, phir 45s
-            lastError = `${model}: 429 Too Many Requests`;
-            continue; // Wahi model dobara try karega
+            console.log(`⏳ Rate limit hit (429). Waiting 60 seconds...`);
+            await sleep(60000); // 1 minute ka solid wait
+            continue;
           }
-
-          console.log(`❌ Failed: ${response.status}${detail ? ' - ' + detail : ''}`);
-          lastError = `${model}: ${response.status}`;
-          break; // Agar 429 nahi hai (jaise 404/400), toh next model par jayein
+          throw new Error(`API Error: ${response.status}`);
         }
 
         const data = await response.json();
-        const cand = data && data.candidates && data.candidates[0];
-        const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
+        const text = data.choices[0].message.content;
 
-        if (!text.trim()) {
+        if (!text || !text.trim()) {
           console.log(`❌ Empty response from ${model}`);
-          lastError = `${model}: empty response`;
-          break;
+          throw new Error('Empty response');
         }
 
         console.log(`✅ Success: ${model}`);
-        return { text, finishReason: cand.finishReason === 'MAX_TOKENS' ? 'length' : 'stop', model };
+        return { text, finishReason: 'stop' };
       } catch (e) {
         console.log(`❌ Error: ${e.message}`);
-        lastError = e.message;
-        await sleep(5000); // Network error par 5 second wait
+        await sleep(10000); // Network error par 10 second wait
       }
     }
   }
-
-  throw new Error(`All models failed. Last: ${lastError}`);
+  throw new Error(`All models failed.`);
 }
 /* ═══════════════════════════════════════════════════════════
    MAIN
