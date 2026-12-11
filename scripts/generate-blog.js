@@ -2193,7 +2193,7 @@ async function main() {
 
     const dateStr = TODAY;
     const slug = `${topicToSlug(topic.title)}-${dateStr.replace(/-/g, '')}`;
-    const filePath = path.join('blog', `${slug}.html`);
+    const filePath = path.join('blog', `${slug}`);
     if (fs.existsSync(filePath)) {
       console.log(`ℹ️ ${filePath} already exists. Nothing to do.`);
       return;
