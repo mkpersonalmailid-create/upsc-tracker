@@ -212,7 +212,7 @@ function buildIndexHtml(template, posts) {
 function buildCardHtml(post) {
   const prettyDate = formatDate(post.date);
 
-  return `          <a href="/blog/${post.file}" class="post-card">
+  return `                    <a href="/blog/${post.file.replace('.html', '')}" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">${escapeHtml(post.title)}</h3>
             <p class="post-excerpt">${escapeHtml(post.description)}</p>
@@ -263,7 +263,7 @@ function updateSitemap(posts) {
   const blogUrls = posts
     .map(
       (p) => `  <url>
-    <loc>${CONFIG.siteUrl}/blog/${p.file}</loc>
+    <loc>${CONFIG.siteUrl}/blog/${p.file.replace('.html', '')}</loc>
     <lastmod>${p.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
