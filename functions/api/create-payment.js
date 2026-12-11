@@ -4,20 +4,20 @@
 const ONE_TIME_PLANS = {
   yearly: {
     amount: 79900, // ₹799
-    description: 'UPSC Tracker Premium — Yearly'
+    description: 'UPSC Tracker Premium — Yearly',
   },
   monthly_once: {
     amount: 9900, // ₹99
-    description: 'UPSC Tracker Premium — Monthly'
-  }
+    description: 'UPSC Tracker Premium — Monthly',
+  },
 };
 
 const SUBSCRIPTION_PLANS = {
   monthly_auto: {
     plan_id_env: 'RAZORPAY_PLAN_ID_MONTHLY',
     description: 'UPSC Tracker Premium — Monthly Auto',
-    total_count: 60 // 60 months = 5 years
-  }
+    total_count: 60, // 60 months = 5 years
+  },
 };
 
 function json(o, s = 200) {
@@ -25,8 +25,8 @@ function json(o, s = 200) {
     status: s,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': 'no-store'
-    }
+      'Cache-Control': 'no-store',
+    },
   });
 }
 
@@ -39,9 +39,9 @@ export async function onRequestPost({ request, env }) {
 
     const userRes = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
       headers: {
-        'apikey': env.SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + token
-      }
+        apikey: env.SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + token,
+      },
     });
     if (!userRes.ok) return json({ error: 'Invalid session' }, 401);
     const user = await userRes.json();
@@ -60,16 +60,12 @@ export async function onRequestPost({ request, env }) {
 
     const auth64 = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
     const headers = {
-      'Authorization': 'Basic ' + auth64,
-      'Content-Type': 'application/json'
+      Authorization: 'Basic ' + auth64,
+      'Content-Type': 'application/json',
     };
 
-    const customerName = user.user_metadata?.full_name
-      || user.email?.split('@')[0]
-      || 'Student';
-    const customerPhone = user.user_metadata?.phone
-      || user.phone
-      || '';
+    const customerName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student';
+    const customerPhone = user.user_metadata?.phone || user.phone || '';
 
     // ═══════════════════════════════════════════════
     //  SUBSCRIPTION (monthly_auto) — UPI Autopay
@@ -93,8 +89,8 @@ export async function onRequestPost({ request, env }) {
           user_id: user.id,
           plan_id: plan_id,
           email: user.email,
-          name: customerName
-        }
+          name: customerName,
+        },
       };
 
       if (customerPhone) {
@@ -104,7 +100,7 @@ export async function onRequestPost({ request, env }) {
       const subRes = await fetch('https://api.razorpay.com/v1/subscriptions', {
         method: 'POST',
         headers: headers,
-        body: JSON.stringify(subPayload)
+        body: JSON.stringify(subPayload),
       });
 
       if (!subRes.ok) {
@@ -126,7 +122,7 @@ export async function onRequestPost({ request, env }) {
         key_id: env.RAZORPAY_KEY_ID,
         currency: 'INR',
         description: plan.description,
-        type: 'subscription'
+        type: 'subscription',
       });
     }
 
@@ -137,13 +133,9 @@ export async function onRequestPost({ request, env }) {
       const plan = ONE_TIME_PLANS[plan_id];
       if (!plan) return json({ error: 'Invalid plan' }, 400);
 
-      // ─── Coupon price override (yearly only) ───
-      const TEST_PRICES = { 'MUKUNDFOUNDER': 100 }; // ₹1 in paise
-      const couponValid = plan_id === 'yearly'
-        && coupon_code
-        && TEST_PRICES[coupon_code]
-        && coupon_price === TEST_PRICES[coupon_code] / 100;
-      const finalAmount = couponValid ? TEST_PRICES[coupon_code] : plan.amount;
+      // Coupon disabled
+      const couponValid = false;
+      const finalAmount = plan.amount;
 
       const orderRes = await fetch('https://api.razorpay.com/v1/orders', {
         method: 'POST',
@@ -156,9 +148,9 @@ export async function onRequestPost({ request, env }) {
             user_id: user.id,
             plan_id: plan_id,
             email: user.email,
-            name: customerName
-          }
-        })
+            name: customerName,
+          },
+        }),
       });
 
       if (!orderRes.ok) {
@@ -180,13 +172,12 @@ export async function onRequestPost({ request, env }) {
         amount: order.amount,
         currency: order.currency,
         key_id: env.RAZORPAY_KEY_ID,
-        description: couponValid ? `UPSC Tracker — Test (₹${finalAmount/100})` : plan.description,
-        type: 'one_time'
+        description: couponValid ? `UPSC Tracker — Test (₹${finalAmount / 100})` : plan.description,
+        type: 'one_time',
       });
     }
 
     return json({ error: 'Invalid payment type' }, 400);
-
   } catch (e) {
     console.error('create-payment error:', e);
     return json({ error: 'Server error', message: e.message }, 500);

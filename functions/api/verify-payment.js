@@ -130,6 +130,8 @@ export async function onRequestPost({ request, env }) {
       });
       if (!oRes.ok) return json({ error: 'Order not found' }, 400);
       const order = await oRes.json();
+      if (order.notes?.plan_id !== plan_id) return json({ error: 'Plan mismatch' }, 400);
+      if (order.notes?.user_id !== user.id) return json({ error: 'User mismatch' }, 403);
 
       if (paymentData.amount !== order.amount) {
         return json({ error: 'Amount mismatch' }, 400);
