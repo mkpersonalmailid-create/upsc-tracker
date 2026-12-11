@@ -927,7 +927,7 @@ OUTPUT FORMAT
 - Output only the article body as HTML. No DOCTYPE, html, head, body, style, script or h1 tags, no markdown, no code fences, no commentary.
 - Allowed tags only: h2, h3, p, ul, ol, li, strong, em, blockquote, table, thead, tbody, tr, th, td. No attributes, classes, links or images. English only.
 - Where the topic naturally compares things (types, amendments, dynasties, articles, institutions), include one table using table, thead, tbody, tr, th, td. Maximum 5 rows. Only put facts you verified with search. No table for topics with nothing to compare.
-- About 1000 to 1300 words, no filler.
+- About 700 to 1500 words, no filler.
 
 REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two bracketed titles with specific headings for this topic (never "Section 1" or "Section 2").
 <h2>Introduction</h2> Two short paragraphs: what the topic is, why it matters for UPSC and which stage or paper, what the reader gets. No dramatic hook.
@@ -942,7 +942,7 @@ REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two b
 /* ═══════════════════════════════════════════════════════════
    CONTENT CLEANING + QUALITY CONTROL
    ═══════════════════════════════════════════════════════════ */
-const MAX_ATTEMPTS = 4;
+const MAX_ATTEMPTS = 10;
 
 function sanitizeContent(raw) {
   let content = String(raw)
@@ -1095,11 +1095,11 @@ function validateArticle(content, finishReason) {
 
   const words = countWords(content);
   if (words < 700) {
-    critical.push(`The article is too short (${words} words). Write about 1000 to 1300 words of real content.`);
+    critical.push(`The article is too short (${words} words). Write about 700 to 1500 words of real content.`);
   } else if (words < 700 || words > 1500) {
-    warnings.push(`The article has ${words} words. Aim for 1000 to 1300 words without filler.`);
+    warnings.push(`The article has ${words} words. Aim for 700 to 1500 words without filler.`);
   }
-  if (words > 2000) critical.push(`The article is far too long (${words} words). Aim for 1000 to 1300 words.`);
+  if (words > 2000) critical.push(`The article is far too long (${words} words). Aim for 700 to 1500 words.`);
 
   if (finishReason === 'length') {
     critical.push('The response was cut off before the end. Write a tighter article that finishes properly.');
