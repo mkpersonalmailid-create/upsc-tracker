@@ -2114,7 +2114,7 @@ function makeDescription(content, topic) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   MAIN
+   MAIN App
    ═══════════════════════════════════════════════════════════ */
 async function main() {
   try {
