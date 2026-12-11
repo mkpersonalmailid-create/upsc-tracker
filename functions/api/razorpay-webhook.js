@@ -24,6 +24,12 @@ export async function onRequestPost(context) {
 
     // ═══ Verify webhook signature ═══
     const enc = new TextEncoder();
+    // ---- TEMP DEBUG (baad me delete karna) ----
+    const secret = env.RAZORPAY_WEBHOOK_SECRET ?? '';
+    const fp = hex(await crypto.subtle.digest('SHA-256', enc.encode(secret))).slice(0, 8);
+    console.log('secret length:', secret.length, '| whitespace:', /\s/.test(secret), '| fingerprint:', fp);
+    // ---- END DEBUG ----
+
     const key = await crypto.subtle.importKey(
       'raw',
       enc.encode(env.RAZORPAY_WEBHOOK_SECRET),
