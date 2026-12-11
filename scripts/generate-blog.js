@@ -1,426 +1,141 @@
 // scripts/generate-blog.js
+// ─────────────────────────────────────────────────────────────
+// Daily UPSC blog generator.
+//   * Alternates between MICRO static topics and CURRENT AFFAIRS
+//   * Every post is labelled GS-I / II / III / IV
+//   * OpenRouter web search is switched on so facts come from live sources
+//   * Unsplash hero image is downloaded to images/blog/ (workflow must commit it)
+// Single self-contained file. Nothing else needs to be created.
+// ─────────────────────────────────────────────────────────────
 
 const fs = require('fs');
 const path = require('path');
-
+/* ═══════════════════════════════════════════════════════════
+   CONFIG
+   ═══════════════════════════════════════════════════════════ */
 const API_KEY = process.env.OPENROUTER_API_KEY;
+
+// Models are tried in this order. Override without editing code:
+//   BLOG_MODELS="deepseek/deepseek-chat,google/gemini-2.5-flash"
+// Check the exact IDs on https://openrouter.ai/models if a model stops working.
+const MODELS = (
+  process.env.BLOG_MODELS || 'deepseek/deepseek-chat,google/gemini-2.5-flash,qwen/qwen3.6-plus-preview:free'
+)
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+// OpenRouter web search plugin (real sources, needed for current affairs).
+// Set WEB_SEARCH=0 in the workflow to switch off (cheaper, but less accurate).
+const USE_WEB = process.env.WEB_SEARCH !== '0';
+
+const MAX_ATTEMPTS = 4;
+const NOW = new Date();
+const TODAY = NOW.toISOString().split('T')[0];
+const UTM = 'utm_source=upsc_study_tracker&utm_medium=referral';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ═══════════════════════════════════════════════════════════
+   PART 1: SITE CHROME (navbar, footer, theme CSS). Unchanged design.
+   ═══════════════════════════════════════════════════════════ */
 const SITE = 'https://upscstudytracker.co.in';
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 
-const MODELS = ['deepseek/deepseek-chat', 'qwen/qwen3.6-plus-preview:free'].filter(Boolean);
+/* Base page CSS (the big <style> block of the old buildHtmlTemplate) */
+const BASE_CSS = `
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08040F;--bg-2:#0F0818;--card:#141024;--card-2:#1C1630;--border:rgba(255,255,255,.06);--border-2:rgba(255,255,255,.12);--text:#FFF;--text-2:#A99BC7;--text-3:#645682;--pink:#EC4899;--purple:#A855F7;--amber:#FBBF24;--emerald:#34D399;--grad-1:linear-gradient(135deg,#8B5CF6,#EC4899)}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(168,85,247,.12),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.10),transparent 45%)}
+a{color:var(--purple);text-decoration:none;font-weight:600}
+a:hover{color:var(--pink);text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 
-/* ═══════════════════════════════════════════════════════════
-   TOPICS: library across 24 categories
-   ═══════════════════════════════════════════════════════════ */
-const TOPICS = [
-  'Effective Time Management for UPSC Preparation',
-  'How to Reduce Screen Time During UPSC Prep',
-  'Daily Study Timetable for UPSC Aspirants',
-  'Early Morning Study Routine for UPSC CSE',
-  'How to Stay Consistent in UPSC Preparation',
-  'Best Books for UPSC Prelims 2026',
-  'Best Books for UPSC Mains GS Papers',
-  'Standard Reference Books for UPSC Preparation',
-  'Free Online Resources for UPSC Aspirants',
-  'How to Choose the Right UPSC Coaching',
-  'Understanding the UPSC Civil Services Exam Pattern and Stages',
-  'How to Read the UPSC Syllabus Line by Line',
-  'How to Start UPSC Preparation from Scratch',
-  'How Many Hours Should You Study for UPSC',
-  'Making a Realistic One Year UPSC Study Plan',
-  'How to Plan the Last Three Months Before Prelims',
-  'How to Divide Time Between Prelims and Mains Preparation',
-  'How to Read NCERT Books Efficiently for UPSC',
-  'How to Avoid Resource Hoarding in UPSC Preparation',
-  'How to Set Monthly Targets and Review Your UPSC Progress',
-  'How to Prepare for the UPSC Interview and Personality Test',
-  'How to Fill the Detailed Application Form for the UPSC Interview',
-  'How to Prepare Indian Polity for UPSC Prelims',
-  'Fundamental Rights in the Indian Constitution',
-  'Directive Principles of State Policy and Fundamental Rights',
-  'Fundamental Duties and Their Relevance',
-  'The Preamble of the Indian Constitution Explained',
-  'Basic Structure Doctrine and Landmark Supreme Court Cases',
-  'How Parliament Works in India',
-  'Parliamentary Committees and Their Role',
-  'Powers and Limitations of the President of India',
-  'Role of the Governor in the Indian States',
-  'Centre State Relations in India',
-  'Emergency Provisions in the Indian Constitution',
-  'Constitutional Amendment Procedure Under Article 368',
-  'Panchayati Raj and the 73rd Constitutional Amendment',
-  'Urban Local Government and the 74th Constitutional Amendment',
-  'Structure of the Indian Judiciary',
-  'Judicial Review, Judicial Activism and Judicial Overreach',
-  'Constitutional Bodies and Statutory Bodies Compared',
-  'Election Commission of India and Electoral Reforms',
-  'Anti Defection Law and the Tenth Schedule',
-  'Writs in the Indian Constitution',
-  'Finance Commission and Fiscal Federalism',
-  'Comptroller and Auditor General of India',
-  'Best Approach to Study Modern Indian History for UPSC',
-  'Revolt of 1857: Causes, Nature and Consequences',
-  'Formation of the Indian National Congress and the Early Nationalists',
-  'Moderates and Extremists in the Freedom Struggle',
-  'Swadeshi Movement and the Partition of Bengal',
-  'Gandhi in Champaran, Kheda and Ahmedabad',
-  'Non Cooperation Movement and the Khilafat Issue',
-  'Civil Disobedience Movement and the Dandi March',
-  'Quit India Movement of 1942',
-  'Constitutional Developments in British India from 1909 to 1935',
-  'Cabinet Mission Plan and the Partition of India',
-  'Social and Religious Reform Movements of the Nineteenth Century',
-  'Indus Valley Civilisation: Features and Decline',
-  'Early and Later Vedic Society',
-  'Mauryan Administration and Ashoka Dhamma',
-  'Gupta Period: Polity, Economy and Culture',
-  'Buddhism and Jainism: Origins and Teachings',
-  'Chola Administration and Maritime Trade',
-  'Delhi Sultanate: Dynasties and Administration',
-  'Mughal Administration: Mansabdari and Land Revenue',
-  'Bhakti and Sufi Movements Compared',
-  'Vijayanagara Empire and the Bahmani Kingdom',
-  'Indian Temple Architecture: Nagara, Dravida and Vesara Styles',
-  'Classical Dances of India for UPSC',
-  'Indian Painting Traditions from Mural to Miniature',
-  'Buddhist Architecture: Stupas, Chaityas and Viharas',
-  'Indo Islamic Architecture in India',
-  'Hindustani and Carnatic Music for UPSC',
-  'UNESCO World Heritage Sites in India',
-  'Intangible Cultural Heritage of India',
-  'Geographical Indications and Handicrafts of India',
-  'How to Master Geography for UPSC CSE',
-  'Physiographic Divisions of India',
-  'Himalayan Rivers and Peninsular Rivers Compared',
-  'Indian Monsoon: Mechanism and Onset',
-  'ENSO and the Indian Ocean Dipole and Their Effect on the Monsoon',
-  'Soils of India and Their Classification',
-  'Natural Vegetation and Forest Types of India',
-  'Seasons and Regional Climate Variations in India',
-  'Mineral and Energy Resources of India',
-  'Population Distribution and Census Concepts in India',
-  'Industrial Regions and Location Factors in India',
-  'Ports and Transport Networks of India',
-  'Plate Tectonics, Earthquakes and Volcanoes',
-  'Atmospheric Circulation, Winds and Cyclones',
-  'Ocean Currents and Their Effects on Climate',
-  'Climatic Regions of the World',
-  'Major Mountains, Deserts and Rivers of the World',
-  'How to Prepare World Geography Maps for UPSC Prelims',
-  'Straits, Seas and Strategic Locations in the News',
-  'Economics Preparation Strategy for UPSC Prelims',
-  'Basic Macroeconomic Concepts: GDP, GNP and Growth',
-  'Inflation in India: Types, Causes and Measurement',
-  'Monetary Policy and the Reserve Bank of India',
-  'Fiscal Policy and the Union Budget Explained',
-  'Banking in India and the Problem of NPAs',
-  'Financial Inclusion in India',
-  'Balance of Payments and Exchange Rates',
-  'Goods and Services Tax: Structure and Challenges',
-  'Poverty and Unemployment Measurement in India',
-  'From Planning Commission to NITI Aayog',
-  'Capital Market and the Role of SEBI',
-  'How to Read the Economic Survey and Union Budget for UPSC',
-  'Environment and Ecology Preparation for UPSC',
-  'Biodiversity Hotspots and Conservation Strategies',
-  'Protected Areas in India: National Parks and Sanctuaries',
-  'Climate Change Negotiations: UNFCCC and the Paris Agreement',
-  'Types of Pollution and Control Measures in India',
-  'Environmental Laws and Institutions in India',
-  'How to Prepare Species in News for Prelims',
-  'Ecosystems, Food Chains and Biogeochemical Cycles',
-  'Wetlands and Ramsar Sites in India',
-  'Environmental Impact Assessment in India',
-  'Science and Technology for UPSC Prelims',
-  'Space Technology and ISRO Missions for UPSC',
-  'Biotechnology Basics for UPSC',
-  'Defence Technology and DRDO Programmes',
-  'Artificial Intelligence: Applications and Governance Issues',
-  'Intellectual Property Rights in India',
-  'Health and Diseases for UPSC Prelims',
-  'Nuclear Energy and the Indian Nuclear Programme',
-  'How to Prepare International Relations for UPSC Mains',
-  'The Neighbourhood First Policy of India',
-  'India and China Relations: Issues and Approaches',
-  'India and the United States: Strategic Partnership',
-  'India and Russia Relations: Past and Present',
-  'Quad and the Indo Pacific Strategy',
-  'BRICS, SCO and G20 and the Role of India',
-  'United Nations and the Debate on Its Reform',
-  'India Act East Policy and ASEAN',
-  'India and West Asia: Energy, Diaspora and Strategy',
-  'From Non Alignment to Multi Alignment in Indian Foreign Policy',
-  'Internal Security Preparation Strategy for UPSC',
-  'Left Wing Extremism in India',
-  'Cyber Security Challenges and the Indian Framework',
-  'Border Management and Security Challenges',
-  'Terrorism and Counter Terrorism Architecture in India',
-  'Insurgency in North East India',
-  'Money Laundering and Organised Crime',
-  'Coastal and Maritime Security of India',
-  'Ethics and Integrity Preparation for UPSC Mains',
-  'GS Paper 4 Syllabus Decoded Topic by Topic',
-  'How to Approach Ethics Case Studies Step by Step',
-  'Attitude, Aptitude and Emotional Intelligence',
-  'Probity in Governance and Public Service Values',
-  'Thinkers and Philosophers for the Ethics Paper',
-  'Utilitarianism, Deontology and Virtue Ethics in Answers',
-  'Essay Writing Strategy for UPSC',
-  'How to Choose the Right Topic in the UPSC Essay Paper',
-  'Essay Structure: Introduction, Body and Conclusion',
-  'How to Write Philosophical and Abstract Essays',
-  'Building a Content Bank for the UPSC Essay',
-  'Time Management in the Essay Paper',
-  'UPSC Mains Answer Writing Tips for Beginners',
-  'How to Structure UPSC Mains Answers Effectively',
-  'Common Mistakes in UPSC Mains Answer Writing',
-  'How to Improve Answer Writing Speed for UPSC Mains',
-  'Using Diagrams in UPSC Mains Answers',
-  'How to Write Introductions in UPSC Mains',
-  'Role of Examples in UPSC Answer Writing',
-  'How to Write Conclusions in UPSC Mains Answers',
-  'Understanding Directive Words in UPSC Questions',
-  'Answer Writing Differences Between GS1, GS2, GS3 and GS4',
-  'Using Flowcharts and Maps in Mains Answers',
-  'How to Self Evaluate Your Mains Answers',
-  'Using Data and Committee Reports in Mains Answers',
-  'Newspaper Reading Strategy for UPSC',
-  'Role of Current Affairs in UPSC CSE',
-  'How to Prepare Current Affairs for UPSC 2026',
-  'Best Sources for UPSC Current Affairs',
-  'How to Make Notes from Current Affairs',
-  'Monthly Current Affairs Compilation Strategy',
-  'Current Affairs Revision Techniques',
-  'Linking the Static Syllabus with Current Affairs',
-  'How to Read The Hindu Editorials for UPSC',
-  'Using PIB and Government Websites for Current Affairs',
-  'Reports and Indices Important for UPSC',
-  'Using Yojana and Kurukshetra Effectively',
-  'How to Analyze UPSC Previous Year Questions',
-  'Why PYQs Are Essential for UPSC Preparation',
-  'How to Use UPSC PYQs for Revision',
-  'Subject-wise PYQ Analysis for UPSC Prelims',
-  'Common Patterns in UPSC Prelims Questions',
-  'How to Track UPSC PYQ Progress Effectively',
-  'UPSC Prelims Exam Pattern and Cut Off Trends',
-  'Elimination Techniques for Prelims MCQs',
-  'Negative Marking Strategy in UPSC Prelims',
-  'How to Solve Statement Based Questions in Prelims',
-  'Last Month Revision Plan for UPSC Prelims',
-  'Exam Day Strategy for UPSC Prelims',
-  'Common Factual Traps in UPSC Prelims',
-  'CSAT Syllabus and the Qualifying Standard',
-  'CSAT Reading Comprehension Strategy',
-  'CSAT Basic Numeracy and Data Interpretation',
-  'Logical Reasoning and Analytical Ability in CSAT',
-  'CSAT Preparation for Aspirants Without a Maths Background',
-  'UPSC Optional Subject Selection Guide',
-  'How to Prepare Sociology Optional for UPSC',
-  'Political Science Optional Strategy for UPSC',
-  'History Optional Preparation Guide',
-  'Geography Optional Strategy for UPSC',
-  'How to Score High in Optional Subject',
-  'Public Administration Optional Strategy',
-  'Anthropology Optional Preparation',
-  'Philosophy Optional Preparation',
-  'Law Optional Preparation for UPSC',
-  'Overlap Between Optional Subjects and GS Papers',
-  'How Your Educational Background Should Influence Optional Choice',
-  'Importance of Revision in UPSC Preparation',
-  'How to Use Mock Tests for UPSC Prelims',
-  'Full-Length Test Strategy for UPSC',
-  'Spaced Repetition for UPSC Revision',
-  'How to Analyze Mock Test Performance',
-  'Best Time to Start Mock Tests',
-  'Building a Revision Cycle for the UPSC Syllabus',
-  'How to Make Short Notes for Revision',
-  'Active Recall Versus Re Reading',
-  'How to Use a Mains Test Series',
-  'Weekly Review Method for UPSC Aspirants',
-  'Balancing Job and UPSC Preparation',
-  'Weekend Study Strategy for Working Aspirants',
-  'Studying for UPSC After a Nine to Five Job',
-  'Should You Quit Your Job for UPSC Preparation',
-  'Using Commute Time for UPSC Preparation',
-  'UPSC Preparation with Shift Duty Jobs',
-  'Planning Leave for Prelims and Mains',
-  'Managing Energy After Work Hours for UPSC Study',
-  'How to Avoid Burnout During Long UPSC Preparation',
-  'Handling Failure in UPSC Preparation',
-  'How to Stay Motivated During UPSC Journey',
-  'Mental Health Tips for UPSC Aspirants',
-  'Dealing with Peer Pressure During UPSC Prep',
-  'How to Handle Family Expectations in UPSC',
-  'Building Resilience for Long UPSC Preparation',
-  'Handling Anxiety Before UPSC Prelims',
-  'Dealing with Comparison and Social Media During Preparation',
-  'How to Overcome Procrastination in UPSC Preparation',
-  'Sleep and Memory in UPSC Preparation',
-  'Dealing with Isolation During UPSC Preparation',
-  'How to Review Your Result and Plan the Next Attempt',
-  'How to Study Government Schemes for UPSC',
-  'E Governance and Digital India',
-  'Good Governance and Citizen Charters',
-  'Right to Information Act: Provisions and Limitations',
-  'Role of Civil Society and NGOs in Governance',
-  'Direct Benefit Transfer and the JAM Trinity',
-  'Public Health System and Ayushman Bharat',
-  'Welfare Schemes for Vulnerable Sections',
-  'Indian Society and Social Justice Preparation',
-  'Indian Agriculture: Cropping Patterns and Irrigation',
-  'Minimum Support Price and Agricultural Marketing',
-  'Land Reforms in India',
-  'Food Processing and Storage Challenges in India',
-  'Women Empowerment and Gender Issues in India',
-  'Communalism, Regionalism and Secularism in India',
-  'Caste and Social Stratification in India',
-  'National Education Policy 2020 and UPSC',
-  'Disaster Management in India',
-  'Urbanisation and Its Challenges in India',
-];
+/* ═══ UNIFIED NAVBAR ═══ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(8,4,15,.5);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid transparent;transition:all .4s cubic-bezier(0.32,0.72,0,1)}
+.navbar.scrolled{background:rgba(8,4,15,.88);border-bottom-color:var(--border);padding:12px 0;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.nav-wrap{max-width:1400px;margin:0 auto;padding:0 32px}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:none;padding:0}
+.nav-logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;color:var(--text);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);text-decoration:none}
+.nav-logo:hover{transform:scale(1.02)}
+.nav-logo img{width:38px;height:38px;border-radius:11px;box-shadow:0 4px 14px rgba(168,85,247,.4)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.9rem;color:var(--text-2);font-weight:600;transition:color .25s;text-decoration:none;position:relative}
+.nav-links a:not(.nav-cta):hover{color:var(--text)}
+.nav-cta{background:var(--grad-1);color:#fff!important;padding:11px 22px;border-radius:12px;font-weight:800;font-size:.86rem;box-shadow:0 6px 20px rgba(168,85,247,.4);transition:all .3s cubic-bezier(0.34,1.56,0.64,1);text-decoration:none}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(236,72,153,.55);filter:brightness(1.08)}
+@media(max-width:860px){.nav-links a:not(.nav-cta){display:none}}
 
-/* ═══════════════════════════════════════════════════════════
-   HELPERS
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ ARTICLE ═══ */
+.article{padding:150px 0 80px;position:relative;z-index:1}
+.breadcrumb{font-size:.82rem;color:var(--text-3);margin-bottom:20px}
+.breadcrumb a{color:var(--text-2);font-weight:500}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:18px;background:linear-gradient(135deg,#fff 0%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.meta{display:flex;gap:18px;font-size:.82rem;color:var(--text-3);margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:6px}
 
-function topicToSlug(topic) {
-  return topic
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:40px 0 16px;line-height:1.3;color:var(--text)}
+h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--text)}
+p{margin-bottom:18px;color:var(--text-2);font-size:1.02rem}
+ul,ol{margin:16px 0 20px 24px;color:var(--text-2)}
+li{margin-bottom:10px;line-height:1.7}
+strong{color:var(--text);font-weight:700}
+blockquote{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.05));border-left:4px solid var(--purple);padding:18px 24px;border-radius:10px;margin:24px 0;color:var(--text-2);font-style:italic}
+
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border-2);padding:10px 14px;text-align:left;color:var(--text-2)}
+th{background:var(--card-2);color:var(--text)}
+
+.callout{background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(236,72,153,.06));border:1px solid rgba(168,85,247,.3);border-left:4px solid var(--purple);border-radius:12px;padding:20px 24px;margin:28px 0;color:var(--text-2)}
+.callout strong{color:var(--purple)}
+
+.cta-box{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(236,72,153,.08));border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:32px 28px;margin:40px 0;text-align:center}
+.cta-box h3{margin:0 0 10px;font-size:1.3rem;color:var(--text)}
+.cta-box p{margin-bottom:20px;color:var(--text-2)}
+.cta-btn{display:inline-block;background:var(--grad-1);color:#fff;padding:14px 32px;border-radius:12px;font-weight:800;font-size:.95rem;box-shadow:0 8px 24px rgba(168,85,247,.4);transition:all .25s;text-decoration:none}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(236,72,153,.5);color:#fff;text-decoration:none}
+
+.read-next{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:30px 0;position:relative;z-index:1}
+.read-next a{color:var(--text-2);font-weight:600;font-size:.95rem;transition:.2s}
+.read-next a:hover{color:var(--purple);padding-left:4px}
+
+.faq{margin:40px 0}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:.25s}
+.faq-item:hover{border-color:var(--border-2)}
+.faq-q{padding:18px 22px;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text);user-select:none}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--text-3);transition:.3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg);color:var(--purple)}
+.faq-a{padding:0 22px;max-height:0;overflow:hidden;transition:.3s;color:var(--text-2);font-size:.92rem}
+.faq-item.open .faq-a{padding:0 22px 20px;max-height:600px}
+
+/* ═══ UNIFIED FOOTER ═══ */
+footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(--bg-2);position:relative;z-index:1;margin-top:100px;text-align:left}
+.footer-wrap{max-width:1400px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:40px}}
+.footer-brand img{width:48px;height:48px;border-radius:12px;margin-bottom:16px;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.footer-brand p{color:var(--text-3);font-size:.88rem;max-width:300px;line-height:1.7;margin-bottom:20px}
+.footer-social{display:flex;gap:10px;flex-wrap:wrap}
+.footer-social a{width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .3s cubic-bezier(0.34,1.56,0.64,1);margin:0}
+.footer-social a svg{width:18px;height:18px;fill:currentColor}
+.footer-social a:hover{background:var(--grad-1);color:#fff;border-color:transparent;transform:translateY(-3px) scale(1.05);box-shadow:0 10px 28px rgba(168,85,247,.45)}
+.footer-col h4{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:20px}
+.footer-col a{display:block;color:var(--text-3);font-size:.88rem;margin-bottom:12px;transition:all .3s;text-decoration:none}
+.footer-col a:hover{color:var(--purple);transform:translateX(4px);text-decoration:none}
+.footer-bottom{padding-top:32px;border-top:1px solid var(--border);text-align:center;color:var(--text-3);font-size:.83rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:600px){.footer-bottom{justify-content:center;text-align:center}}
+
+@media(max-width:600px){
+  body{font-size:15.5px}
+  h1{font-size:1.65rem}
+  h2{font-size:1.25rem}
+  .article{padding:130px 0 60px}
+  .cta-box{padding:24px 20px}
+  .nav-cta{padding:8px 14px;font-size:.78rem}
+  .read-next{padding:18px}
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function safeJson(obj) {
-  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
-}
-
-function getUsedTopicSlugs() {
-  try {
-    if (!fs.existsSync('blog')) return [];
-    return fs
-      .readdirSync('blog')
-      .filter((f) => f.endsWith('.html') && f !== 'index.html')
-      .map((f) => f.replace(/-\d{8}\.html$/, '').toLowerCase());
-  } catch (e) {
-    console.warn('⚠️ Could not read blog folder:', e.message);
-    return [];
-  }
-}
-
-function getRecentBlogPosts(excludeSlug = '', limit = 3) {
-  try {
-    if (!fs.existsSync('blog')) return [];
-    const files = fs
-      .readdirSync('blog')
-      .filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith(excludeSlug))
-      .map((f) => ({ file: f, date: (f.match(/-(\d{8})\.html$/) || [])[1] || '0' }))
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, limit);
-
-    return files.map(({ file }) => {
-      try {
-        const content = fs.readFileSync(path.join('blog', file), 'utf8');
-        const titleMatch = content.match(/<h1[^>]*>([^<]+)<\/h1>/i);
-        const title = titleMatch ? titleMatch[1].trim() : file.replace('.html', '').replace(/-/g, ' ');
-        return { slug: file.replace('.html', ''), title };
-      } catch (e) {
-        return { slug: file.replace('.html', ''), title: file.replace('.html', '') };
-      }
-    });
-  } catch (e) {
-    return [];
-  }
-}
-
-function pickTopic() {
-  const seen = new Set();
-  TOPICS.forEach((t) => {
-    const s = topicToSlug(t);
-    if (seen.has(s)) console.warn(`⚠️ Duplicate topic slug in TOPICS: ${s}`);
-    seen.add(s);
-  });
-
-  const usedSlugs = getUsedTopicSlugs();
-  const available = TOPICS.filter((t) => !usedSlugs.includes(topicToSlug(t)));
-
-  if (available.length === 0) {
-    console.log(`🛑 All ${TOPICS.length} topics in the library already have a published post.`);
-    return null;
-  }
-
-  console.log(`📊 ${available.length}/${TOPICS.length} topics unused`);
-  return available[Math.floor(Math.random() * available.length)];
-}
-
-// Download hero image from Unsplash with proper headers
-async function fetchHeroImage(topic, slug) {
-  const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
-  if (!UNSPLASH_KEY) {
-    console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
-    return null;
-  }
-  try {
-    const query = encodeURIComponent('study books education');
-    const r = await fetch(
-      `https://api.unsplash.com/photos/random?query=${query}&orientation=landscape&client_id=${UNSPLASH_KEY}`,
-      { signal: AbortSignal.timeout(20000) },
-    );
-
-    if (!r.ok) {
-      console.log(`⚠️ Unsplash API failed: ${r.status}`);
-      return null;
-    }
-
-    const data = await r.json();
-    if (!data || !data.urls || !data.urls.regular) {
-      console.log('⚠️ No image data received from Unsplash');
-      return null;
-    }
-
-    const imgUrl = data.urls.regular;
-    const creditName = data.user ? data.user.name : 'Unsplash';
-    const creditUrl = data.user ? data.user.links.html : 'https://unsplash.com';
-
-    const imgResponse = await fetch(imgUrl, {
-      signal: AbortSignal.timeout(30000),
-      redirect: 'follow',
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-      },
-    });
-
-    if (!imgResponse.ok) {
-      console.log(`⚠️ Image download failed: ${imgResponse.status}`);
-      return null;
-    }
-
-    const buf = Buffer.from(await imgResponse.arrayBuffer());
-    if (buf.length < 5000) {
-      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted.`);
-      return null;
-    }
-
-    fs.mkdirSync(path.join('images', 'blog'), { recursive: true });
-    const fileName = `${slug}.jpg`;
-    fs.writeFileSync(path.join('images', 'blog', fileName), buf);
-
-    return {
-      url: `/images/blog/${fileName}`,
-      ogUrl: `${SITE}/images/blog/${fileName}`,
-      alt: escapeHtml(`${topic} study guide`),
-      credit: escapeHtml(creditName),
-      creditUrl: creditUrl,
-    };
-  } catch (e) {
-    console.log(`⚠️ Hero image skipped: ${e.message}`);
-    return null;
-  }
-}
+`;
 
 /* ═══════════════════════════════════════════════════════════
    SHARED NAVBAR + FOOTER
@@ -622,14 +337,1300 @@ const MOBILE_DRAWER_JS = `<script>
 </script>`;
 
 /* ═══════════════════════════════════════════════════════════
+   PART 2: TOPIC LIBRARY (add or edit topics here)
+   ═══════════════════════════════════════════════════════════ */
+const GS_META = {
+  GS1: { short: 'GS-I', paper: 'Indian Heritage and Culture, History, Geography and Society' },
+  GS2: { short: 'GS-II', paper: 'Polity, Governance, Social Justice and International Relations' },
+  GS3: {
+    short: 'GS-III',
+    paper: 'Economy, Agriculture, Science and Technology, Environment, Security and Disaster Management',
+  },
+  GS4: { short: 'GS-IV', paper: 'Ethics, Integrity and Aptitude' },
+};
+
+const IMAGE_QUERIES = {
+  GS1: [
+    'india heritage architecture',
+    'himalaya mountains landscape',
+    'ancient temple india',
+    'monsoon clouds india',
+    'old map vintage',
+  ],
+  GS2: [
+    'parliament building india',
+    'supreme court india',
+    'indian flag',
+    'constitution law book',
+    'government office india',
+  ],
+  GS3: [
+    'indian farm fields',
+    'rocket launch space',
+    'indian forest wildlife',
+    'solar panels',
+    'mumbai skyline',
+    'laboratory research',
+  ],
+  GS4: [
+    'books reading desk',
+    'chess board strategy',
+    'scales of justice',
+    'helping hands community',
+    'thinking person silhouette',
+  ],
+  default: ['study books education'],
+};
+
+const rows = [
+  /* ───────── GS-I: Geography ───────── */
+  [
+    'Walker Circulation and How El Niño Disrupts It',
+    'GS1',
+    'Geography',
+    'normal Walker cell, Pacific pressure and sea surface temperature shifts in El Niño and La Niña, Niño 3.4 region, Southern Oscillation Index, link to Indian summer monsoon',
+  ],
+  [
+    'Indian Ocean Dipole and the Dipole Mode Index',
+    'GS1',
+    'Geography',
+    'definition, positive and negative phases, western and eastern poles, how DMI is calculated, interaction with ENSO, effect on India and other regions',
+  ],
+  [
+    'Western Disturbances and Their Role in Rabi Rainfall',
+    'GS1',
+    'Geography',
+    'origin, path, season, effect on north India, wheat, snowfall in the Himalaya, difference from monsoon and cyclones',
+  ],
+  [
+    'Jet Streams and the Burst of the Indian Monsoon',
+    'GS1',
+    'Geography',
+    'subtropical westerly jet shift, tropical easterly jet, Somali jet, role in onset, link to Tibetan plateau heating',
+  ],
+  [
+    'Active and Break Spells of the Indian Monsoon',
+    'GS1',
+    'Geography',
+    'monsoon trough movement, causes of breaks, effect on kharif crops, Himalayan foothills in break phase',
+  ],
+  [
+    'Temperature Inversion: Types and Effects',
+    'GS1',
+    'Geography',
+    'normal lapse rate, radiation and valley inversions, effect on fog, smog, agriculture, Indian examples',
+  ],
+  [
+    'Rain Shadow Effect with Indian Examples',
+    'GS1',
+    'Geography',
+    'orographic rainfall, Western Ghats windward and leeward, rainfall contrasts, Himalayan examples',
+  ],
+  [
+    'Why the Bay of Bengal Gets More Cyclones Than the Arabian Sea',
+    'GS1',
+    'Geography',
+    'sea surface temperature, wind shear, coastline shape, Coriolis effect, seasons of cyclones, IMD naming',
+  ],
+  [
+    'Tsunami Formation and the Indian Tsunami Early Warning System',
+    'GS1',
+    'Geography',
+    'causes, subduction zones, 2004 event, INCOIS role, buoys and tide gauges',
+  ],
+  [
+    'Western Ghats and Eastern Ghats Compared',
+    'GS1',
+    'Geography',
+    'continuity, height, rivers, rainfall, biodiversity, major peaks and gaps',
+  ],
+  [
+    'Gondwana Coalfields and the Mineral Belts of Peninsular India',
+    'GS1',
+    'Geography',
+    'Gondwana rock system, major coalfields by river valley, mineral belts, quality of coal',
+  ],
+  [
+    'Thermohaline Circulation and Why It Matters for Climate',
+    'GS1',
+    'Geography',
+    'density driven flow, deep water formation, Atlantic overturning, link to climate change',
+  ],
+  [
+    'Black Soil, Red Soil and Laterite Compared',
+    'GS1',
+    'Geography',
+    'parent rock, colour reasons, moisture retention, crops, regions, problems',
+  ],
+  [
+    'Ocean Salinity: Factors and Distribution',
+    'GS1',
+    'Geography',
+    'evaporation, precipitation, river inflow, latitudinal pattern, examples of high and low salinity seas',
+  ],
+  [
+    'Urban Heat Island: Causes and Mitigation',
+    'GS1',
+    'Geography',
+    'surface materials, lack of vegetation, anthropogenic heat, Indian cities, mitigation measures',
+  ],
+
+  /* ───────── GS-I: History ───────── */
+  [
+    'Subsidiary Alliance and Doctrine of Lapse Compared',
+    'GS1',
+    'Modern History',
+    'Wellesley and Dalhousie, terms, states affected, effect on Indian rulers',
+  ],
+  [
+    'Permanent Settlement, Ryotwari and Mahalwari Systems Compared',
+    'GS1',
+    'Modern History',
+    'who paid revenue, regions, introducers, effects on peasants and agriculture',
+  ],
+  [
+    'Poona Pact 1932 and the Communal Award',
+    'GS1',
+    'Modern History',
+    'background, Gandhi and Ambedkar, seat arrangements, significance',
+  ],
+  [
+    'Montagu-Chelmsford Reforms and Dyarchy',
+    'GS1',
+    'Modern History',
+    'Government of India Act 1919, provincial subjects, reserved and transferred, limits',
+  ],
+  [
+    'Lahore Congress 1929 and the Purna Swaraj Resolution',
+    'GS1',
+    'Modern History',
+    'context, Nehru Report, resolution, 26 January, road to Civil Disobedience',
+  ],
+  [
+    'Indian National Army and the Red Fort Trials',
+    'GS1',
+    'Modern History',
+    'formation phases, leaders, trials, public reaction, effect on British position',
+  ],
+  [
+    'Gandhi-Irwin Pact and the Second Round Table Conference',
+    'GS1',
+    'Modern History',
+    'terms of pact, Karachi session, conference outcome, why it failed',
+  ],
+  [
+    'Tripartite Struggle for Kannauj',
+    'GS1',
+    'Ancient and Medieval History',
+    'Palas, Pratiharas, Rashtrakutas, phases and outcome',
+  ],
+  [
+    'Sangam Age: Polity and Economy',
+    'GS1',
+    'Ancient History',
+    'three kingdoms, assemblies, trade with Rome, literature',
+  ],
+  [
+    'Ashokan Edicts: Types, Languages and Scripts',
+    'GS1',
+    'Ancient History',
+    'rock, pillar and minor edicts, scripts used, key messages, locations',
+  ],
+  [
+    'Dholavira and the Water Management of the Harappans',
+    'GS1',
+    'Ancient History',
+    'site in Gujarat, reservoirs, stepped structures, UNESCO status, planning features',
+  ],
+  [
+    'Uttaramerur Inscriptions and Chola Local Self-Government',
+    'GS1',
+    'Medieval History',
+    'village assemblies, qualifications, committees, selection method',
+  ],
+  [
+    'Wood Despatch of 1854 and Western Education in India',
+    'GS1',
+    'Modern History',
+    'recommendations, universities, grants in aid, vernacular education',
+  ],
+  [
+    'Santhal Rebellion and the Munda Ulgulan',
+    'GS1',
+    'Modern History',
+    'causes, leaders, region, outcome, tenancy laws that followed',
+  ],
+  [
+    'Satyashodhak Samaj and Jyotiba Phule',
+    'GS1',
+    'Modern History',
+    'aims, education work, critique of caste, comparison with other reform bodies',
+  ],
+  [
+    'Integration of Princely States: Role of V P Menon and Sardar Patel',
+    'GS1',
+    'Post-Independence',
+    'Instrument of Accession, Junagadh, Hyderabad, Kashmir, integration methods',
+  ],
+  [
+    'States Reorganisation Commission 1956',
+    'GS1',
+    'Post-Independence',
+    'Fazl Ali commission, recommendations, linguistic reorganisation, Act of 1956',
+  ],
+  [
+    'Bhoodan and Gramdan Movements',
+    'GS1',
+    'Post-Independence',
+    'Vinoba Bhave, origin, scale, limits, link to land reform',
+  ],
+
+  /* ───────── GS-I: Art and Culture ───────── */
+  [
+    'Rock-Cut Architecture: Ajanta, Ellora and Elephanta',
+    'GS1',
+    'Art and Culture',
+    'religion and period of each site, key features, patrons, differences',
+  ],
+  [
+    'Gandhara, Mathura and Amaravati Schools of Sculpture',
+    'GS1',
+    'Art and Culture',
+    'materials, influences, features, patrons, ways to tell them apart',
+  ],
+  [
+    'Odissi, Kuchipudi and Mohiniyattam: Origins and Features',
+    'GS1',
+    'Art and Culture',
+    'region, themes, costume, music, notable features',
+  ],
+  [
+    'Warkari Tradition and the Bhakti Saints of Maharashtra',
+    'GS1',
+    'Art and Culture',
+    'Pandharpur, saints, abhangas, social message',
+  ],
+  [
+    'Madhubani, Warli and Pattachitra: Folk Paintings Compared',
+    'GS1',
+    'Art and Culture',
+    'region, materials, themes, GI status where relevant',
+  ],
+  [
+    'Dhrupad and Khayal: Hindustani Vocal Forms',
+    'GS1',
+    'Art and Culture',
+    'structure, themes, instruments, patronage, decline and revival',
+  ],
+
+  /* ───────── GS-I: Society ───────── */
+  [
+    'Census Concepts: Census Town, Urban Agglomeration and Outgrowth',
+    'GS1',
+    'Society',
+    'definitions, criteria, examples, why the distinctions matter',
+  ],
+  [
+    'Demographic Dividend and the Age Structure of India',
+    'GS1',
+    'Society',
+    'dependency ratio, working age population, conditions to benefit, state differences',
+  ],
+  [
+    'Internal Migration in India: Push and Pull Factors',
+    'GS1',
+    'Society',
+    'major streams, causes, effects on source and destination, policy issues',
+  ],
+  [
+    'Secularism in India and the Western Model Compared',
+    'GS1',
+    'Society',
+    'principled distance, constitutional provisions, key judgments, differences',
+  ],
+
+  /* ───────── GS-II: Polity and Constitution ───────── */
+  [
+    'Article 21: How the Right to Life Expanded',
+    'GS2',
+    'Polity',
+    'procedure established by law, due process reading, rights read into Article 21, landmark cases',
+  ],
+  [
+    'Article 32 and Article 226: Writ Jurisdiction Compared',
+    'GS2',
+    'Polity',
+    'scope, who can approach, discretion, fundamental right status, differences',
+  ],
+  [
+    'Article 356 and the S R Bommai Judgment',
+    'GS2',
+    'Polity',
+    'grounds, safeguards laid down, judicial review, secularism as basic structure',
+  ],
+  [
+    'Article 142 and the Idea of Complete Justice',
+    'GS2',
+    'Polity',
+    'scope, notable uses, criticism, limits set by the court',
+  ],
+  [
+    'Ordinance Making Power Under Articles 123 and 213',
+    'GS2',
+    'Polity',
+    'conditions, life of an ordinance, judicial review, misuse debate',
+  ],
+  [
+    'Money Bill and Financial Bill Compared',
+    'GS2',
+    'Polity',
+    'Article 110 and 117, Rajya Sabha role, Speaker certificate, categories of financial bills',
+  ],
+  [
+    'Speaker Role and Disqualification Under the Tenth Schedule',
+    'GS2',
+    'Polity',
+    'grounds, Speaker as tribunal, Kihoto Hollohan, timelines, reform proposals',
+  ],
+  [
+    'Delimitation Commission and Article 82',
+    'GS2',
+    'Polity',
+    'composition, freeze on seats, constitutional amendments, finality of orders',
+  ],
+  [
+    'Inter-State Council and Zonal Councils',
+    'GS2',
+    'Polity',
+    'Article 263, composition, functions, difference between the two',
+  ],
+  [
+    'Puttaswamy Judgment and the Right to Privacy',
+    'GS2',
+    'Polity',
+    'nine judge bench, reasoning, tests for restriction, later impact',
+  ],
+  [
+    'Maneka Gandhi Case: From Procedure Established by Law to Due Process',
+    'GS2',
+    'Polity',
+    'earlier A K Gopalan position, change of reading, linkage of Articles 14, 19 and 21',
+  ],
+  [
+    'Creamy Layer and the Indra Sawhney Judgment',
+    'GS2',
+    'Polity',
+    '50 percent ceiling, exclusion of creamy layer, scope, later developments',
+  ],
+  [
+    'EWS Reservation and the 103rd Constitutional Amendment',
+    'GS2',
+    'Polity',
+    'articles inserted, criteria, Supreme Court verdict, debate on ceiling',
+  ],
+  [
+    'Women Reservation Act 2023: Provisions and Implementation Questions',
+    'GS2',
+    'Polity',
+    'seats covered, link to census and delimitation, rotation, duration',
+  ],
+  [
+    'Simultaneous Elections: Constitutional Hurdles and Committee Recommendations',
+    'GS2',
+    'Polity',
+    'high level committee report, articles needing amendment, federalism concerns, current legislative status',
+  ],
+  [
+    'Lokpal and Lokayuktas Act 2013: Structure and Limits',
+    'GS2',
+    'Governance',
+    'composition, jurisdiction, selection, status of appointments',
+  ],
+  [
+    'Digital Personal Data Protection Act 2023: Key Provisions',
+    'GS2',
+    'Governance',
+    'data principal rights, data fiduciary duties, consent, exemptions, Data Protection Board',
+  ],
+  [
+    'Governor Discretionary Powers: Article 163 and Judicial Views',
+    'GS2',
+    'Polity',
+    'situations of discretion, key judgments, assent to bills, controversies',
+  ],
+  [
+    'Parliamentary Privileges: Articles 105 and 194',
+    'GS2',
+    'Polity',
+    'collective and individual privileges, codification debate, breach and contempt',
+  ],
+  [
+    'Rajya Sabha Special Powers: Articles 249 and 312',
+    'GS2',
+    'Polity',
+    'conditions, resolution requirement, duration, examples',
+  ],
+  [
+    'Collegium System and the NJAC Judgment',
+    'GS2',
+    'Polity',
+    'three Judges cases, memorandum of procedure, 99th Amendment, 2015 verdict',
+  ],
+  [
+    'National Commission for Backward Classes and Article 338B',
+    'GS2',
+    'Social Justice',
+    '102nd Amendment, powers, earlier statutory body, composition',
+  ],
+
+  /* ───────── GS-II: Governance and Social Justice ───────── */
+  [
+    'PM JANMAN and the Particularly Vulnerable Tribal Groups',
+    'GS2',
+    'Social Justice',
+    'who PVTGs are, mission components, ministry, challenges of implementation',
+  ],
+  [
+    'Mission Karmayogi and Civil Services Capacity Building',
+    'GS2',
+    'Governance',
+    'objectives, iGOT platform, competency framework, institutions',
+  ],
+  ['DAY-NRLM and Self-Help Groups', 'GS2', 'Governance', 'structure, bank linkage, aims, results and gaps'],
+  [
+    'Poshan Abhiyaan: Aims and Targets',
+    'GS2',
+    'Social Justice',
+    'stunting and anaemia targets, convergence, technology use, limits',
+  ],
+
+  /* ───────── GS-II: International Relations ───────── */
+  [
+    'Indus Waters Treaty: Provisions and Disputes',
+    'GS2',
+    'International Relations',
+    'eastern and western rivers, Permanent Indus Commission, neutral expert, current status of treaty',
+  ],
+  [
+    'BIMSTEC and Why India Prioritises It Over SAARC',
+    'GS2',
+    'International Relations',
+    'members, sectors, secretariat, reasons for shift',
+  ],
+  [
+    'Chabahar Port and the International North South Transport Corridor',
+    'GS2',
+    'International Relations',
+    'route, partners, strategic value, sanctions issues',
+  ],
+  [
+    'India Middle East Europe Economic Corridor: Objectives and Hurdles',
+    'GS2',
+    'International Relations',
+    'announcement, partners, route, challenges',
+  ],
+  [
+    'International Solar Alliance: Structure and Aims',
+    'GS2',
+    'International Relations',
+    'launch, headquarters, framework agreement, programmes',
+  ],
+  [
+    'Nuclear Suppliers Group and India Membership Question',
+    'GS2',
+    'International Relations',
+    'waiver of 2008, criteria, objections, India position',
+  ],
+  [
+    'WTO and the Public Stockholding Dispute',
+    'GS2',
+    'International Relations',
+    'Agreement on Agriculture, peace clause, MSP procurement, India position',
+  ],
+  [
+    'MTCR, Wassenaar and the Australia Group: Export Control Regimes',
+    'GS2',
+    'International Relations',
+    'purpose of each, India membership status, benefits',
+  ],
+
+  /* ───────── GS-III: Economy ───────── */
+  [
+    'Repo Rate, Standing Deposit Facility and the Liquidity Corridor',
+    'GS3',
+    'Economy',
+    'policy corridor, role of SDF and MSF, how liquidity is managed',
+  ],
+  ['CRR and SLR as Liquidity Tools', 'GS3', 'Economy', 'definitions, legal basis, effects on lending, how they differ'],
+  [
+    'Headline Inflation and Core Inflation Compared',
+    'GS3',
+    'Economy',
+    'CPI components, exclusions in core, why central banks watch core',
+  ],
+  [
+    'Fiscal, Revenue and Primary Deficit Explained',
+    'GS3',
+    'Economy',
+    'formulas, what each shows, Indian budget examples',
+  ],
+  [
+    'FRBM Act and the Debt Anchor',
+    'GS3',
+    'Economy',
+    'origin, targets, escape clause, N K Singh committee recommendations',
+  ],
+  [
+    'Current Account Deficit and Its Financing',
+    'GS3',
+    'Economy',
+    'components, causes, how it is financed, difference from fiscal deficit',
+  ],
+  [
+    'Special Economic Zones and National Investment and Manufacturing Zones',
+    'GS3',
+    'Economy',
+    'legal basis, incentives, differences, performance issues',
+  ],
+  [
+    'Production Linked Incentive Schemes: Design and Gaps',
+    'GS3',
+    'Economy',
+    'sectors, incentive logic, eligibility, concerns',
+  ],
+  [
+    'How MSP Is Fixed: Role of CACP',
+    'GS3',
+    'Agriculture',
+    'cost concepts A2 plus FL and C2, crops covered, recommendation process',
+  ],
+  [
+    'Nutrient Based Subsidy and Fertiliser Policy',
+    'GS3',
+    'Agriculture',
+    'urea versus NBS, distortions, direct benefit transfer plans',
+  ],
+  [
+    'PM Fasal Bima Yojana: Design and Implementation Issues',
+    'GS3',
+    'Agriculture',
+    'premium rates, coverage, claim settlement problems',
+  ],
+  ['Sagarmala and Bharatmala Compared', 'GS3', 'Infrastructure', 'objectives, components, agencies, differences'],
+  [
+    'One Nation One Ration Card and PDS Reforms',
+    'GS3',
+    'Economy',
+    'portability, technology, National Food Security Act coverage, challenges',
+  ],
+  [
+    'Digital Public Infrastructure: UPI and Account Aggregators',
+    'GS3',
+    'Economy',
+    'architecture, regulator, role in inclusion, risks',
+  ],
+  [
+    'Insolvency and Bankruptcy Code: Process and Institutions',
+    'GS3',
+    'Economy',
+    'NCLT, resolution professional, committee of creditors, timelines',
+  ],
+  ['Open Market Operations and Operation Twist', 'GS3', 'Economy', 'tools, purpose, effect on yields and liquidity'],
+
+  /* ───────── GS-III: Environment ───────── */
+  [
+    'Carbon Credit Trading Scheme in India',
+    'GS3',
+    'Environment',
+    'legal basis, intensity targets, institutions, difference from offset markets',
+  ],
+  [
+    'Coral Reefs and Bleaching',
+    'GS3',
+    'Environment',
+    'conditions for growth, zooxanthellae, causes of bleaching, Indian reef areas',
+  ],
+  [
+    'Montreal Protocol and the Kigali Amendment',
+    'GS3',
+    'Environment',
+    'substances covered, phase-down, India obligations',
+  ],
+  [
+    'Biological Diversity Act 2002: Access and Benefit Sharing',
+    'GS3',
+    'Environment',
+    'three tier structure, NBA, benefit sharing, 2023 amendment',
+  ],
+  ['Eco-Sensitive Zones Around Protected Areas', 'GS3', 'Environment', 'purpose, legal basis, extent, court orders'],
+  [
+    'Forest Rights Act 2006: Community Forest Resource Rights',
+    'GS3',
+    'Environment',
+    'rights recognised, gram sabha role, implementation gaps',
+  ],
+  ['Compensatory Afforestation and CAMPA', 'GS3', 'Environment', 'principle, fund use, 2016 Act, criticism'],
+  [
+    'Mangroves: Distribution and Ecological Services',
+    'GS3',
+    'Environment',
+    'major mangrove regions, adaptations, coastal protection, threats',
+  ],
+  [
+    'Plastic Waste Rules and Extended Producer Responsibility',
+    'GS3',
+    'Environment',
+    'rules, producer duties, bans, enforcement challenges',
+  ],
+  [
+    'Green Hydrogen Mission: Targets and Challenges',
+    'GS3',
+    'Environment',
+    'objectives, production routes, costs, demand sectors',
+  ],
+  [
+    'Loss and Damage Fund Under the Climate Negotiations',
+    'GS3',
+    'Environment',
+    'origin, decisions, contributors, disputes',
+  ],
+
+  /* ───────── GS-III: Science and Technology ───────── */
+  [
+    'Gaganyaan: Objectives and Preparatory Missions',
+    'GS3',
+    'Science and Technology',
+    'crew module, test flights, launch vehicle, human rating',
+  ],
+  ['Aditya-L1 and the Lagrange Point L1', 'GS3', 'Science and Technology', 'what L1 is, payloads, objectives'],
+  [
+    'CRISPR Gene Editing and Governance Issues',
+    'GS3',
+    'Science and Technology',
+    'mechanism basics, uses, ethical and regulatory concerns, Indian rules',
+  ],
+  [
+    'mRNA Vaccines and Conventional Vaccines Compared',
+    'GS3',
+    'Science and Technology',
+    'working principle, advantages, storage, limits',
+  ],
+  [
+    'National Quantum Mission: Aims and Verticals',
+    'GS3',
+    'Science and Technology',
+    'budget, goals, qubit basics, application areas',
+  ],
+  [
+    'India Semiconductor Mission and the Fab Question',
+    'GS3',
+    'Science and Technology',
+    'incentive scheme, fab versus OSAT, challenges',
+  ],
+  [
+    'Deepfakes and the Legal Gaps in India',
+    'GS3',
+    'Science and Technology',
+    'technology basics, relevant laws, platform duties, proposals',
+  ],
+  [
+    'Critical Minerals and the National Critical Mineral Mission',
+    'GS3',
+    'Science and Technology',
+    'list of minerals, import dependence, mission aims',
+  ],
+  [
+    'GM Crops in India: Bt Cotton and the GM Mustard Debate',
+    'GS3',
+    'Science and Technology',
+    'regulator, approvals, arguments, court cases',
+  ],
+
+  /* ───────── GS-III: Security and Disaster Management ───────── */
+  ['AFSPA: Provisions and the Debate', 'GS3', 'Internal Security', 'areas, powers, key judgment, review committees'],
+  [
+    'PMLA 2002: Key Provisions and Supreme Court Rulings',
+    'GS3',
+    'Internal Security',
+    'offence of laundering, attachment, bail conditions, 2022 judgment',
+  ],
+  [
+    'IT Act 2000 and Common Cyber Offences',
+    'GS3',
+    'Internal Security',
+    'key sections, intermediary rules, CERT-In, gaps',
+  ],
+  [
+    'Line of Actual Control and Line of Control Compared',
+    'GS3',
+    'Internal Security',
+    'origin, neighbours, sectors, management differences',
+  ],
+  [
+    'Sendai Framework for Disaster Risk Reduction',
+    'GS3',
+    'Disaster Management',
+    'priorities, targets, India alignment',
+  ],
+  [
+    'Urban Flooding: Causes and Remedies',
+    'GS3',
+    'Disaster Management',
+    'drainage, encroachment, impermeable surfaces, sponge city ideas',
+  ],
+  [
+    'Himalayan Landslides: Causes and Mitigation',
+    'GS3',
+    'Disaster Management',
+    'geology, rainfall, road building, mitigation steps',
+  ],
+  [
+    'Glacial Lake Outburst Floods in the Himalaya',
+    'GS3',
+    'Disaster Management',
+    'formation, triggers, recorded events, monitoring',
+  ],
+  [
+    'NDMA and State Authorities Under the Disaster Management Act 2005',
+    'GS3',
+    'Disaster Management',
+    'structure, functions, funds, 2025 amendments if any',
+  ],
+  ['Coastal Regulation Zone Notification 2019', 'GS3', 'Environment', 'zones, restrictions, changes from 2011 rules'],
+
+  /* ───────── GS-IV: Ethics ───────── */
+  [
+    'Emotional Intelligence and Its Five Components',
+    'GS4',
+    'Ethics',
+    'Goleman model, each component, use in administration, short example',
+  ],
+  ['Conscience as a Source of Ethical Guidance', 'GS4', 'Ethics', 'meaning, limits, role in dilemmas, example'],
+  ['Conflict of Interest in Public Service', 'GS4', 'Ethics', 'types, examples, how to manage, case approach'],
+  [
+    'Nolan Committee Seven Principles of Public Life',
+    'GS4',
+    'Ethics',
+    'each principle, use in answers, relevance in India',
+  ],
+  ['Kohlberg Stages of Moral Development', 'GS4', 'Ethics', 'three levels six stages, examples, criticism'],
+  [
+    'Kant Categorical Imperative in Case Studies',
+    'GS4',
+    'Ethics',
+    'formulations, duty based reasoning, limits, applying it to a case',
+  ],
+  [
+    'Gandhian Ethics: Ahimsa, Satyagraha and Trusteeship',
+    'GS4',
+    'Ethics',
+    'core ideas, relevance to governance, how to cite',
+  ],
+  [
+    'Rawls Theory of Justice and the Veil of Ignorance',
+    'GS4',
+    'Ethics',
+    'original position, two principles, use in policy cases',
+  ],
+  [
+    'Code of Ethics and Code of Conduct Compared',
+    'GS4',
+    'Ethics',
+    'nature, enforceability, examples in civil services',
+  ],
+  [
+    'A Framework to Resolve Ethical Dilemmas',
+    'GS4',
+    'Ethics',
+    'stakeholders, options, consequences, rules and values, worked example',
+  ],
+  [
+    'Attitude: Components and the ABC Model',
+    'GS4',
+    'Ethics',
+    'affective, behavioural, cognitive parts, functions, change of attitude',
+  ],
+  [
+    'Cognitive Dissonance and Attitude Change',
+    'GS4',
+    'Ethics',
+    'Festinger idea, examples in public life, resolution routes',
+  ],
+  ['Aristotle Doctrine of the Mean', 'GS4', 'Ethics', 'virtue as a mean, examples, use in answers'],
+  [
+    'Whistleblowers Protection Act 2014 and Ethical Courage',
+    'GS4',
+    'Ethics',
+    'provisions, gaps, ethical angle, case use',
+  ],
+  [
+    'Impartiality and Non-Partisanship in Civil Services',
+    'GS4',
+    'Ethics',
+    'meaning, conduct rules, typical case settings',
+  ],
+  [
+    'Ethics in Governance: Second ARC Recommendations',
+    'GS4',
+    'Ethics',
+    'report on ethics in governance, key suggestions',
+  ],
+];
+
+const TOPICS = rows.map(([title, gs, area, focus]) => ({ title, gs, area, focus }));
+
+/* ═══════════════════════════════════════════════════════════
+   HELPERS
+   ═══════════════════════════════════════════════════════════ */
+function topicToSlug(topic) {
+  return topic
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function safeJson(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+}
+
+function stripTags(html) {
+  return String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function countWords(html) {
+  const t = stripTags(html);
+  return t ? t.split(' ').length : 0;
+}
+
+function getSection(html, startHeading, endHeading) {
+  const startTag = `<h2>${startHeading}</h2>`;
+  const start = html.indexOf(startTag);
+  if (start === -1) return '';
+  const from = start + startTag.length;
+  const end = endHeading ? html.indexOf(`<h2>${endHeading}</h2>`, from) : -1;
+  return end === -1 ? html.slice(from) : html.slice(from, end);
+}
+
+function gsLabel(topic) {
+  const m = GS_META[topic.gs];
+  return m ? m.short : 'GS';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EXISTING POSTS (used topics, read next)
+   ═══════════════════════════════════════════════════════════ */
+function listPostFiles() {
+  try {
+    if (!fs.existsSync('blog')) return [];
+    return fs.readdirSync('blog').filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith('index-'));
+  } catch (e) {
+    console.warn('⚠️ Could not read blog folder:', e.message);
+    return [];
+  }
+}
+
+function getUsedTopicSlugs() {
+  return listPostFiles().map((f) => f.replace(/-\d{8}\.html$/, '').toLowerCase());
+}
+
+function readPostMeta(file) {
+  try {
+    const c = fs.readFileSync(path.join('blog', file), 'utf8');
+    const t = c.match(/<h1[^>]*>([^<]+)<\/h1>/i);
+    const g = c.match(/<meta name="upsc-gs" content="(GS[1-4])"/i);
+    return {
+      slug: file.replace('.html', ''),
+      title: t ? t[1].trim() : file.replace('.html', '').replace(/-/g, ' '),
+      gs: g ? g[1] : null,
+      date: (file.match(/-(\d{8})\.html$/) || [])[1] || '0',
+    };
+  } catch (e) {
+    return { slug: file.replace('.html', ''), title: file.replace('.html', ''), gs: null, date: '0' };
+  }
+}
+
+function getRecentPosts(limit = 40, excludeSlug = '') {
+  return listPostFiles()
+    .filter((f) => f !== `${excludeSlug}.html`)
+    .map((f) => ({ f, d: (f.match(/-(\d{8})\.html$/) || [])[1] || '0' }))
+    .sort((a, b) => b.d.localeCompare(a.d))
+    .slice(0, limit)
+    .map(({ f }) => readPostMeta(f));
+}
+
+// Prefer posts from the same GS paper, then fill with the newest others.
+function getReadNext(slug, gs, limit = 3) {
+  const recent = getRecentPosts(40, slug);
+  const same = recent.filter((p) => p.gs === gs);
+  const rest = recent.filter((p) => p.gs !== gs);
+  return [...same, ...rest].slice(0, limit);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOPIC SELECTION
+   ═══════════════════════════════════════════════════════════ */
+function pickStaticTopic() {
+  const seen = new Set();
+  TOPICS.forEach((t) => {
+    const s = topicToSlug(t.title);
+    if (seen.has(s)) console.warn(`⚠️ Duplicate topic slug in TOPICS: ${s}`);
+    seen.add(s);
+  });
+
+  const used = getUsedTopicSlugs();
+  const available = TOPICS.filter((t) => !used.includes(topicToSlug(t.title)));
+  if (available.length === 0) {
+    console.log(`🛑 All ${TOPICS.length} topics already have a post. Add more rows in scripts/blog-topics.js`);
+    return null;
+  }
+  console.log(`📊 ${available.length}/${TOPICS.length} static topics unused`);
+  const t = available[Math.floor(Math.random() * available.length)];
+  return { ...t, kind: 'static' };
+}
+
+// BLOG_KIND=static|current forces a mode. Otherwise alternate day by day.
+function chooseKind() {
+  const forced = (process.env.BLOG_KIND || '').toLowerCase();
+  if (forced === 'static' || forced === 'current') return forced;
+  const dayNum = Math.floor(Date.now() / 86400000);
+  return dayNum % 2 === 0 ? 'current' : 'static';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OPENROUTER REQUEST (with web search plugin)
+   ═══════════════════════════════════════════════════════════ */
+function extractSources(annotations) {
+  if (!Array.isArray(annotations)) return [];
+  const out = [];
+  const seenHosts = new Set();
+  for (const a of annotations) {
+    const c = a && a.type === 'url_citation' ? a.url_citation || a : null;
+    if (!c || !c.url || !/^https:\/\//i.test(c.url)) continue;
+    let host = '';
+    try {
+      host = new URL(c.url).hostname.replace(/^www\./, '');
+    } catch (e) {
+      continue;
+    }
+    if (seenHosts.has(host)) continue;
+    seenHosts.add(host);
+    out.push({ url: c.url, title: (c.title || host).trim().slice(0, 110), host });
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+async function requestCompletion(prompt, opts = {}) {
+  const { web = USE_WEB, maxTokens = 5000, temperature = 0.25 } = opts;
+  let useWeb = web;
+
+  for (const model of MODELS) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        console.log(`🔄 ${model} (attempt ${attempt}/3, web search: ${useWeb ? 'on' : 'off'})`);
+        const body = {
+          model,
+          messages: [{ role: 'user', content: prompt }],
+          temperature,
+          max_tokens: maxTokens,
+        };
+        if (useWeb) body.plugins = [{ id: 'web', max_results: 6 }];
+
+        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${API_KEY}`,
+            'HTTP-Referer': SITE,
+            'X-Title': 'UPSC Tracker Blog',
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(240000),
+        });
+
+        if (res.status === 429) {
+          console.log('⏳ Rate limit (429). Waiting 45s...');
+          await sleep(45000);
+          continue;
+        }
+        if (res.status === 402 && useWeb) {
+          console.log('💳 OpenRouter says credits are needed for web search. Retrying without web search.');
+          useWeb = false;
+          continue;
+        }
+        if (!res.ok) {
+          const t = await res.text();
+          throw new Error(`API ${res.status}: ${t.slice(0, 200)}`);
+        }
+
+        const data = await res.json();
+        const choice = data.choices && data.choices[0];
+        const text = choice && choice.message && choice.message.content;
+        if (!text || !text.trim()) throw new Error('Empty response');
+
+        console.log(`✅ Response from ${model}`);
+        return {
+          text,
+          finishReason: choice.finish_reason || 'stop',
+          sources: extractSources(choice.message.annotations),
+        };
+      } catch (e) {
+        console.log(`❌ ${model}: ${e.message}`);
+        await sleep(8000);
+      }
+    }
+  }
+  throw new Error('All models failed.');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CURRENT AFFAIRS: find today's topic
+   ═══════════════════════════════════════════════════════════ */
+async function discoverCurrentTopic() {
+  const recentTitles =
+    getRecentPosts(40)
+      .map((p) => `- ${p.title}`)
+      .join('\n') || '- (none yet)';
+  const prompt = `Today is ${TODAY}. You are the editor of a UPSC Civil Services exam preparation blog.
+
+Search the web for ONE news development from the last 7 days that is genuinely useful for UPSC CSE (a Prelims fact or a Mains analysis angle). Prefer items from PIB, The Hindu, Indian Express, PRS India, ministries, RBI, ISRO, UN bodies or other major institutions.
+
+Avoid: party politics and election campaigns, sports results, crime stories, celebrity news, and anything with no link to the UPSC syllabus.
+Do not choose a story that overlaps with any of these titles already published:
+${recentTitles}
+
+Return ONLY one JSON object, no markdown fences, no commentary:
+{"title":"...","gs":"GS1|GS2|GS3|GS4","area":"e.g. Polity, Economy, Environment, International Relations","news_date":"YYYY-MM-DD","summary":"two factual sentences on what happened","angle":"the syllabus topic it connects to"}
+
+Rules for title: plain and specific, 85 characters or fewer, names the issue, no clickbait, no date, no word "UPSC", no colon-heavy formats.`;
+
+  for (let i = 1; i <= 3; i++) {
+    try {
+      console.log(`📰 Looking for a current affairs topic (try ${i}/3)`);
+      const { text } = await requestCompletion(prompt, { web: true, maxTokens: 1200, temperature: 0.3 });
+      const m = text.match(/\{[\s\S]*\}/);
+      if (!m) throw new Error('No JSON found');
+      const j = JSON.parse(m[0]);
+      if (!j.title || typeof j.title !== 'string' || j.title.length < 10 || j.title.length > 110)
+        throw new Error('Bad title');
+      if (!GS_META[j.gs]) throw new Error(`Bad gs value: ${j.gs}`);
+      const title = j.title.replace(/[\u2013\u2014]/g, '-').trim();
+      if (getUsedTopicSlugs().includes(topicToSlug(title))) throw new Error('Title already used');
+      return {
+        title,
+        gs: j.gs,
+        area: String(j.area || 'Current Affairs').slice(0, 40),
+        newsDate: /^\d{4}-\d{2}-\d{2}$/.test(j.news_date || '') ? j.news_date : TODAY,
+        summary: String(j.summary || '').slice(0, 500),
+        angle: String(j.angle || '').slice(0, 200),
+        kind: 'current',
+      };
+    } catch (e) {
+      console.log(`⚠️ Discovery failed: ${e.message}`);
+    }
+  }
+  return null;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   UNSPLASH HERO IMAGE
+   Root cause of "only a link, no image": images were saved to images/blog/
+   on the GitHub runner but never committed. See workflow patch.
+   ═══════════════════════════════════════════════════════════ */
+async function fetchHeroImage(topic, slug) {
+  const KEY = process.env.UNSPLASH_ACCESS_KEY;
+  if (!KEY) {
+    console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
+    return null;
+  }
+  const authHeaders = { Authorization: `Client-ID ${KEY}`, 'Accept-Version': 'v1' };
+
+  try {
+    const queries = IMAGE_QUERIES[topic.gs] || IMAGE_QUERIES.default;
+    const query = queries[Math.floor(Math.random() * queries.length)];
+    console.log(`🖼️ Unsplash query: "${query}"`);
+
+    const r = await fetch(
+      `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&content_filter=high&per_page=20`,
+      { headers: authHeaders, signal: AbortSignal.timeout(20000) },
+    );
+    if (!r.ok) {
+      const body = await r.text();
+      console.log(`⚠️ Unsplash API failed: ${r.status} ${body.slice(0, 120)}`);
+      return null;
+    }
+    const data = await r.json();
+    const results = (data.results || []).filter((p) => p && p.urls && p.urls.regular);
+    if (!results.length) {
+      console.log('⚠️ Unsplash returned no photos');
+      return null;
+    }
+    const photo = results[Math.floor(Math.random() * results.length)];
+
+    // Unsplash API rule: ping download_location when a photo is used.
+    if (photo.links && photo.links.download_location) {
+      try {
+        await fetch(photo.links.download_location, { headers: authHeaders, signal: AbortSignal.timeout(10000) });
+      } catch (e) {
+        /* tracking ping is best effort */
+      }
+    }
+
+    const imgResponse = await fetch(photo.urls.regular, {
+      signal: AbortSignal.timeout(30000),
+      redirect: 'follow',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36',
+      },
+    });
+    if (!imgResponse.ok) {
+      console.log(`⚠️ Image download failed: ${imgResponse.status}`);
+      return null;
+    }
+    const buf = Buffer.from(await imgResponse.arrayBuffer());
+    const isJpeg = buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8;
+    if (buf.length < 5000 || !isJpeg) {
+      console.log(`⚠️ Downloaded file is not a valid JPEG (${buf.length} bytes)`);
+      return null;
+    }
+
+    fs.mkdirSync(path.join('images', 'blog'), { recursive: true });
+    const fileName = `${slug}.jpg`;
+    fs.writeFileSync(path.join('images', 'blog', fileName), buf);
+    console.log(`🖼️ Saved images/blog/${fileName} (${(buf.length / 1024).toFixed(0)} KB)`);
+
+    const userName = photo.user && photo.user.name ? photo.user.name : 'Unsplash';
+    const userLink =
+      photo.user && photo.user.links && photo.user.links.html ? photo.user.links.html : 'https://unsplash.com';
+    return {
+      url: `/images/blog/${fileName}`,
+      ogUrl: `${SITE}/images/blog/${fileName}`,
+      alt: escapeHtml(
+        photo.alt_description ? `${photo.alt_description} (for ${topic.title})` : `Illustration for ${topic.title}`,
+      ),
+      credit: escapeHtml(userName),
+      creditUrl: `${userLink}?${UTM}`,
+      unsplashUrl: `https://unsplash.com/?${UTM}`,
+    };
+  } catch (e) {
+    console.log(`⚠️ Hero image skipped: ${e.message}`);
+    return null;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HEADINGS + PROMPT
+   ═══════════════════════════════════════════════════════════ */
+const H_ASKS = 'How UPSC Asks This';
+const H_TRAPS = 'Common Confusions and Traps';
+const H_REVISE = 'Quick Revision Points';
+const H_FAQ = 'Frequently Asked Questions';
+
+function fixedHeadings(kind) {
+  return {
+    0: kind === 'current' ? 'What Happened' : 'Overview',
+    3: H_ASKS,
+    4: H_TRAPS,
+    5: H_REVISE,
+    6: H_FAQ,
+  };
+}
+
+function buildPrompt(topic) {
+  const meta = GS_META[topic.gs];
+  const isCurrent = topic.kind === 'current';
+  const h0 = fixedHeadings(topic.kind)[0];
+
+  const context = isCurrent
+    ? `NEWS CONTEXT (confirm with the web search results before using): ${topic.summary} Reported around ${topic.newsDate}. Syllabus link: ${topic.angle}.`
+    : `FOCUS POINTS (cues only, confirm every fact before writing it): ${topic.focus}.`;
+
+  const sec2 = isCurrent
+    ? `<h2>[Background Title]</h2> The law, policy, institution, treaty or earlier event behind the news, with the constitutional or legal basis where relevant. Use h3 subsections.`
+    : `<h2>[Core Concept Title]</h2> The mechanism, provisions, features or chronology of this one subtopic. Use h3 subsections. Include one table only if the topic compares things (maximum 5 rows).`;
+
+  const sec3 = isCurrent
+    ? `<h2>[Analysis Title]</h2> Why it matters, arguments in favour, concerns against, stakeholders affected, and the link to the syllabus. Mark opinion clearly as opinion.`
+    : `<h2>[Facts and Examples Title]</h2> The densest section. The specific facts a Prelims question can test, and the Indian examples, cases, article numbers, years, places or institutions a Mains answer can cite.`;
+
+  const sec1 = isCurrent
+    ? `<h2>${h0}</h2> Two short paragraphs: who did what and when, the key figures, and which type of source reported it (for example "according to PIB").`
+    : `<h2>${h0}</h2> Two short paragraphs: a precise definition in one or two lines, then where it sits in the syllabus (${meta.short}, ${topic.area}) and whether it is a Prelims or Mains topic.`;
+
+  const webLine = USE_WEB
+    ? '- Web search results are attached. Base facts on them and on things you are certain about. Where results disagree or are thin, stay general.'
+    : '- State only facts you are certain about.';
+
+  return `You are a senior Indian UPSC educator writing for a UPSC CSE preparation blog. Readers are serious aspirants who want content they can use directly for revision and answer writing.
+
+TOPIC: "${topic.title}"
+SYLLABUS PLACEMENT: ${meta.short} (${meta.paper}), area: ${topic.area}
+${context}
+Today's date: ${TODAY}
+
+GOAL
+A tight, fact-dense note on this ONE micro topic. Do not widen into the whole chapter. Every paragraph must carry specific content: a definition, mechanism, article number, case, year, institution, scheme, number from an official source or an Indian example. Delete any sentence that is generic advice that could be pasted under any topic. No study tips, timetables, motivation, or sections about how aspirants feel.
+
+VOICE
+- Natural Indian English, clear and direct, like a good senior explaining to a junior. Simple words for hard ideas. Vary sentence length. Paragraphs of 2 to 4 sentences.
+- No coaching-ad tone and no motivational tone.
+
+NEVER USE
+- These words and phrases: delve, moreover, furthermore, crucial, testament, tapestry, game-changer, "in today's fast-paced world", "in the realm of", "unlock your potential", "it is important to note", "embark on a journey", "let's dive deep", "this comprehensive guide". Avoid stock replacements too.
+- The em dash or en dash as punctuation. Use commas, full stops or brackets.
+- "I", "my", "me". Never invent personal stories, attempts, results, toppers, testimonials or quotes. Use the third person or "you". "We" is fine for general statements.
+
+ACCURACY (more important than length)
+${webLine}
+- Verify every case name, article number, section, committee, scheme, report, year and figure. If you cannot verify something, leave it out or say it in general terms.
+- Never invent statistics, dates, reports, scheme names or citations. No "studies show". No percentages about aspirants or toppers.
+- For anything that changes (allocations, targets, current status of a law or treaty, latest data), say that it changes and point to the official source (PIB, the ministry, PRS India, indiacode.nic.in).
+- Do not call anything a "previous year question" unless a search result confirms the exam year. Call it a practice question instead.
+- Keep GS papers separate and follow the real UPSC syllabus.
+
+PRODUCT
+The page already has a call to action. Name no product, brand, website or app, and add no links.
+
+OUTPUT FORMAT
+- Output only the article body as HTML. No DOCTYPE, html, head, body, style, script or h1 tags, no markdown, no code fences, no commentary.
+- Allowed tags only: h2, h3, p, ul, ol, li, strong, em, blockquote, table, thead, tbody, tr, th, td. No attributes, classes, links or images. English only.
+- 700 to 1000 words, no filler.
+
+REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two bracketed titles with specific headings for this topic (never "Section" or "Part").
+${sec1}
+${sec2}
+${sec3}
+<h2>${H_ASKS}</h2> Start with <h3>Prelims angle</h3>: one short paragraph, then a <ul> of 3 facts a statement based question could test, including the most likely wrong option trap. Then <h3>Mains angle</h3>: one practice question in UPSC style (name the directive word, for example "Discuss" or "Critically examine"), followed by an <ol> of 5 or 6 answer points, each point a full sentence with content.
+<h2>${H_TRAPS}</h2> A <ul> of 4 to 6 items. Each item names two things aspirants commonly mix up and states the exact difference in one or two sentences.
+<h2>${H_REVISE}</h2> A <ul> of 6 to 8 one-line facts, each complete on its own.
+<h2>${H_FAQ}</h2> Exactly three real questions, each as <h3>Question?</h3> followed by <p>answer in two or three sentences</p>. The last element of the article must be that final </p>.`;
+}
+
+/* ═══════════════════════════════════════════════════════════
    SCHEMA (BlogPosting + FAQPage)
    ═══════════════════════════════════════════════════════════ */
-function buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl }) {
+function buildSchemaScripts({ topic, title, descriptionRaw, content, dateStr, slug, imageUrl }) {
   const blog = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
-    description: description,
+    description: descriptionRaw,
+    articleSection: `${gsLabel(topic)} ${topic.area}`,
     image: { '@type': 'ImageObject', url: imageUrl },
     author: { '@type': 'Organization', name: 'UPSC Study Tracker' },
     publisher: {
@@ -644,7 +1645,7 @@ function buildSchemaScripts({ title, description, content, dateStr, slug, imageU
 
   let out = `<script type="application/ld+json">\n${safeJson(blog)}\n</script>`;
 
-  const faqSection = getSection(content, 'Frequently Asked Questions', 'Conclusion');
+  const faqSection = getSection(content, H_FAQ, null);
   const items = [...faqSection.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/gi)].map((m) => ({
     '@type': 'Question',
     name: stripTags(m[1]),
@@ -658,11 +1659,36 @@ function buildSchemaScripts({ title, description, content, dateStr, slug, imageU
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HTML TEMPLATE
+   HTML TEMPLATE (same layout, header, footer and theme as before)
    ═══════════════════════════════════════════════════════════ */
-function buildHtmlTemplate({ title, description, content, dateStr, slug, readNext, readMins, hero }) {
+function buildSourcesHtml(sources) {
+  if (!sources || !sources.length) return '';
+  const items = sources
+    .map(
+      (s) =>
+        `<li style="margin-bottom:6px"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener nofollow">${escapeHtml(s.title)}</a> <span style="color:var(--text-3);font-size:.82rem">(${escapeHtml(s.host)})</span></li>`,
+    )
+    .join('');
+  return `<div class="callout"><strong>Sources consulted</strong><ul style="margin:10px 0 0 20px">${items}</ul><p style="margin:10px 0 0;font-size:.85rem">Figures and legal positions can change. Check the official source (PIB, the concerned ministry, PRS India) before quoting them in an answer.</p></div>`;
+}
+
+function buildHtmlTemplate({
+  topic,
+  title,
+  descriptionRaw,
+  description,
+  content,
+  dateStr,
+  slug,
+  readNext,
+  readMins,
+  hero,
+  sources,
+}) {
   const safeTitle = escapeHtml(title);
   const imageUrl = hero ? hero.ogUrl : LOGO_URL;
+  const gsShort = gsLabel(topic);
+  const areaSafe = escapeHtml(topic.area);
 
   const readNextList =
     readNext && readNext.length
@@ -672,10 +1698,16 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
       : '';
 
   const heroHtml = hero
-    ? `<figure style="margin:0 0 28px"><img src="${hero.url}" alt="${hero.alt}" width="780" height="440" loading="eager" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.75rem;color:var(--text-3);margin-top:6px">Photo by <a href="${hero.creditUrl}" rel="noopener">${hero.credit}</a> on Unsplash</figcaption></figure>`
+    ? `<figure style="margin:0 0 28px"><img src="${hero.url}" alt="${hero.alt}" width="780" height="440" loading="eager" style="width:100%;height:auto;border-radius:14px" onerror="this.closest('figure').style.display='none'"><figcaption style="font-size:.75rem;color:var(--text-3);margin-top:6px">Photo by <a href="${hero.creditUrl}" rel="noopener" target="_blank">${hero.credit}</a> on <a href="${hero.unsplashUrl}" rel="noopener" target="_blank">Unsplash</a></figcaption></figure>`
     : '';
 
-  const schema = buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl });
+  const badge = `<span style="padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.12));border:1px solid rgba(168,85,247,.35);color:var(--text);font-weight:700">🏷️ ${gsShort} · ${areaSafe}</span>`;
+  const kindBadge = topic.kind === 'current' ? `<span>📰 Current Affairs</span>` : '';
+
+  const schema = buildSchemaScripts({ topic, title, descriptionRaw, content, dateStr, slug, imageUrl });
+  const keywords = escapeHtml(
+    `upsc, upsc preparation, ${gsShort.toLowerCase()}, ${topic.area.toLowerCase()}, ${title.toLowerCase()}`,
+  );
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -684,9 +1716,13 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${safeTitle} | UPSC Study Tracker Blog</title>
 <meta name="description" content="${description}">
-<meta name="keywords" content="upsc, upsc preparation, ${escapeHtml(title.toLowerCase())}">
+<meta name="keywords" content="${keywords}">
 <meta name="author" content="UPSC Study Tracker">
 <meta name="robots" content="index, follow">
+<meta name="upsc-gs" content="${topic.gs}">
+<meta name="upsc-kind" content="${topic.kind}">
+<meta property="article:section" content="${gsShort} ${areaSafe}">
+<meta property="article:published_time" content="${dateStr}">
 <meta property="og:title" content="${safeTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="article">
@@ -708,99 +1744,7 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 ${schema}
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#08040F;--bg-2:#0F0818;--card:#141024;--card-2:#1C1630;--border:rgba(255,255,255,.06);--border-2:rgba(255,255,255,.12);--text:#FFF;--text-2:#A99BC7;--text-3:#645682;--pink:#EC4899;--purple:#A855F7;--amber:#FBBF24;--emerald:#34D399;--grad-1:linear-gradient(135deg,#8B5CF6,#EC4899)}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(168,85,247,.12),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.10),transparent 45%)}
-a{color:var(--purple);text-decoration:none;font-weight:600}
-a:hover{color:var(--pink);text-decoration:underline}
-.container{max-width:780px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-
-/* ═══ UNIFIED NAVBAR ═══ */
-.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(8,4,15,.5);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid transparent;transition:all .4s cubic-bezier(0.32,0.72,0,1)}
-.navbar.scrolled{background:rgba(8,4,15,.88);border-bottom-color:var(--border);padding:12px 0;box-shadow:0 8px 32px rgba(0,0,0,.4)}
-.nav-wrap{max-width:1400px;margin:0 auto;padding:0 32px}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:none;padding:0}
-.nav-logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;color:var(--text);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);text-decoration:none}
-.nav-logo:hover{transform:scale(1.02)}
-.nav-logo img{width:38px;height:38px;border-radius:11px;box-shadow:0 4px 14px rgba(168,85,247,.4)}
-.nav-links{display:flex;align-items:center;gap:32px}
-.nav-links a{font-size:.9rem;color:var(--text-2);font-weight:600;transition:color .25s;text-decoration:none;position:relative}
-.nav-links a:not(.nav-cta):hover{color:var(--text)}
-.nav-cta{background:var(--grad-1);color:#fff!important;padding:11px 22px;border-radius:12px;font-weight:800;font-size:.86rem;box-shadow:0 6px 20px rgba(168,85,247,.4);transition:all .3s cubic-bezier(0.34,1.56,0.64,1);text-decoration:none}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(236,72,153,.55);filter:brightness(1.08)}
-@media(max-width:860px){.nav-links a:not(.nav-cta){display:none}}
-
-/* ═══ ARTICLE ═══ */
-.article{padding:150px 0 80px;position:relative;z-index:1}
-.breadcrumb{font-size:.82rem;color:var(--text-3);margin-bottom:20px}
-.breadcrumb a{color:var(--text-2);font-weight:500}
-h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:18px;background:linear-gradient(135deg,#fff 0%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.meta{display:flex;gap:18px;font-size:.82rem;color:var(--text-3);margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.meta span{display:inline-flex;align-items:center;gap:6px}
-
-h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:40px 0 16px;line-height:1.3;color:var(--text)}
-h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--text)}
-p{margin-bottom:18px;color:var(--text-2);font-size:1.02rem}
-ul,ol{margin:16px 0 20px 24px;color:var(--text-2)}
-li{margin-bottom:10px;line-height:1.7}
-strong{color:var(--text);font-weight:700}
-blockquote{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.05));border-left:4px solid var(--purple);padding:18px 24px;border-radius:10px;margin:24px 0;color:var(--text-2);font-style:italic}
-
-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.92rem;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border-2);padding:10px 14px;text-align:left;color:var(--text-2)}
-th{background:var(--card-2);color:var(--text)}
-
-.callout{background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(236,72,153,.06));border:1px solid rgba(168,85,247,.3);border-left:4px solid var(--purple);border-radius:12px;padding:20px 24px;margin:28px 0;color:var(--text-2)}
-.callout strong{color:var(--purple)}
-
-.cta-box{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(236,72,153,.08));border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:32px 28px;margin:40px 0;text-align:center}
-.cta-box h3{margin:0 0 10px;font-size:1.3rem;color:var(--text)}
-.cta-box p{margin-bottom:20px;color:var(--text-2)}
-.cta-btn{display:inline-block;background:var(--grad-1);color:#fff;padding:14px 32px;border-radius:12px;font-weight:800;font-size:.95rem;box-shadow:0 8px 24px rgba(168,85,247,.4);transition:all .25s;text-decoration:none}
-.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(236,72,153,.5);color:#fff;text-decoration:none}
-
-.read-next{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:30px 0;position:relative;z-index:1}
-.read-next a{color:var(--text-2);font-weight:600;font-size:.95rem;transition:.2s}
-.read-next a:hover{color:var(--purple);padding-left:4px}
-
-.faq{margin:40px 0}
-.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:.25s}
-.faq-item:hover{border-color:var(--border-2)}
-.faq-q{padding:18px 22px;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text);user-select:none}
-.faq-q::after{content:'+';font-size:1.4rem;color:var(--text-3);transition:.3s}
-.faq-item.open .faq-q::after{transform:rotate(45deg);color:var(--purple)}
-.faq-a{padding:0 22px;max-height:0;overflow:hidden;transition:.3s;color:var(--text-2);font-size:.92rem}
-.faq-item.open .faq-a{padding:0 22px 20px;max-height:600px}
-
-/* ═══ UNIFIED FOOTER ═══ */
-footer{padding:80px 32px 32px;border-top:1px solid var(--border);background:var(--bg-2);position:relative;z-index:1;margin-top:100px;text-align:left}
-.footer-wrap{max-width:1400px;margin:0 auto}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px}
-@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:40px}}
-.footer-brand img{width:48px;height:48px;border-radius:12px;margin-bottom:16px;box-shadow:0 6px 18px rgba(168,85,247,.35)}
-.footer-brand p{color:var(--text-3);font-size:.88rem;max-width:300px;line-height:1.7;margin-bottom:20px}
-.footer-social{display:flex;gap:10px;flex-wrap:wrap}
-.footer-social a{width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .3s cubic-bezier(0.34,1.56,0.64,1);margin:0}
-.footer-social a svg{width:18px;height:18px;fill:currentColor}
-.footer-social a:hover{background:var(--grad-1);color:#fff;border-color:transparent;transform:translateY(-3px) scale(1.05);box-shadow:0 10px 28px rgba(168,85,247,.45)}
-.footer-col h4{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:20px}
-.footer-col a{display:block;color:var(--text-3);font-size:.88rem;margin-bottom:12px;transition:all .3s;text-decoration:none}
-.footer-col a:hover{color:var(--purple);transform:translateX(4px);text-decoration:none}
-.footer-bottom{padding-top:32px;border-top:1px solid var(--border);text-align:center;color:var(--text-3);font-size:.83rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-@media(max-width:600px){.footer-bottom{justify-content:center;text-align:center}}
-
-@media(max-width:600px){
-  body{font-size:15.5px}
-  h1{font-size:1.65rem}
-  h2{font-size:1.25rem}
-  .article{padding:130px 0 60px}
-  .cta-box{padding:24px 20px}
-  .nav-cta{padding:8px 14px;font-size:.78rem}
-  .read-next{padding:18px}
-}
-</style>
+<style>${BASE_CSS}</style>
 ${THEME_OVERRIDES_CSS}
 </head>
 <body>
@@ -818,12 +1762,16 @@ ${NAVBAR_HTML}
     <div class="meta">
       <span>📅 ${dateStr}</span>
       <span>⏱️ ${readMins} min read</span>
+      ${badge}
+      ${kindBadge}
       <span>✍️ UPSC Tracker Team</span>
     </div>
 
     ${heroHtml}
 
     ${content}
+
+    ${buildSourcesHtml(sources)}
 
     <p><strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a>, with timer, syllabus tracker, revision scheduler and PYQ tracker.</p>
 
@@ -880,73 +1828,8 @@ ${MOBILE_DRAWER_JS}
 }
 
 /* ═══════════════════════════════════════════════════════════
-   PROMPT
+   CLEANING + QUALITY CONTROL
    ═══════════════════════════════════════════════════════════ */
-const STRUGGLE_HEADING = 'Why Aspirants Struggle With This Topic';
-
-function buildPrompt(topic) {
-  return `You are a senior Indian UPSC educator and editorial writer for a UPSC study blog. Readers are UPSC CSE aspirants, many of them beginners and working professionals.
-
-Write one original, accurate, useful article on: "${topic}".
-
-VOICE
-- Natural Indian English, conversational but knowledgeable, like a thoughtful senior explaining to another aspirant. Practical, honest, specific. Simple language for hard ideas.
-- Vary sentence length. Paragraphs of 2 to 4 sentences. No coaching-ad tone, no motivational-speaker tone, no repeated obvious advice.
-- Use Indian examples from society, governance, economy, geography, history and the exam itself. No deliberate typos or slang.
-
-NEVER USE
-- These words and phrases: delve, moreover, furthermore, crucial, testament, tapestry, game-changer, "in today's fast-paced world", "in the realm of", "unlock your potential", "it is important to note", "embark on a journey", "let's dive deep", "this comprehensive guide will explore". Do not start the conclusion with "In conclusion". Avoid stock replacements too.
-- The em dash character, or an en dash used as a dash. Use commas, full stops or brackets.
-- Heavy motivational language ("never give up", "believe in yourself", "chase your dreams").
-
-NO FABRICATED EXPERIENCE
-- Write in the third person or address the reader as "you". 
-- You may use "we" for general statements (e.g., "We must understand the Constitution", "We often see...").
-- NEVER use "I", "my", or "me" in a personal context. Do not invent personal stories, attempts, failures, results, talks with friends or teachers, testimonials, success stories, toppers' quotes, or claims of clearing UPSC. Do not attribute quotes to anyone unless it is a famous line you are certain of.
-
-ACCURACY (more important than length)
-- Use Google Search to verify every case name, article number, committee, scheme, report and year before writing it. Prefer official sources (PIB, PRS India, indiacode.nic.in, sci.gov.in, ministry websites). If you cannot verify something, leave it out or stay general.
-- Follow the real UPSC CSE syllabus and keep GS-I, II, III, IV topics separate.
-- Use correct article numbers, schedules, case names, laws, institutions, committees and schemes. If unsure of a number, year or name, leave it out or stay general.
-- Never invent statistics, dates, reports, scheme names or citations. No "studies show" or "according to a recent survey". No percentages about aspirants or toppers.
-- For anything that changes often (notification details, cut-offs, scheme allocations, latest reports), say so and point to the official source (UPSC notification, concerned ministry, PIB).
-- Mark opinion as opinion. Mention common misconceptions and limits of the topic.
-
-BE TOPIC-SPECIFIC
-Do not write generic study tips with the topic name pasted on. Match the topic type:
-- Polity, governance: Articles, Parts, Schedules, amendments, landmark cases, institutions, limitations, Prelims and Mains angles.
-- History: chronology, personalities, causes, events, consequences. Geography, environment: mechanisms, causes, regional examples, map points.
-- Economy: clear concepts, links between them, Indian examples, who does what. Art and culture: features, regional examples, ways to tell things apart.
-- Science and technology: basic idea, Indian applications, policy issues. International relations: background, interests, frameworks, balanced analysis.
-- Ethics: key concepts, a step-by-step case study approach, a short worked example.
-- Essay and answer writing: real structures, sample outlines or opening lines, a worked example.
-- Strategy, revision, CSAT, optional, working aspirants, mental health: concrete routines, realistic schedules, trade-offs, common mistakes.
-- Current affairs: how to link news to the syllabus, with one example of turning a news item into notes.
-
-PRODUCT
-The page already has a call to action. Do not name any product, brand, website or app and add no links. At most once, in plain words, you may say a study tracker or spreadsheet can help track progress.
-
-OUTPUT FORMAT
-- Output only the article body as HTML. No DOCTYPE, html, head, body, style, script or h1 tags, no markdown, no code fences, no commentary.
-- Allowed tags only: h2, h3, p, ul, ol, li, strong, em, blockquote, table, thead, tbody, tr, th, td. No attributes, classes, links or images. English only.
-- Where the topic naturally compares things (types, amendments, dynasties, articles, institutions), include one table using table, thead, tbody, tr, th, td. Maximum 5 rows. Only put facts you verified with search. No table for topics with nothing to compare.
-- About 700 to 1500 words, no filler.
-
-REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two bracketed titles with specific headings for this topic (never "Section 1" or "Section 2").
-<h2>Introduction</h2> Two short paragraphs: what the topic is, why it matters for UPSC and which stage or paper, what the reader gets. No dramatic hook.
-<h2>[Relevant Section 1 Title]</h2> The core of the topic, with h3 subsections, lists, a table or a blockquote where useful.
-<h2>${STRUGGLE_HEADING}</h2> An empathetic editorial section on a recognisable challenge aspirants face with this topic or this part of preparation (for example, a working aspirant who struggles to stay consistent after coming home tired). Present it as a common pattern ("Many aspirants...", "Consider an aspirant who..."), never as the author's own experience. Honest and relatable, then lead to what helps. Two to four short paragraphs.
-<h2>[Relevant Section 2 Title]</h2> Practical application: how to study or revise it, how to answer questions on it, a sample structure or example, common mistakes, good sources.
-<h2>Pro Tips</h2> An <ol> of five to seven specific tips for this topic, one or two sentences each.
-<h2>Frequently Asked Questions</h2> Exactly three real questions, each as <h3>Question?</h3> followed by <p>answer in two or three sentences</p>.
-<h2>Conclusion</h2> One or two short paragraphs ending with one concrete next step. No new facts. Do not start with "In conclusion".`;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   CONTENT CLEANING + QUALITY CONTROL
-   ═══════════════════════════════════════════════════════════ */
-const MAX_ATTEMPTS = 10;
-
 function sanitizeContent(raw) {
   let content = String(raw)
     .replace(/^```html\s*/i, '')
@@ -973,28 +1856,6 @@ function sanitizeContent(raw) {
     .replace(/,\s*,/g, ',');
 
   return content.trim();
-}
-
-function stripTags(html) {
-  return html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function countWords(html) {
-  const t = stripTags(html);
-  return t ? t.split(' ').length : 0;
-}
-
-function getSection(html, startHeading, endHeading) {
-  const startTag = `<h2>${startHeading}</h2>`;
-  const start = html.indexOf(startTag);
-  if (start === -1) return '';
-  const from = start + startTag.length;
-  const end = endHeading ? html.indexOf(`<h2>${endHeading}</h2>`, from) : -1;
-  return end === -1 ? html.slice(from) : html.slice(from, end);
 }
 
 const AP = "['\u2019]";
@@ -1038,17 +1899,16 @@ const UNSUPPORTED_CLAIM_WARN = [
   /\baccording to (?:a|an|one) (?:recent |latest )?(?:study|survey|report|analysis)\b/i,
 ];
 
-const MOTIVATIONAL_PATTERNS = [
-  /never give up/i,
-  /believe in yourself/i,
-  /\byour dreams?\b/i,
-  /dreams? (?:big|come true)/i,
-  /hard work (?:always )?pays off/i,
-  /stay positive/i,
-  /you(?:'|\u2019)ve got this/i,
-  /keep going/i,
-  /every setback/i,
-  /success (?:is|comes) (?:not|to)/i,
+// Signs the writer drifted into generic advice
+const GENERIC_FILLER = [
+  /\bstay consistent\b/i,
+  /\bconsistency is key\b/i,
+  /\bmake a (?:proper )?timetable\b/i,
+  /\brevise regularly\b/i,
+  /\bmany aspirants (?:struggle|find|feel|get)\b/i,
+  /\bwhy aspirants struggle\b/i,
+  /\bstay motivated\b/i,
+  /\bhard work\b/i,
 ];
 
 const ALLOWED_TAGS = [
@@ -1087,7 +1947,7 @@ const BALANCED_TAGS = [
   'td',
 ];
 
-function validateArticle(content, finishReason) {
+function validateArticle(content, finishReason, kind) {
   const critical = [];
   const warnings = [];
 
@@ -1097,80 +1957,73 @@ function validateArticle(content, finishReason) {
   }
 
   const words = countWords(content);
-  if (words < 700) {
-    critical.push(`The article is too short (${words} words). Write about 700 to 1500 words of real content.`);
-  } else if (words < 700 || words > 1500) {
-    warnings.push(`The article has ${words} words. Aim for 700 to 1500 words without filler.`);
-  }
-  if (words > 2000) critical.push(`The article is far too long (${words} words). Aim for 700 to 1500 words.`);
+  if (words < 600) critical.push(`The article is too short (${words} words). Write 700 to 1000 words of real content.`);
+  else if (words < 700 || words > 1200)
+    warnings.push(`The article has ${words} words. Aim for 700 to 1000 words without filler.`);
+  if (words > 1700) critical.push(`The article is far too long (${words} words). Aim for 700 to 1000 words.`);
 
-  if (finishReason === 'length') {
+  if (finishReason === 'length')
     critical.push('The response was cut off before the end. Write a tighter article that finishes properly.');
-  }
 
   if (/```/.test(content)) critical.push('Remove markdown code fences.');
   if (/<\/?(?:html|head|body|style|script|h1)\b|<!doctype/i.test(content)) {
     critical.push('Remove full-document tags and the h1 tag. Output only the article body.');
   }
-  if (/^\s{0,3}#{1,6}\s/m.test(content) || /\*\*[^*\n]+\*\*/.test(content)) {
+  if (/^\s{0,3}#{1,6}\s/m.test(content) || /\*\*[^*\n]+\*\*/.test(content))
     critical.push('Remove markdown syntax. Use HTML tags only.');
-  }
   if (/[\u0900-\u097F]/.test(content)) critical.push('Write in English only, with no Devanagari text.');
 
   const tagNames = [...content.matchAll(/<\/?([a-z][a-z0-9]*)\b/gi)].map((m) => m[1].toLowerCase());
   const badTags = [...new Set(tagNames.filter((t) => !ALLOWED_TAGS.includes(t)))];
   if (badTags.length)
     critical.push(`Remove these disallowed tags: ${badTags.join(', ')}. Allowed: ${ALLOWED_TAGS.join(', ')}.`);
-  if (/<[a-z][a-z0-9]*\s+[^>]*>/i.test(content)) {
+  if (/<[a-z][a-z0-9]*\s+[^>]*>/i.test(content))
     critical.push('Remove all HTML attributes, classes, links and images. Use plain tags only.');
-  }
-  if (/faq-item|faq-a/i.test(content)) critical.push('Do not use the faq-item or faq-a classes.');
   for (const t of BALANCED_TAGS) {
     const opens = (content.match(new RegExp(`<${t}>`, 'gi')) || []).length;
     const closes = (content.match(new RegExp(`</${t}>`, 'gi')) || []).length;
     if (opens !== closes) critical.push(`Unbalanced <${t}> tags (${opens} opening, ${closes} closing).`);
   }
-  if (!/<\/(?:p|ol|ul|blockquote)>\s*$/i.test(content)) {
+  if (!/<\/(?:p|ol|ul|blockquote)>\s*$/i.test(content))
     critical.push('The article does not end with a complete paragraph or list.');
-  }
 
   const h2s = [...content.matchAll(/<h2>([\s\S]*?)<\/h2>/gi)].map((m) => m[1].trim());
-  const fixed = {
-    0: 'Introduction',
-    2: STRUGGLE_HEADING,
-    4: 'Pro Tips',
-    5: 'Frequently Asked Questions',
-    6: 'Conclusion',
-  };
+  const fixed = fixedHeadings(kind);
   if (h2s.length !== 7) {
     critical.push(`Use exactly 7 h2 headings in the required order (found ${h2s.length}).`);
   } else {
     for (const [i, name] of Object.entries(fixed)) {
       if (h2s[i] !== name) critical.push(`h2 number ${Number(i) + 1} must be exactly "${name}" (found "${h2s[i]}").`);
     }
-    for (const i of [1, 3]) {
-      if (/[\[\]]|^section\b/i.test(h2s[i]) || Object.values(fixed).includes(h2s[i])) {
+    for (const i of [1, 2]) {
+      if (/[\[\]]|^section\b|^part\b/i.test(h2s[i]) || Object.values(fixed).includes(h2s[i])) {
         critical.push(`h2 number ${i + 1} must be a specific, topic-relevant title, not a placeholder.`);
       }
     }
     if (new Set(h2s.map((h) => h.toLowerCase())).size !== h2s.length) critical.push('Two h2 headings are identical.');
   }
 
-  const tipsSection = getSection(content, 'Pro Tips', 'Frequently Asked Questions');
-  const tipCount = (tipsSection.match(/<li>/gi) || []).length;
-  if (h2s.includes('Pro Tips') && tipCount < 4)
-    critical.push('Pro Tips must be a list of five to seven specific tips.');
-
-  const faqSection = getSection(content, 'Frequently Asked Questions', 'Conclusion');
-  const faqH3 = (faqSection.match(/<h3>/gi) || []).length;
-  const faqPairs = (faqSection.match(/<h3>[\s\S]*?<\/h3>\s*<p>[\s\S]*?<\/p>/gi) || []).length;
-  if (h2s.includes('Frequently Asked Questions') && (faqH3 !== 3 || faqPairs !== 3)) {
-    critical.push('The FAQ section needs exactly three questions, each an h3 followed by one p answer.');
+  if (h2s.includes(H_ASKS)) {
+    const asks = getSection(content, H_ASKS, H_TRAPS);
+    if (!/<ol>/i.test(asks)) critical.push('"How UPSC Asks This" needs a Mains answer outline as an <ol>.');
+    if (!/<h3>\s*Prelims angle\s*<\/h3>/i.test(asks) || !/<h3>\s*Mains angle\s*<\/h3>/i.test(asks)) {
+      critical.push('"How UPSC Asks This" needs the h3 subsections "Prelims angle" and "Mains angle".');
+    }
+  }
+  if (h2s.includes(H_TRAPS)) {
+    const n = (getSection(content, H_TRAPS, H_REVISE).match(/<li>/gi) || []).length;
+    if (n < 3) critical.push('"Common Confusions and Traps" must be a list of 4 to 6 specific items.');
+  }
+  if (h2s.includes(H_REVISE)) {
+    const n = (getSection(content, H_REVISE, H_FAQ).match(/<li>/gi) || []).length;
+    if (n < 5) critical.push('"Quick Revision Points" must be a list of 6 to 8 one-line facts.');
   }
 
-  const conclusion = getSection(content, 'Conclusion', null);
-  if (h2s.includes('Conclusion') && countWords(conclusion) < 25) {
-    critical.push('The Conclusion is missing or too short.');
+  const faqSection = getSection(content, H_FAQ, null);
+  const faqH3 = (faqSection.match(/<h3>/gi) || []).length;
+  const faqPairs = (faqSection.match(/<h3>[\s\S]*?<\/h3>\s*<p>[\s\S]*?<\/p>/gi) || []).length;
+  if (h2s.includes(H_FAQ) && (faqH3 !== 3 || faqPairs !== 3)) {
+    critical.push('The FAQ section needs exactly three questions, each an h3 followed by one p answer.');
   }
 
   const foundBanned = BANNED_PHRASES.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
@@ -1184,7 +2037,7 @@ function validateArticle(content, finishReason) {
   const personalHits = FIRST_PERSON_PATTERNS.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (personalHits.length) {
     critical.push(
-      `Remove all personal narratives or fabricated experiences (found: "${personalHits.slice(0, 3).join('", "')}"). Use objective third-person writing. Do not use phrases like "I remember" or "my friend".`,
+      `Remove all personal narratives or fabricated experiences (found: "${personalHits.slice(0, 3).join('", "')}"). Use objective third-person writing.`,
     );
   }
 
@@ -1194,8 +2047,24 @@ function validateArticle(content, finishReason) {
   const warnClaims = UNSUPPORTED_CLAIM_WARN.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (warnClaims.length)
     warnings.push(`Avoid vague appeals to unnamed studies or surveys (found: "${warnClaims[0]}").`);
+
+  const generic = GENERIC_FILLER.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
+  if (generic.length)
+    warnings.push(
+      `Remove generic study advice and filler (found: "${generic.slice(0, 3).join('", "')}"). Replace with topic facts.`,
+    );
+
+  // Specificity: a useful note has many years, numbers, article and section references
+  const specifics = (
+    content.match(
+      /\b(?:1[0-9]{3}|20[0-9]{2})\b|\b[Aa]rticles? \d+|\b[Ss]ections? \d+|\b\d+(?:\.\d+)?\s?(?:%|per cent|percent|km|crore|lakh)\b/g,
+    ) || []
+  ).length;
+  if (specifics < 5)
+    warnings.push('Too few concrete facts (years, article or section numbers, figures). Add verified specifics.');
+
   const percentCount = (content.match(/\d\s?%/g) || []).length;
-  if (percentCount > 4) warnings.push('Too many percentage figures. Keep only figures you are certain are accurate.');
+  if (percentCount > 6) warnings.push('Too many percentage figures. Keep only figures you are certain are accurate.');
 
   const paras = [...content.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((m) => stripTags(m[1]).toLowerCase());
   const seenParas = new Set();
@@ -1205,16 +2074,10 @@ function validateArticle(content, finishReason) {
     seenParas.add(p);
   }
   if (dupPara) critical.push('The article repeats a paragraph. Every paragraph must be different.');
-  const sentences = stripTags(content)
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim().toLowerCase())
-    .filter((s) => s.length > 50);
-  if (new Set(sentences).size < sentences.length) warnings.push('Some sentences are repeated. Remove repetition.');
 
   const productMentions = (content.match(/study tracker|upscstudytracker|upsc tracker/gi) || []).length;
-  if (productMentions > 1)
-    critical.push('Do not promote any product. Mention a study tracker at most once, in plain words.');
-  if (/UPSC Study Tracker/.test(content)) warnings.push('Do not use the brand name. Say "a study tracker" if needed.');
+  if (productMentions > 0)
+    critical.push('Do not mention any product or tracker. The page already has a call to action.');
   if (
     /start free now|try (?:it )?(?:free|now)|sign up (?:for|now|today)|download (?:our|the) app|our (?:free )?(?:app|tool|platform)/i.test(
       content,
@@ -1223,18 +2086,8 @@ function validateArticle(content, finishReason) {
     critical.push('Remove promotional language. The page already has a call to action.');
   }
 
-  const motivational = MOTIVATIONAL_PATTERNS.filter((re) => re.test(content)).length;
-  if (motivational >= 3)
-    warnings.push('Too much generic motivational language. Replace it with specific, practical content.');
   const longParas = paras.filter((p) => (p.match(/[.!?](?:\s|$)/g) || []).length > 5).length;
   if (longParas > 2) warnings.push('Several paragraphs are too long. Keep paragraphs to 2 to 4 sentences.');
-  const openers = {};
-  sentences.forEach((s) => {
-    const k = s.split(' ').slice(0, 2).join(' ');
-    openers[k] = (openers[k] || 0) + 1;
-  });
-  if (Object.values(openers).some((n) => n >= 5))
-    warnings.push('Too many sentences start the same way. Vary the sentence openings.');
 
   return { critical, warnings };
 }
@@ -1246,66 +2099,20 @@ ${issues.map((i) => `- ${i}`).join('\n')}
 Write the complete article again from the beginning. Fix every problem, keep the exact required structure, and follow all the rules above. Output only the article body HTML.`;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   GEMINI REQUEST (with Google Search grounding)
-   ═══════════════════════════════════════════════════════════ */
-// ⏳ Wait karne ke liye helper function
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function requestCompletion(messages) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  const prompt = messages.map((m) => m.content).join('\n\n');
-  const MAX_RETRIES = 3;
-
-  for (const model of MODELS) {
-    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-      try {
-        console.log(`🔄 Trying: ${model} (Attempt ${attempt}/${MAX_RETRIES})`);
-
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${apiKey}`,
-            'HTTP-Referer': 'https://upscstudytracker.co.in', // Optional, for OpenRouter rankings
-            'X-Title': 'UPSC Tracker Blog', // Optional
-          },
-          body: JSON.stringify({
-            model: model,
-            messages: [{ role: 'user', content: prompt }],
-            temperature: 0.3,
-            max_tokens: 4000, // 1000-1300 words ke liye
-            // Google Search grounding ke liye koi direct parameter nahi hai
-          }),
-        });
-
-        if (!response.ok) {
-          if (response.status === 429) {
-            console.log(`⏳ Rate limit hit (429). Waiting 60 seconds...`);
-            await sleep(60000); // 1 minute ka solid wait
-            continue;
-          }
-          throw new Error(`API Error: ${response.status}`);
-        }
-
-        const data = await response.json();
-        const text = data.choices[0].message.content;
-
-        if (!text || !text.trim()) {
-          console.log(`❌ Empty response from ${model}`);
-          throw new Error('Empty response');
-        }
-
-        console.log(`✅ Success: ${model}`);
-        return { text, finishReason: 'stop' };
-      } catch (e) {
-        console.log(`❌ Error: ${e.message}`);
-        await sleep(10000); // Network error par 10 second wait
-      }
-    }
+function makeDescription(content, topic) {
+  const m = content.match(/<p>([\s\S]*?)<\/p>/i);
+  let d = m ? stripTags(m[1]) : '';
+  if (d.length > 155) {
+    d =
+      d
+        .slice(0, 155)
+        .replace(/\s+\S*$/, '')
+        .trim() + '...';
   }
-  throw new Error(`All models failed.`);
+  if (!d) d = `${topic.title}: ${gsLabel(topic)} ${topic.area} notes for UPSC aspirants.`;
+  return d;
 }
+
 /* ═══════════════════════════════════════════════════════════
    MAIN
    ═══════════════════════════════════════════════════════════ */
@@ -1313,32 +2120,39 @@ async function main() {
   try {
     if (!API_KEY) throw new Error('OPENROUTER_API_KEY environment variable is not set.');
 
-    const topic = pickTopic();
+    const kind = chooseKind();
+    console.log(`🎯 Mode: ${kind}`);
+
+    let topic = null;
+    if (kind === 'current') {
+      topic = await discoverCurrentTopic();
+      if (!topic) console.log('↩️ Falling back to a static topic.');
+    }
+    if (!topic) topic = pickStaticTopic();
     if (!topic) return;
 
-    const today = new Date();
-    const dateStr = today.toISOString().split('T')[0];
-    const dateSlug = dateStr.replace(/-/g, '');
-    const slug = topicToSlug(topic) + '-' + dateSlug;
-    const fileName = `${slug}.html`;
-    const filePath = path.join('blog', fileName);
+    const dateStr = TODAY;
+    const slug = `${topicToSlug(topic.title)}-${dateStr.replace(/-/g, '')}`;
+    const filePath = path.join('blog', `${slug}.html`);
+    if (fs.existsSync(filePath)) {
+      console.log(`ℹ️ ${filePath} already exists. Nothing to do.`);
+      return;
+    }
 
-    console.log(`📝 Topic: ${topic}`);
+    console.log(`📝 Topic: ${topic.title}  [${gsLabel(topic)} | ${topic.area} | ${topic.kind}]`);
     console.log(`📁 Target: ${filePath}`);
 
-    const readNext = getRecentBlogPosts(slug, 3);
-    console.log(`🔗 Read Next: ${readNext.length} posts found`);
-
+    const readNext = getReadNext(slug, topic.gs, 3);
     const PROMPT = buildPrompt(topic);
 
-    let messages = [{ role: 'user', content: PROMPT }];
+    let prompt = PROMPT;
     let best = null;
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       console.log(`✍️ Generation attempt ${attempt}/${MAX_ATTEMPTS}`);
-      const result = await requestCompletion(messages);
+      const result = await requestCompletion(prompt);
       const candidate = sanitizeContent(result.text);
-      const { critical, warnings } = validateArticle(candidate, result.finishReason);
+      const { critical, warnings } = validateArticle(candidate, result.finishReason, topic.kind);
 
       console.log(`🔎 Quality check: ${critical.length} critical, ${warnings.length} warnings`);
       critical.forEach((c) => console.log(`   ✖ ${c}`));
@@ -1348,11 +2162,10 @@ async function main() {
         !best ||
         critical.length < best.critical.length ||
         (critical.length === best.critical.length && warnings.length < best.warnings.length);
-      if (better) best = { content: candidate, critical, warnings };
+      if (better) best = { content: candidate, critical, warnings, sources: result.sources };
 
       if (critical.length === 0 && (warnings.length === 0 || attempt >= 2)) break;
-
-      messages = [{ role: 'user', content: PROMPT + '\n\n' + buildCorrection(critical.concat(warnings)) }];
+      prompt = PROMPT + '\n\n' + buildCorrection(critical.concat(warnings));
     }
 
     if (!best || best.critical.length > 0) {
@@ -1362,28 +2175,19 @@ async function main() {
         }`,
       );
     }
-    if (best.warnings.length > 0) {
-      console.log('⚠️ Publishing with minor style warnings (see above).');
-    }
+    if (best.warnings.length > 0) console.log('⚠️ Publishing with minor style warnings (see above).');
 
     const content = best.content;
     const readMins = Math.max(3, Math.round(countWords(content) / 200));
     const hero = await fetchHeroImage(topic, slug);
 
-    const descMatch = content.match(/<p[^>]*>([^<]+)<\/p>/i);
-    let description = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
-    if (description.length > 155) {
-      description =
-        description
-          .slice(0, 155)
-          .replace(/\s+\S*$/, '')
-          .trim() + '...';
-    }
-    if (!description) description = `Complete guide on ${topic} for UPSC aspirants.`;
-    description = description.replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/"/g, '&quot;');
+    const descriptionRaw = makeDescription(content, topic);
+    const description = escapeHtml(descriptionRaw);
 
     const finalHtml = buildHtmlTemplate({
-      title: topic,
+      topic,
+      title: topic.title,
+      descriptionRaw,
       description,
       content,
       dateStr,
@@ -1391,16 +2195,23 @@ async function main() {
       readNext,
       readMins,
       hero,
+      sources: best.sources,
     });
 
     if (!fs.existsSync('blog')) fs.mkdirSync('blog');
     fs.writeFileSync(filePath, finalHtml, 'utf8');
     console.log(`✅ Blog post created: ${filePath}`);
-    console.log(`📄 Size: ${(finalHtml.length / 1024).toFixed(1)} KB`);
+    console.log(
+      `📄 Size: ${(finalHtml.length / 1024).toFixed(1)} KB | words: ${countWords(content)} | sources: ${best.sources.length} | image: ${hero ? 'yes' : 'no'}`,
+    );
   } catch (error) {
     console.error('❌ Error:', error.message);
     process.exit(1);
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { validateArticle, buildHtmlTemplate, buildPrompt, sanitizeContent, topicToSlug, extractSources };
