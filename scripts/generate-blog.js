@@ -394,12 +394,33 @@ async function fetchHeroImage(topic, slug) {
     if (!hits.length) return null;
     const p = hits[Math.floor(Math.random() * hits.length)];
 
-    const img = await fetch(p.largeImageURL, { signal: AbortSignal.timeout(30000) });
-    if (!img.ok) {
-      console.log(`⚠️ Image download failed: ${img.status}`);
+    // ✅ FIX 1: Download with redirect handling and binary safety
+    const imgResponse = await fetch(p.largeImageURL, {
+      signal: AbortSignal.timeout(30000),
+      redirect: 'follow', // Ensure redirects are followed
+    });
+
+    // ✅ FIX 2: Validate response status and content-type
+    if (!imgResponse.ok) {
+      console.log(`⚠️ Image download failed: ${imgResponse.status}`);
       return null;
     }
-    const buf = Buffer.from(await img.arrayBuffer());
+    const contentType = imgResponse.headers.get('content-type');
+    if (!contentType || !contentType.startsWith('image/')) {
+      console.log(`⚠️ Downloaded content is not an image: ${contentType}`);
+      return null;
+    }
+
+    // ✅ FIX 3: Use arrayBuffer() for binary data
+    const buf = Buffer.from(await imgResponse.arrayBuffer());
+
+    // Optional: Basic size check to avoid saving tiny error pages
+    if (buf.length < 1024) {
+      // Less than 1KB is likely not a real image
+      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted.`);
+      return null;
+    }
+
     fs.mkdirSync(path.join('images', 'blog'), { recursive: true });
     const fileName = `${slug}.jpg`;
     fs.writeFileSync(path.join('images', 'blog', fileName), buf);
@@ -416,7 +437,6 @@ async function fetchHeroImage(topic, slug) {
     return null;
   }
 }
-
 /* ═══════════════════════════════════════════════════════════
    SHARED NAVBAR + FOOTER (matches existing published posts)
    ═══════════════════════════════════════════════════════════ */
