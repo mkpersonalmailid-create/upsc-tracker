@@ -16,7 +16,7 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Blog Posts (116) -->
+  <!-- Blog Posts (117) -->
   <url>
     <loc>https://upscstudytracker.co.in/blog/buddhist-architecture-stupas-chaityas-and-viharas-20261211.html</loc>
     <lastmod>2026-12-11</lastmod>
@@ -43,6 +43,12 @@
   </url>
   <url>
     <loc>https://upscstudytracker.co.in/blog/exam-day-strategy-for-upsc-prelims-20261211.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://upscstudytracker.co.in/blog/geographical-indications-and-handicrafts-of-india-20261211.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
