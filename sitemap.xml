@@ -16,7 +16,7 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Blog Posts (114) -->
+  <!-- Blog Posts (115) -->
   <url>
     <loc>https://upscstudytracker.co.in/blog/buddhist-architecture-stupas-chaityas-and-viharas-20261211.html</loc>
     <lastmod>2026-12-11</lastmod>
@@ -49,6 +49,12 @@
   </url>
   <url>
     <loc>https://upscstudytracker.co.in/blog/how-to-write-philosophical-and-abstract-essays-20261211.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://upscstudytracker.co.in/blog/non-cooperation-movement-and-the-khilafat-issue-20261211.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
