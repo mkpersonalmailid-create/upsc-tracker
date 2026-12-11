@@ -5,7 +5,6 @@ const path = require('path');
 
 // Purani line: const API_KEY = process.env.GEMINI_API_KEY;
 const API_KEY = process.env.OPENROUTER_API_KEY;
-const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
 
 const MODELS = [
   process.env.GEMINI_MODEL,
@@ -369,6 +368,7 @@ function pickTopic() {
 
 // Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)))
 async function fetchHeroImage(topic, slug) {
+  const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
   if (!UNSPLASH_KEY) {
     console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
     return null;
@@ -681,7 +681,7 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
       : '';
 
   const heroHtml = hero
-    ? `<figure style="margin:0 0 28px"><img src="${hero.url}" alt="${hero.alt}" width="780" height="440" loading="eager" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.75rem;color:var(--text-3);margin-top:6px">Photo by <a href="${hero.creditUrl}" rel="noopener">${hero.credit}</a> on Pixabay</figcaption></figure>`
+    ? `<figure style="margin:0 0 28px"><img src="${hero.url}" alt="${hero.alt}" width="780" height="440" loading="eager" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.75rem;color:var(--text-3);margin-top:6px">Photo by <a href="${hero.creditUrl}" rel="noopener">${hero.credit}</a> on on Unsplash</figcaption></figure>`
     : '';
 
   const schema = buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl });
