@@ -366,11 +366,11 @@ const IMAGE_QUERIES = {
   ],
   GS3: [
     'indian farm fields',
-    'rocket launch space',
     'indian forest wildlife',
     'solar panels',
     'mumbai skyline',
     'laboratory research',
+    'ocean conservation',
   ],
   GS4: [
     'books reading desk',
@@ -381,6 +381,26 @@ const IMAGE_QUERIES = {
   ],
   default: ['study books education'],
 };
+
+// Naya function: Topic ke title se keywords nikal kar image dhundhega
+function getImageQuery(topic) {
+  const title = topic.title.toLowerCase();
+
+  // Specific keyword matching
+  if (title.includes('high seas') || title.includes('marine')) return 'ocean sea marine life';
+  if (title.includes('climate') || title.includes('monsoon')) return 'climate change weather clouds';
+  if (title.includes('space') || title.includes('isro') || title.includes('satellite'))
+    return 'space rocket launch isro';
+  if (title.includes('agriculture') || title.includes('farmer')) return 'indian farmer agriculture field';
+  if (title.includes('economy') || title.includes('market')) return 'stock market economy finance';
+  if (title.includes('parliament') || title.includes('constitution')) return 'indian parliament constitution';
+  if (title.includes('defence') || title.includes('army')) return 'indian army defence';
+  if (title.includes('cyber') || title.includes('digital')) return 'cyber security technology';
+
+  // Agar kuch match nahi hua, toh GS paper ke default queries use karein
+  const queries = IMAGE_QUERIES[topic.gs] || IMAGE_QUERIES.default;
+  return queries[Math.floor(Math.random() * queries.length)];
+}
 
 const rows = [
   /* ───────── GS-I: Geography ───────── */
@@ -1462,7 +1482,7 @@ async function fetchHeroImage(topic, slug) {
 
   try {
     const queries = IMAGE_QUERIES[topic.gs] || IMAGE_QUERIES.default;
-    const query = queries[Math.floor(Math.random() * queries.length)];
+    const query = encodeURIComponent(getImageQuery(topic));
     console.log(`🖼️ Unsplash query: "${query}"`);
 
     const r = await fetch(
