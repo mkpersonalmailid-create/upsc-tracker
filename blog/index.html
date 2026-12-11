@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <!-- Ye line add karein -->
     <title>UPSC Preparation Blog — Study Strategies & Tips | UPSC Tracker</title>
     <meta
       name="description"
@@ -229,48 +227,6 @@
       .hero-stat strong {
         color: var(--text);
         font-weight: 800;
-      }
-
-      /* SEARCH BOX CSS */
-      .blog-search-wrap {
-        max-width: 560px;
-        margin: 24px auto 0;
-        position: relative;
-      }
-      .blog-search-input {
-        width: 100%;
-        padding: 14px 20px 14px 46px;
-        border-radius: 14px;
-        border: 1px solid var(--border-2, rgba(255, 255, 255, 0.14));
-        background: var(--card, rgba(20, 16, 36, 0.85));
-        color: var(--text, #fff);
-        font-size: 0.95rem;
-        outline: none;
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      .blog-search-input:focus {
-        border-color: #a855f7;
-        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-      }
-      .blog-search-icon {
-        position: absolute;
-        left: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        opacity: 0.65;
-        pointer-events: none;
-        font-size: 1rem;
-      }
-      html[data-theme='light'] .blog-search-input {
-        background: #ffffff;
-        border-color: rgba(15, 23, 42, 0.16);
-        color: #0f172a;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      }
-      html[data-theme='light'] .blog-search-input::placeholder {
-        color: #64748b;
       }
 
       .posts-section {
@@ -594,23 +550,49 @@
           text-align: center;
         }
       }
+      .blog-search-wrap {
+        max-width: 560px;
+        margin: 24px auto 0;
+        position: relative;
+      }
+      .blog-search-input {
+        width: 100%;
+        padding: 14px 20px 14px 46px;
+        border-radius: 14px;
+        border: 1px solid var(--border-2, rgba(255, 255, 255, 0.14));
+        background: var(--card, rgba(20, 16, 36, 0.85));
+        color: var(--text, #fff);
+        font-size: 0.95rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .blog-search-input:focus {
+        border-color: #a855f7;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+      }
+      .blog-search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.65;
+        pointer-events: none;
+        font-size: 1rem;
+      }
+      html[data-theme='light'] .blog-search-input {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.16);
+        color: #0f172a;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      html[data-theme='light'] .blog-search-input::placeholder {
+        color: #64748b;
+      }
     </style>
     <link rel="stylesheet" href="/CSS/website-theme.css" />
     <style>
-      .container {
-        max-width: 1180px !important;
-        width: 100% !important;
-        padding: 0 24px !important;
-      }
-      @media (max-width: 640px) {
-        .container {
-          padding: 0 16px !important;
-        }
-      }
-      .theme-toggle {
-        margin-left: 20px !important;
-        margin-right: 26px !important;
-      }
       .theme-toggle::before {
         content: 'Dark Theme' !important;
         color: var(--text-2, #a99bc7);
@@ -619,15 +601,55 @@
         content: 'Light Theme' !important;
         color: #475569;
       }
+      @keyframes ctaGradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      @keyframes ctaPulseGlow {
+        0%,
+        100% {
+          box-shadow:
+            0 4px 18px rgba(168, 85, 247, 0.45),
+            0 0 0 0 rgba(236, 72, 153, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 6px 26px rgba(236, 72, 153, 0.6),
+            0 0 0 6px rgba(236, 72, 153, 0);
+        }
+      }
+      .nav-cta {
+        padding: 11px 22px !important;
+        font-size: 0.92rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        border-radius: 12px !important;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316, #8b5cf6) !important;
+        background-size: 240% 240% !important;
+        animation:
+          ctaGradientShift 4s ease infinite,
+          ctaPulseGlow 2.6s ease-in-out infinite !important;
+        transition:
+          transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+          filter 0.2s ease !important;
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px) scale(1.04) !important;
+        filter: brightness(1.08);
+        color: #ffffff !important;
+      }
       html[data-theme='light'] {
         --text: #0f172a;
         --text-2: #334155;
         --text-3: #475569;
-        --bg: #f8fafc;
-        --bg-2: #f1f5f9;
-        --card: #ffffff;
-        --card-2: #f1f5f9;
-        --border: rgba(15, 23, 42, 0.08);
       }
       html[data-theme='light'] .nav-logo,
       html[data-theme='light'] .nav-links a:not(.nav-cta),
@@ -637,50 +659,72 @@
       html[data-theme='light'] h3,
       html[data-theme='light'] h4,
       html[data-theme='light'] strong,
-      html[data-theme='light'] b {
+      html[data-theme='light'] b,
+      html[data-theme='light'] .post-title,
+      html[data-theme='light'] .posts-title,
+      html[data-theme='light'] .blog-card h2,
+      html[data-theme='light'] .blog-card h3 {
         color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      html[data-theme='light'] h2 .grad {
+        background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
       }
       html[data-theme='light'] p,
       html[data-theme='light'] li,
+      html[data-theme='light'] .post-excerpt,
+      html[data-theme='light'] .post-meta,
+      html[data-theme='light'] .post-date,
+      html[data-theme='light'] .posts-count,
+      html[data-theme='light'] .hero-stat,
+      html[data-theme='light'] .blog-card p,
       html[data-theme='light'] .footer-brand p,
       html[data-theme='light'] .footer-col a,
       html[data-theme='light'] .footer-bottom {
         color: #334155 !important;
       }
-
-      html[data-theme='light'] h1,
-      html[data-theme='light'] .article-title {
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
+      .blog-search-wrap {
+        max-width: 560px;
+        margin: 24px auto 0;
+        position: relative;
       }
-      .cta-box {
-        border-radius: 20px !important;
-        padding: 32px 28px !important;
-        border: 1px solid rgba(168, 85, 247, 0.28) !important;
-        box-shadow: 0 16px 40px rgba(139, 92, 246, 0.14) !important;
-        backdrop-filter: blur(14px);
-      }
-      .cta-box a,
-      .cta-box .cta-btn,
-      html[data-theme='light'] .cta-box a {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-        background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
-        padding: 12px 26px !important;
-        border-radius: 12px !important;
-        font-weight: 700 !important;
-        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35) !important;
-        display: inline-flex !important;
-        align-items: center;
-        gap: 8px;
+      .blog-search-input {
+        width: 100%;
+        padding: 14px 20px 14px 46px;
+        border-radius: 14px;
+        border: 1px solid var(--border-2, rgba(255, 255, 255, 0.14));
+        background: var(--card, rgba(20, 16, 36, 0.85));
+        color: var(--text, #fff);
+        font-size: 0.95rem;
+        outline: none;
         transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease;
+          border-color 0.2s,
+          box-shadow 0.2s;
       }
-      .cta-box a:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45) !important;
-        text-decoration: none !important;
+      .blog-search-input:focus {
+        border-color: #a855f7;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+      }
+      .blog-search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.65;
+        pointer-events: none;
+        font-size: 1rem;
+      }
+      html[data-theme='light'] .blog-search-input {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.16);
+        color: #0f172a;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      html[data-theme='light'] .blog-search-input::placeholder {
+        color: #64748b;
       }
     </style>
 
@@ -840,32 +884,15 @@
     </style>
 
     <style id="mobile-v2-polish">
-      .nav-links {
-        flex: 1 !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 4px !important;
-      }
-      .nav-links > a:first-child {
-        margin-left: auto !important;
-      }
-      .nav-links .theme-toggle {
-        margin-left: auto !important;
-        margin-right: 26px !important;
-      }
       .nav-links .nav-dropdown-menu a,
       .nav-links .nav-dropdown-menu a:first-child {
         margin-left: 0 !important;
         display: block !important;
         text-align: left !important;
       }
-      .read-next,
-      .cta-box {
-        max-width: 1132px !important;
-        width: calc(100% - 32px) !important;
+      .nav-links .theme-toggle {
         margin-left: auto !important;
-        margin-right: auto !important;
-        border-radius: 20px !important;
+        margin-right: 26px !important;
       }
 
       html,
@@ -1098,12 +1125,10 @@
         week.
       </p>
       <div class="hero-stats">
-        <div class="hero-stat"><strong>116</strong> Articles</div>
+        <div class="hero-stat"><strong>99</strong> Articles</div>
         <div class="hero-stat">Updated <strong>Daily</strong></div>
         <div class="hero-stat">100% <strong>Free</strong></div>
       </div>
-
-      <!-- SEARCH BOX HTML ADDED HERE -->
       <div class="blog-search-wrap">
         <span class="blog-search-icon">🔍</span>
         <input
@@ -1114,394 +1139,22 @@
           aria-label="Search blog articles"
         />
       </div>
-      <!-- END SEARCH BOX -->
     </section>
 
     <section class="posts-section">
       <div class="posts-wrap">
         <div class="posts-head">
           <h2 class="posts-title">Latest Articles</h2>
-          <span class="posts-count">116 posts</span>
+          <span class="posts-count">99 posts</span>
         </div>
         <div class="posts-grid">
-          <a href="/blog/buddhist-architecture-stupas-chaityas-and-viharas-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Buddhist Architecture: Stupas, Chaityas and Viharas</h3>
-            <p class="post-excerpt">Buddhist architecture is a significant part of Indian art and culture, often appearing in the UPSC Civil Services Examination. It reflects the spiritual...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/cabinet-mission-plan-and-the-partition-of-india-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Cabinet Mission Plan and the Partition of India</h3>
-            <p class="post-excerpt">The Cabinet Mission Plan of 1946 was a pivotal moment in India’s journey towards independence. Proposed by a delegation of British Cabinet ministers, it...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/capital-market-and-the-role-of-sebi-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Capital Market and the Role of SEBI</h3>
-            <p class="post-excerpt">The capital market is a vital part of India&#39;s financial system, enabling businesses to raise long-term funds and investors to grow wealth. For UPSC...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/enso-and-the-indian-ocean-dipole-and-their-effect-on-the-monsoon-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">ENSO and the Indian Ocean Dipole and Their Effect on the Monsoon</h3>
-            <p class="post-excerpt">The Indian monsoon is not just a weather pattern but a lifeline for agriculture, water resources, and the economy. Two climate phenomena, ENSO (El...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/exam-day-strategy-for-upsc-prelims-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Exam Day Strategy for UPSC Prelims</h3>
-            <p class="post-excerpt">The UPSC Prelims exam is a test of both knowledge and temperament. Many well-prepared aspirants underperform because they fail to manage the exam day...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/how-to-prepare-for-the-upsc-interview-and-personality-test-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">How to Prepare for the UPSC Interview and Personality Test</h3>
-            <p class="post-excerpt">The UPSC interview, formally known as the Personality Test, is the final stage of the Civil Services Examination. It carries 275 marks and aims to assess...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/how-to-write-philosophical-and-abstract-essays-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">How to Write Philosophical and Abstract Essays</h3>
-            <p class="post-excerpt">Philosophical and abstract essays in the UPSC Mains exam test your ability to think critically, structure arguments, and express complex ideas clearly....</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/non-cooperation-movement-and-the-khilafat-issue-20261211.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Non Cooperation Movement and the Khilafat Issue</h3>
-            <p class="post-excerpt">The Non-Cooperation Movement (1920-22) and the Khilafat issue mark a turning point in India&#39;s freedom struggle. This period saw Gandhi&#39;s first mass...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 11 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/good-governance-and-citizen-charters-20261210.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Good Governance and Citizen Charters</h3>
-            <p class="post-excerpt">Good governance and citizen charters are instruments that aim to make public administration more accountable, transparent and responsive. They feature in...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 10 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/hindustani-and-carnatic-music-for-upsc-20261209.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Hindustani and Carnatic Music for UPSC</h3>
-            <p class="post-excerpt">Hindustani and Carnatic music are the two major classical traditions of India. Both have deep historical roots, distinct styles, and a rich repertoire of...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 9 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/linking-the-static-syllabus-with-current-affairs-20261208.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Linking the Static Syllabus with Current Affairs</h3>
-            <p class="post-excerpt">Linking the static syllabus with current affairs means connecting the concepts that appear in the UPSC syllabus with the news that comes out every day....</p>
-            <div class="post-footer">
-              <span class="post-date">📅 8 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/mughal-administration-mansabdari-and-land-revenue-20261207.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Mughal Administration: Mansabdari and Land Revenue</h3>
-            <p class="post-excerpt">The Mughal administration, especially the mansabdari system and land‑revenue mechanisms, forms a core part of the Indian History syllabus for both...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 7 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/attitude-aptitude-and-emotional-intelligence-20261206.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Attitude, Aptitude and Emotional Intelligence</h3>
-            <p class="post-excerpt">Attitude, aptitude and emotional intelligence are soft‑skill concepts that appear in the UPSC syllabus under Ethics, Integrity and Aptitude (GS‑IV). They...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 6 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/how-to-self-evaluate-your-mains-answers-20261206.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">How to Self Evaluate Your Mains Answers</h3>
-            <p class="post-excerpt">Self‑evaluation of mains answers is the bridge between practising writing and actually scoring marks. It belongs to the General Studies and Essay papers...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 6 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/how-to-write-conclusions-in-upsc-mains-answers-20261206.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">How to Write Conclusions in UPSC Mains Answers</h3>
-            <p class="post-excerpt">Writing a crisp, balanced conclusion is a skill that often separates a good answer from a great one in the UPSC Mains. The conclusion is the final...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 6 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/using-pib-and-government-websites-for-current-affairs-20261206.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Using PIB and Government Websites for Current Affairs</h3>
-            <p class="post-excerpt">Public Information Bulletin (PIB) and government portals are the primary repositories of official announcements, policy updates and statistical releases....</p>
-            <div class="post-footer">
-              <span class="post-date">📅 6 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
-          <a href="/blog/welfare-schemes-for-vulnerable-sections-20261206.html" class="post-card">
-            <span class="post-tag">📖 UPSC</span>
-            <h3 class="post-title">Welfare Schemes for Vulnerable Sections</h3>
-            <p class="post-excerpt">Welfare schemes for vulnerable sections form a substantial part of the Indian polity and development agenda. Questions on their design, implementation,...</p>
-            <div class="post-footer">
-              <span class="post-date">📅 6 Dec 2026</span>
-              <span class="post-read"
-                >Read
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
-            </div>
-          </a>
           <a href="/blog/intangible-cultural-heritage-of-india-20261205.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Intangible Cultural Heritage of India</h3>
-            <p class="post-excerpt">Intangible Cultural Heritage (ICH) of India refers to living expressions, traditions and knowledge that communities recognise as part of their cultural...</p>
+            <p class="post-excerpt">
+              Intangible Cultural Heritage (ICH) of India refers to living expressions, traditions and knowledge that
+              communities recognise as part of their cultural...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 5 Dec 2026</span>
               <span class="post-read"
@@ -1523,7 +1176,10 @@
           <a href="/blog/centre-state-relations-in-india-20261204.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Centre State Relations in India</h3>
-            <p class="post-excerpt">Centre‑State relations form the constitutional backbone of Indian federalism. The topic appears in GS‑II (Polity) and GS‑III (Governance) and is a...</p>
+            <p class="post-excerpt">
+              Centre‑State relations form the constitutional backbone of Indian federalism. The topic appears in GS‑II
+              (Polity) and GS‑III (Governance) and is a...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 4 Dec 2026</span>
               <span class="post-read"
@@ -1545,7 +1201,10 @@
           <a href="/blog/handling-anxiety-before-upsc-prelims-20261203.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Handling Anxiety Before UPSC Prelims</h3>
-            <p class="post-excerpt">Examination anxiety is a common feeling among UPSC candidates, especially before the Preliminary stage. The pressure of a single‑paper test that decides...</p>
+            <p class="post-excerpt">
+              Examination anxiety is a common feeling among UPSC candidates, especially before the Preliminary stage.
+              The pressure of a single‑paper test that decides...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 3 Dec 2026</span>
               <span class="post-read"
@@ -1567,7 +1226,10 @@
           <a href="/blog/women-empowerment-and-gender-issues-in-india-20261202.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Women Empowerment and Gender Issues in India</h3>
-            <p class="post-excerpt">Women empowerment and gender issues occupy a prominent place in the UPSC syllabus, cutting across Polity, History, Economy, Social Justice and Ethics. The...</p>
+            <p class="post-excerpt">
+              Women empowerment and gender issues occupy a prominent place in the UPSC syllabus, cutting across Polity,
+              History, Economy, Social Justice and Ethics. The...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 2 Dec 2026</span>
               <span class="post-read"
@@ -1589,7 +1251,10 @@
           <a href="/blog/understanding-the-upsc-civil-services-exam-pattern-and-stages-20261130.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Understanding the UPSC Civil Services Exam Pattern and Stages</h3>
-            <p class="post-excerpt">The UPSC Civil Services Examination is divided into three distinct stages: the Preliminary examination, the Main examination, and the Personality Test...</p>
+            <p class="post-excerpt">
+              The UPSC Civil Services Examination is divided into three distinct stages: the Preliminary examination,
+              the Main examination, and the Personality Test...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 30 Nov 2026</span>
               <span class="post-read"
@@ -1611,7 +1276,10 @@
           <a href="/blog/intellectual-property-rights-in-india-20261129.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Intellectual Property Rights in India</h3>
-            <p class="post-excerpt">Intellectual Property Rights (IPR) in India cover patents, trademarks, copyrights, designs, geographical indications and trade secrets. The subject sits...</p>
+            <p class="post-excerpt">
+              Intellectual Property Rights (IPR) in India cover patents, trademarks, copyrights, designs, geographical
+              indications and trade secrets. The subject sits...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 29 Nov 2026</span>
               <span class="post-read"
@@ -1633,7 +1301,10 @@
           <a href="/blog/industrial-regions-and-location-factors-in-india-20261128.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Industrial Regions and Location Factors in India</h3>
-            <p class="post-excerpt">Industrial regions and the factors that determine their location form a core part of the Economy syllabus in GS‑II. Understanding the spatial pattern of...</p>
+            <p class="post-excerpt">
+              Industrial regions and the factors that determine their location form a core part of the Economy syllabus
+              in GS‑II. Understanding the spatial pattern of...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 28 Nov 2026</span>
               <span class="post-read"
@@ -1655,7 +1326,10 @@
           <a href="/blog/climatic-regions-of-the-world-20261127.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Climatic Regions of the World</h3>
-            <p class="post-excerpt">Climatic regions of the world describe the spatial distribution of temperature, precipitation and seasonal patterns. The topic appears in GS‑I Geography...</p>
+            <p class="post-excerpt">
+              Climatic regions of the world describe the spatial distribution of temperature, precipitation and seasonal
+              patterns. The topic appears in GS‑I Geography...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 27 Nov 2026</span>
               <span class="post-read"
@@ -1677,7 +1351,10 @@
           <a href="/blog/wetlands-and-ramsar-sites-in-india-20261127.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Wetlands and Ramsar Sites in India</h3>
-            <p class="post-excerpt">Wetlands are water‑logged ecosystems that support a wide range of flora, fauna and human livelihoods. In India, several of these wetlands are recognised...</p>
+            <p class="post-excerpt">
+              Wetlands are water‑logged ecosystems that support a wide range of flora, fauna and human livelihoods. In
+              India, several of these wetlands are recognised...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 27 Nov 2026</span>
               <span class="post-read"
@@ -1699,7 +1376,9 @@
           <a href="/blog/advanced-guide-to-balancing-job-and-upsc-preparation-20261126.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to Balancing Job and UPSC Preparation</h3>
-            <p class="post-excerpt">Hey buddy, if you’re juggling a 9‑to‑5 job and the UPSC dream, you know the pressure is real....</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re juggling a 9‑to‑5 job and the UPSC dream, you know the pressure is real....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 26 Nov 2026</span>
               <span class="post-read"
@@ -1718,10 +1397,16 @@
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-environment-and-ecology-preparation-for-upsc-20261126.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-environment-and-ecology-preparation-for-upsc-20261126.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in Environment and Ecology Preparation for UPSC</h3>
-            <p class="post-excerpt">Environment and Ecology is one of those papers that can boost a UPSC score if tackled right, but it also trips up many candidates. The syllabus is huge, th...</p>
+            <p class="post-excerpt">
+              Environment and Ecology is one of those papers that can boost a UPSC score if tackled right, but it also
+              trips up many candidates. The syllabus is huge, th...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 26 Nov 2026</span>
               <span class="post-read"
@@ -1740,10 +1425,16 @@
               </span>
             </div>
           </a>
-          <a href="/blog/effective-time-management-for-upsc-preparation-a-2026-perspective-20261125.html" class="post-card">
+          <a
+            href="/blog/effective-time-management-for-upsc-preparation-a-2026-perspective-20261125.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Effective Time Management for UPSC Preparation - A 2026 Perspective</h3>
-            <p class="post-excerpt">Hey buddy, if you’re scrolling through endless Instagram reels while the UPSC deadline looms, you’re not alone....</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re scrolling through endless Instagram reels while the UPSC deadline looms, you’re not
+              alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 25 Nov 2026</span>
               <span class="post-read"
@@ -1762,10 +1453,15 @@
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-early-morning-study-routine-for-upsc-cse-20261124.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-early-morning-study-routine-for-upsc-cse-20261124.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in Early Morning Study Routine for UPSC CSE</h3>
-            <p class="post-excerpt">Morning is when most aspirants promise themselves a fresh start, a clean slate for UPSC preparation....</p>
+            <p class="post-excerpt">
+              Morning is when most aspirants promise themselves a fresh start, a clean slate for UPSC preparation....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 24 Nov 2026</span>
               <span class="post-read"
@@ -1787,7 +1483,9 @@
           <a href="/blog/advanced-guide-to-best-books-for-upsc-prelims-2026-20261123.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to Best Books for UPSC Prelims 2026</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are gearing up for UPSC Prelims 2026, you know the pressure is real....</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are gearing up for UPSC Prelims 2026, you know the pressure is real....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 23 Nov 2026</span>
               <span class="post-read"
@@ -1806,10 +1504,16 @@
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-role-of-current-affairs-in-upsc-cse-20261122.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-role-of-current-affairs-in-upsc-cse-20261122.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in Role of Current Affairs in UPSC CSE</h3>
-            <p class="post-excerpt">Hey friend, if you’re scrolling through the endless stream of news and wondering why your UPSC scores still feel flat, you’re not alone. Current affairs ca...</p>
+            <p class="post-excerpt">
+              Hey friend, if you’re scrolling through the endless stream of news and wondering why your UPSC scores
+              still feel flat, you’re not alone. Current affairs ca...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 22 Nov 2026</span>
               <span class="post-read"
@@ -1828,10 +1532,16 @@
               </span>
             </div>
           </a>
-          <a href="/blog/how-to-master-how-to-prepare-sociology-optional-for-upsc-quickly-20261121.html" class="post-card">
+          <a
+            href="/blog/how-to-master-how-to-prepare-sociology-optional-for-upsc-quickly-20261121.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Master How to Prepare Sociology Optional for UPSC Quickly</h3>
-            <p class="post-excerpt">Hey friend, if you are staring at Sociology Optional and wondering how to cover it fast, this is for you. I’ve been there, burnt out, and still managed to...</p>
+            <p class="post-excerpt">
+              Hey friend, if you are staring at Sociology Optional and wondering how to cover it fast, this is for you.
+              I’ve been there, burnt out, and still managed to...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 21 Nov 2026</span>
               <span class="post-read"
@@ -1853,8 +1563,10 @@
           <a href="/blog/how-to-master-essay-writing-strategy-for-upsc-quickly-20261120.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Master Essay Writing Strategy for UPSC Quickly</h3>
-            <p class="post-excerpt">Hey buddy, if you are sweating over the essay paper in UPSC, you are not alone.  
-I’ve been there, stuck in a loop of endless reading and still feeling los...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you are sweating over the essay paper in UPSC, you are not alone. I’ve been there, stuck in
+              a loop of endless reading and still feeling los...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 20 Nov 2026</span>
               <span class="post-read"
@@ -1873,10 +1585,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/advanced-guide-to-how-to-avoid-burnout-during-long-upsc-preparation-20261119.html" class="post-card">
+          <a
+            href="/blog/advanced-guide-to-how-to-avoid-burnout-during-long-upsc-preparation-20261119.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to How to Avoid Burnout During Long UPSC Preparation</h3>
-            <p class="post-excerpt">Hey buddy, if you’re scrolling through endless NCERT PDFs and feeling that weight on your chest, you’re not alone. The UPSC journey is a marathon, not a sp...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re scrolling through endless NCERT PDFs and feeling that weight on your chest, you’re
+              not alone. The UPSC journey is a marathon, not a sp...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 19 Nov 2026</span>
               <span class="post-read"
@@ -1895,10 +1613,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-how-to-analyze-upsc-previous-year-questions-20261118.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-how-to-analyze-upsc-previous-year-questions-20261118.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in How to Analyze UPSC Previous Year Questions</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are scrolling through hundreds of UPSC previous year questions (PYQs) and still feel lost, you are not alone. The habit of crac...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are scrolling through hundreds of UPSC previous year questions (PYQs) and
+              still feel lost, you are not alone. The habit of crac...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 18 Nov 2026</span>
               <span class="post-read"
@@ -1920,7 +1644,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-master-mental-health-tips-for-upsc-aspirants-quickly-20261117.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Master Mental Health Tips for UPSC Aspirants Quickly</h3>
-            <p class="post-excerpt">Hey buddy, if you’re reading this, you’ve probably felt the heat of the UPSC marathon and the mental fog that follows. Let me tell you, you’re not alone. T...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re reading this, you’ve probably felt the heat of the UPSC marathon and the mental fog
+              that follows. Let me tell you, you’re not alone. T...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 17 Nov 2026</span>
               <span class="post-read"
@@ -1939,10 +1666,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/ultimate-checklist-for-common-patterns-in-upsc-prelims-questions-20261116.html" class="post-card">
+          <a
+            href="/blog/ultimate-checklist-for-common-patterns-in-upsc-prelims-questions-20261116.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ultimate Checklist for Common Patterns in UPSC Prelims Questions</h3>
-            <p class="post-excerpt">Hey buddy, if you are staring at the UPSC Prelims paper and wondering why the same type of questions keep popping up, you are not alone. This article is a...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you are staring at the UPSC Prelims paper and wondering why the same type of questions keep
+              popping up, you are not alone. This article is a...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 16 Nov 2026</span>
               <span class="post-read"
@@ -1964,7 +1697,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/5-secret-tips-for-how-to-use-upsc-pyqs-for-revision-20261115.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for How to Use UPSC PYQs for Revision</h3>
-            <p class="post-excerpt">Hey buddy, if you’re staring at a mountain of PYQs and wondering how to squeeze them into a tight revision schedule, you’re not alone....</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re staring at a mountain of PYQs and wondering how to squeeze them into a tight revision
+              schedule, you’re not alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 15 Nov 2026</span>
               <span class="post-read"
@@ -1983,10 +1719,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/ultimate-checklist-for-role-of-examples-in-upsc-answer-writing-20261114.html" class="post-card">
+          <a
+            href="/blog/ultimate-checklist-for-role-of-examples-in-upsc-answer-writing-20261114.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ultimate Checklist for Role of Examples in UPSC Answer Writing</h3>
-            <p class="post-excerpt">Hey fellow aspirant, ever felt that your answer looked fine on paper but the examiner kept asking for something more? That “something” is often a well‑pick...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, ever felt that your answer looked fine on paper but the examiner kept asking for
+              something more? That “something” is often a well‑pick...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 14 Nov 2026</span>
               <span class="post-read"
@@ -2008,7 +1750,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/5-secret-tips-for-essay-writing-strategy-for-upsc-20261113.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for Essay Writing Strategy for UPSC</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are staring at the UPSC essay paper and feel your mind going blank, you are not alone. I have been there, sleepless nights, cof...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are staring at the UPSC essay paper and feel your mind going blank, you are
+              not alone. I have been there, sleepless nights, cof...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 13 Nov 2026</span>
               <span class="post-read"
@@ -2027,10 +1772,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/5-secret-tips-for-environment-and-ecology-preparation-for-upsc-20261112.html" class="post-card">
+          <a
+            href="/blog/5-secret-tips-for-environment-and-ecology-preparation-for-upsc-20261112.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for Environment and Ecology Preparation for UPSC</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you’re staring at the Environment and Ecology (E&amp;E) part of the UPSC syllabus and feeling lost, you’re not alone....</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you’re staring at the Environment and Ecology (E&amp;E) part of the UPSC syllabus
+              and feeling lost, you’re not alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Nov 2026</span>
               <span class="post-read"
@@ -2052,7 +1803,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/5-secret-tips-for-common-patterns-in-upsc-prelims-questions-20261111.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for Common Patterns in UPSC Prelims Questions</h3>
-            <p class="post-excerpt">Hey buddy, if you’re staring at the UPSC Prelims syllabus and feeling the heat, you’re not alone. The exam has a habit of throwing the same type of questio...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re staring at the UPSC Prelims syllabus and feeling the heat, you’re not alone. The exam
+              has a habit of throwing the same type of questio...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Nov 2026</span>
               <span class="post-read"
@@ -2074,7 +1828,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/5-secret-tips-for-full-length-test-strategy-for-upsc-20261110.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for Full-Length Test Strategy for UPSC</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are staring at a stack of mock papers and wondering how to turn them into real scores, you are not alone....</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are staring at a stack of mock papers and wondering how to turn them into real
+              scores, you are not alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 10 Nov 2026</span>
               <span class="post-read"
@@ -2096,7 +1853,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/advanced-guide-to-how-to-handle-family-expectations-in-upsc-20261109.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to How to Handle Family Expectations in UPSC</h3>
-            <p class="post-excerpt">Family expectations feel like a silent drumbeat that never stops, especially when you are knee‑deep in UPSC preparation....</p>
+            <p class="post-excerpt">
+              Family expectations feel like a silent drumbeat that never stops, especially when you are knee‑deep in
+              UPSC preparation....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 9 Nov 2026</span>
               <span class="post-read"
@@ -2115,10 +1875,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/upsc-mains-answer-writing-tips-for-beginners-a-2026-perspective-20261108.html" class="post-card">
+          <a
+            href="/blog/upsc-mains-answer-writing-tips-for-beginners-a-2026-perspective-20261108.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">UPSC Mains Answer Writing Tips for Beginners - A 2026 Perspective</h3>
-            <p class="post-excerpt">Hey fellow aspirant, welcome to a no‑fluff guide on UPSC Mains answer writing. You’ve probably felt the pressure of limited time, endless syllabus and the...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, welcome to a no‑fluff guide on UPSC Mains answer writing. You’ve probably felt the
+              pressure of limited time, endless syllabus and the...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 8 Nov 2026</span>
               <span class="post-read"
@@ -2137,10 +1903,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/ultimate-checklist-for-role-of-examples-in-upsc-answer-writing-20261107.html" class="post-card">
+          <a
+            href="/blog/ultimate-checklist-for-role-of-examples-in-upsc-answer-writing-20261107.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ultimate Checklist for Role of Examples in UPSC Answer Writing</h3>
-            <p class="post-excerpt">Hey buddy, if you’ve ever stared at a UPSC answer sheet and felt that something is missing, you’re not alone....</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’ve ever stared at a UPSC answer sheet and felt that something is missing, you’re not
+              alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 7 Nov 2026</span>
               <span class="post-read"
@@ -2159,10 +1931,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-best-books-for-upsc-mains-gs-papers-20261106.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-best-books-for-upsc-mains-gs-papers-20261106.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in Best Books for UPSC Mains GS Papers</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are scrolling through endless book lists for UPSC Mains GS, you are not alone. The right book can boost your confidence, the wr...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are scrolling through endless book lists for UPSC Mains GS, you are not alone.
+              The right book can boost your confidence, the wr...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 6 Nov 2026</span>
               <span class="post-read"
@@ -2181,10 +1959,16 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/ultimate-checklist-for-how-to-handle-family-expectations-in-upsc-20261105.html" class="post-card">
+          <a
+            href="/blog/ultimate-checklist-for-how-to-handle-family-expectations-in-upsc-20261105.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ultimate Checklist for How to Handle Family Expectations in UPSC</h3>
-            <p class="post-excerpt">Family expectations can feel like a heavy backpack while you are already juggling books, notes, and endless revisions....</p>
+            <p class="post-excerpt">
+              Family expectations can feel like a heavy backpack while you are already juggling books, notes, and
+              endless revisions....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 5 Nov 2026</span>
               <span class="post-read"
@@ -2206,7 +1990,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/advanced-guide-to-how-to-stay-motivated-during-upsc-journey-20261104.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to How to Stay Motivated During UPSC Journey</h3>
-            <p class="post-excerpt">Hey buddy, if you’re scrolling through endless motivational quotes and still feel stuck, you’re not alone. The UPSC journey is a marathon, not a sprint, an...</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re scrolling through endless motivational quotes and still feel stuck, you’re not alone.
+              The UPSC journey is a marathon, not a sprint, an...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 4 Nov 2026</span>
               <span class="post-read"
@@ -2228,7 +2015,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/5-secret-tips-for-free-online-resources-for-upsc-aspirants-20261103.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">5 Secret Tips for Free Online Resources for UPSC Aspirants</h3>
-            <p class="post-excerpt">Hey buddy, if you’re scrolling through endless lists of paid courses and wondering where the free gold lies, you’re not alone....</p>
+            <p class="post-excerpt">
+              Hey buddy, if you’re scrolling through endless lists of paid courses and wondering where the free gold
+              lies, you’re not alone....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 3 Nov 2026</span>
               <span class="post-read"
@@ -2250,7 +2040,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/advanced-guide-to-best-books-for-upsc-mains-gs-papers-20261103.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Advanced Guide to Best Books for UPSC Mains GS Papers</h3>
-            <p class="post-excerpt">Hey fellow aspirant, if you are staring at the massive UPSC mains syllabus and wondering which books will actually help you write answers, you are not alon...</p>
+            <p class="post-excerpt">
+              Hey fellow aspirant, if you are staring at the massive UPSC mains syllabus and wondering which books will
+              actually help you write answers, you are not alon...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 3 Nov 2026</span>
               <span class="post-read"
@@ -2269,7 +2062,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
               </span>
             </div>
           </a>
-          <a href="/blog/common-mistakes-to-avoid-in-environment-and-ecology-preparation-for-upsc-20261103.html" class="post-card">
+          <a
+            href="/blog/common-mistakes-to-avoid-in-environment-and-ecology-preparation-for-upsc-20261103.html"
+            class="post-card"
+          >
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes to Avoid in Environment and Ecology Preparation for UPSC</h3>
             <p class="post-excerpt">Environment and Ecology feels like a moving target for most aspirants....</p>
@@ -2316,7 +2112,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/ultimate-checklist-for-current-affairs-revision-techniques-20261103.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ultimate Checklist for Current Affairs Revision Techniques</h3>
-            <p class="post-excerpt">Current affairs are the heartbeat of the UPSC prelims and mains. If you keep missing that beat, your answer sheets feel flat. This article walks you throug...</p>
+            <p class="post-excerpt">
+              Current affairs are the heartbeat of the UPSC prelims and mains. If you keep missing that beat, your
+              answer sheets feel flat. This article walks you throug...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 3 Nov 2026</span>
               <span class="post-read"
@@ -2338,7 +2137,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/weekend-study-strategy-for-working-aspirants-20261102.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Weekend Study Strategy for Working Aspirants</h3>
-            <p class="post-excerpt">Before you dive into any content, you need a roadmap. A well‑structured weekend blueprint does three things: it aligns study tasks with your weekly goals,...</p>
+            <p class="post-excerpt">
+              Before you dive into any content, you need a roadmap. A well‑structured weekend blueprint does three
+              things: it aligns study tasks with your weekly goals,...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 2 Nov 2026</span>
               <span class="post-read"
@@ -2360,7 +2162,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/common-mistakes-in-upsc-mains-answer-writing-20261101.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Common Mistakes in UPSC Mains Answer Writing</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Mains is not just about mastering the syllabus; it is equally about mastering the art of answer writing. Many aspirants sp...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Mains is not just about mastering the syllabus; it is equally about
+              mastering the art of answer writing. Many aspirants sp...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 1 Nov 2026</span>
               <span class="post-read"
@@ -2382,7 +2187,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/ethics-and-integrity-preparation-for-upsc-mains-20261031.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Ethics and Integrity Preparation for UPSC Mains</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is as much a test of intellect as it is a test of character. While subjects like History, Geography, and Polit...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is as much a test of intellect as it is a test of character.
+              While subjects like History, Geography, and Polit...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 31 Oct 2026</span>
               <span class="post-read"
@@ -2404,7 +2212,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/best-books-for-upsc-prelims-2026-20261030.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Best Books for UPSC Prelims 2026</h3>
-            <p class="post-excerpt">The static portion of the Preliminary syllabus—History, Geography, Polity, Economy, Environment, and Science &amp;amp; Technology—forms the backbone of your sc...</p>
+            <p class="post-excerpt">
+              The static portion of the Preliminary syllabus—History, Geography, Polity, Economy, Environment, and
+              Science &amp;amp; Technology—forms the backbone of your sc...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 30 Oct 2026</span>
               <span class="post-read"
@@ -2426,7 +2237,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/best-sources-for-upsc-current-affairs-20261029.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Best Sources for UPSC Current Affairs</h3>
-            <p class="post-excerpt">Traditional print media continues to be the backbone of UPSC preparation because it offers in‑depth analysis, editorial perspectives, and a structured pres...</p>
+            <p class="post-excerpt">
+              Traditional print media continues to be the backbone of UPSC preparation because it offers in‑depth
+              analysis, editorial perspectives, and a structured pres...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 29 Oct 2026</span>
               <span class="post-read"
@@ -2448,7 +2262,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/full-length-test-strategy-for-upsc-20261028.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Full-Length Test Strategy for UPSC</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While diligent reading, note‑making, and revision form the backbone of preparatio...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While diligent reading,
+              note‑making, and revision form the backbone of preparatio...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 28 Oct 2026</span>
               <span class="post-read"
@@ -2470,7 +2287,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-prepare-indian-polity-for-upsc-prelims-20261027.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Prepare Indian Polity for UPSC Prelims</h3>
-            <p class="post-excerpt">Cracking the UPSC Pre‑Prelims is a marathon, not a sprint, and Indian Polity is arguably the most scoring yet most intimidating section for many aspirants....</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Pre‑Prelims is a marathon, not a sprint, and Indian Polity is arguably the most scoring
+              yet most intimidating section for many aspirants....
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 27 Oct 2026</span>
               <span class="post-read"
@@ -2492,7 +2312,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/standard-reference-books-for-upsc-preparation-20261026.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Standard Reference Books for UPSC Preparation</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While perseverance and a disciplined timetable are indispensable, the choice of r...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While perseverance and a
+              disciplined timetable are indispensable, the choice of r...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 26 Oct 2026</span>
               <span class="post-read"
@@ -2514,7 +2337,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/daily-study-timetable-for-upsc-aspirants-20261025.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Daily Study Timetable for UPSC Aspirants</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While talent and determination are essential, the real differentiator is a well‑s...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While talent and determination
+              are essential, the real differentiator is a well‑s...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 25 Oct 2026</span>
               <span class="post-read"
@@ -2536,7 +2362,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-make-notes-from-current-affairs-20261024.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Make Notes from Current Affairs</h3>
-            <p class="post-excerpt">Moreover, disciplined note‑making cultivates a habit of critical thinking. Instead of copying headlines verbatim, you learn to ask: “Why is this event impo...</p>
+            <p class="post-excerpt">
+              Moreover, disciplined note‑making cultivates a habit of critical thinking. Instead of copying headlines
+              verbatim, you learn to ask: “Why is this event impo...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 24 Oct 2026</span>
               <span class="post-read"
@@ -2558,7 +2387,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/geography-optional-strategy-for-upsc-20261023.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Geography Optional Strategy for UPSC</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the choice of optional subject often becomes the decisive factor that separat...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the choice of optional
+              subject often becomes the decisive factor that separat...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 23 Oct 2026</span>
               <span class="post-read"
@@ -2580,7 +2412,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-choose-the-right-upsc-coaching-20261022.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Choose the Right UPSC Coaching</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While personal dedication and disciplined self‑study form the backbone of any suc...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While personal dedication and
+              disciplined self‑study form the backbone of any suc...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 22 Oct 2026</span>
               <span class="post-read"
@@ -2602,7 +2437,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-avoid-burnout-during-long-upsc-preparation-20261021.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Avoid Burnout During Long UPSC Preparation</h3>
-            <p class="post-excerpt">Preparing for the Union Public Service Commission (UPSC) examinations is a marathon, not a sprint. Aspirants often dive into a sea of textbooks, answer‑wri...</p>
+            <p class="post-excerpt">
+              Preparing for the Union Public Service Commission (UPSC) examinations is a marathon, not a sprint.
+              Aspirants often dive into a sea of textbooks, answer‑wri...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 21 Oct 2026</span>
               <span class="post-read"
@@ -2624,7 +2462,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-improve-answer-writing-speed-for-upsc-mains-20261020.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Improve Answer Writing Speed for UPSC Mains</h3>
-            <p class="post-excerpt">Every year, thousands of aspirants sit for the UPSC Civil Services Examination, but only a fraction manage to crack the Mains stage. While knowledge depth...</p>
+            <p class="post-excerpt">
+              Every year, thousands of aspirants sit for the UPSC Civil Services Examination, but only a fraction manage
+              to crack the Mains stage. While knowledge depth...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 20 Oct 2026</span>
               <span class="post-read"
@@ -2646,7 +2487,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-master-geography-for-upsc-cse-20261019.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Master Geography for UPSC CSE</h3>
-            <p class="post-excerpt">Cracking the Geography paper of the UPSC Civil Services Examination (CSE) is often seen as a blend of art and science. While the subject offers a plethora...</p>
+            <p class="post-excerpt">
+              Cracking the Geography paper of the UPSC Civil Services Examination (CSE) is often seen as a blend of art
+              and science. While the subject offers a plethora...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 19 Oct 2026</span>
               <span class="post-read"
@@ -2668,7 +2512,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-handle-family-expectations-in-upsc-20261018.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Handle Family Expectations in UPSC</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon that tests not only your intellect but also your emotional resilience. While you spend countless...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon that tests not only your intellect but also
+              your emotional resilience. While you spend countless...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 18 Oct 2026</span>
               <span class="post-read"
@@ -2690,7 +2537,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/building-resilience-for-long-upsc-preparation-20261017.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Building Resilience for Long UPSC Preparation</h3>
-            <p class="post-excerpt">Preparing for the Union Public Service Commission (UPSC) exam is not just an academic challenge; it is a marathon of endurance, patience, and relentless se...</p>
+            <p class="post-excerpt">
+              Preparing for the Union Public Service Commission (UPSC) exam is not just an academic challenge; it is a
+              marathon of endurance, patience, and relentless se...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 17 Oct 2026</span>
               <span class="post-read"
@@ -2712,7 +2562,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-stay-motivated-during-upsc-journey-20261016.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Stay Motivated During UPSC Journey</h3>
-            <p class="post-excerpt">Cracking the Union Public Service Commission (UPSC) examination is often described as a marathon rather than a sprint. The journey can stretch over two to...</p>
+            <p class="post-excerpt">
+              Cracking the Union Public Service Commission (UPSC) examination is often described as a marathon rather
+              than a sprint. The journey can stretch over two to...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 16 Oct 2026</span>
               <span class="post-read"
@@ -2734,7 +2587,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-reduce-screen-time-during-upsc-prep-20261015.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Reduce Screen Time During UPSC Prep</h3>
-            <p class="post-excerpt">Preparing for the Union Public Service Commission (UPSC) examinations is a marathon, not a sprint. Aspirants spend countless hours poring over NCERTs, refe...</p>
+            <p class="post-excerpt">
+              Preparing for the Union Public Service Commission (UPSC) examinations is a marathon, not a sprint.
+              Aspirants spend countless hours poring over NCERTs, refe...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 15 Oct 2026</span>
               <span class="post-read"
@@ -2756,7 +2612,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/spaced-repetition-for-upsc-revision-20261014.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Spaced Repetition for UPSC Revision</h3>
-            <p class="post-excerpt">When you study a concept, the information is stored in short‑term memory. Without reinforcement, the memory fades exponentially—a phenomenon first quantifi...</p>
+            <p class="post-excerpt">
+              When you study a concept, the information is stored in short‑term memory. Without reinforcement, the
+              memory fades exponentially—a phenomenon first quantifi...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 14 Oct 2026</span>
               <span class="post-read"
@@ -2778,7 +2637,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/economics-preparation-strategy-for-upsc-prelims-20261013.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Economics Preparation Strategy for UPSC Prelims</h3>
-            <p class="post-excerpt">Cracking the UPSC Preliminary Economics paper is often the first major hurdle for aspirants aiming for a career in the civil services. While the syllabus i...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Preliminary Economics paper is often the first major hurdle for aspirants aiming for a
+              career in the civil services. While the syllabus i...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 13 Oct 2026</span>
               <span class="post-read"
@@ -2800,7 +2662,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-analyze-mock-test-performance-20261012.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Analyze Mock Test Performance</h3>
-            <p class="post-excerpt">For anyone preparing for the UPSC Civil Services Examination, mock tests are not just a rehearsal—they are a diagnostic tool that can reveal the hidden str...</p>
+            <p class="post-excerpt">
+              For anyone preparing for the UPSC Civil Services Examination, mock tests are not just a rehearsal—they are
+              a diagnostic tool that can reveal the hidden str...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Oct 2026</span>
               <span class="post-read"
@@ -2822,7 +2687,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-prepare-sociology-optional-for-upsc-20261011.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Prepare Sociology Optional for UPSC</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the Sociology optional paper can be the decisive factor that pushes a candida...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the Sociology optional paper
+              can be the decisive factor that pushes a candida...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Oct 2026</span>
               <span class="post-read"
@@ -2844,7 +2712,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/science-and-technology-for-upsc-prelims-20261010.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Science and Technology for UPSC Prelims</h3>
-            <p class="post-excerpt">Every year, millions of aspirants sit for the UPSC Civil Services Preliminary Examination, and the Science and Technology (S&amp;T) section often proves to be...</p>
+            <p class="post-excerpt">
+              Every year, millions of aspirants sit for the UPSC Civil Services Preliminary Examination, and the Science
+              and Technology (S&amp;T) section often proves to be...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 10 Oct 2026</span>
               <span class="post-read"
@@ -2866,7 +2737,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/subject-wise-pyq-analysis-for-upsc-prelims-20261009.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Subject-wise PYQ Analysis for UPSC Prelims</h3>
-            <p class="post-excerpt">Cracking the UPSC Pre‑exam is a marathon, not a sprint. While the syllabus is vast, the most reliable shortcut to success lies in the meticulous study of p...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Pre‑exam is a marathon, not a sprint. While the syllabus is vast, the most reliable
+              shortcut to success lies in the meticulous study of p...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 9 Oct 2026</span>
               <span class="post-read"
@@ -2888,7 +2762,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/history-optional-preparation-guide-20261008.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">History Optional Preparation Guide</h3>
-            <p class="post-excerpt">Cracking the History optional for the UPSC Civil Services Examination is often described as a blend of art and science. While the subject offers a rich tap...</p>
+            <p class="post-excerpt">
+              Cracking the History optional for the UPSC Civil Services Examination is often described as a blend of art
+              and science. While the subject offers a rich tap...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 8 Oct 2026</span>
               <span class="post-read"
@@ -2910,7 +2787,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/free-online-resources-for-upsc-aspirants-20261007.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Free Online Resources for UPSC Aspirants</h3>
-            <p class="post-excerpt">Cracking the Union Public Service Commission (UPSC) Civil Services Examination is a marathon, not a sprint. Every year, thousands of aspirants pour countle...</p>
+            <p class="post-excerpt">
+              Cracking the Union Public Service Commission (UPSC) Civil Services Examination is a marathon, not a
+              sprint. Every year, thousands of aspirants pour countle...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 7 Oct 2026</span>
               <span class="post-read"
@@ -2932,7 +2812,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/best-time-to-start-mock-tests-20261006.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Best Time to Start Mock Tests</h3>
-            <p class="post-excerpt">For anyone serious about cracking the UPSC Civil Services Examination, mock tests are not just a supplementary activity—they are the backbone of an effecti...</p>
+            <p class="post-excerpt">
+              For anyone serious about cracking the UPSC Civil Services Examination, mock tests are not just a
+              supplementary activity—they are the backbone of an effecti...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 6 Oct 2026</span>
               <span class="post-read"
@@ -2954,7 +2837,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/dealing-with-peer-pressure-during-upsc-prep-20261005.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Dealing with Peer Pressure During UPSC Prep</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While most aspirants focus on syllabus coverage, time‑table optimization, and ans...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While most aspirants focus on
+              syllabus coverage, time‑table optimization, and ans...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 5 Oct 2026</span>
               <span class="post-read"
@@ -2976,7 +2862,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/essay-writing-strategy-for-upsc-20261004.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Essay Writing Strategy for UPSC</h3>
-            <p class="post-excerpt">For every UPSC aspirant, the essay paper is a decisive battlefield where a well‑crafted narrative can turn a good rank into a top rank. Unlike the objectiv...</p>
+            <p class="post-excerpt">
+              For every UPSC aspirant, the essay paper is a decisive battlefield where a well‑crafted narrative can turn
+              a good rank into a top rank. Unlike the objectiv...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 4 Oct 2026</span>
               <span class="post-read"
@@ -2998,7 +2887,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-prepare-international-relations-for-upsc-mains-20261003.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Prepare International Relations for UPSC Mains</h3>
-            <p class="post-excerpt">International Relations (IR) is a high‑scoring, yet often intimidating, part of the UPSC Mains General Studies Paper‑II. Aspirants who master the art of we...</p>
+            <p class="post-excerpt">
+              International Relations (IR) is a high‑scoring, yet often intimidating, part of the UPSC Mains General
+              Studies Paper‑II. Aspirants who master the art of we...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 3 Oct 2026</span>
               <span class="post-read"
@@ -3020,7 +2912,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-use-upsc-pyqs-for-revision-20261002.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Use UPSC PYQs for Revision</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. After months of reading textbooks, watching lectures, and taking notes, the final...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. After months of reading
+              textbooks, watching lectures, and taking notes, the final...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 2 Oct 2026</span>
               <span class="post-read"
@@ -3042,7 +2937,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-write-introductions-in-upsc-mains-20261001.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Write Introductions in UPSC Mains</h3>
-            <p class="post-excerpt">When you sit down to answer a UPSC Mains question, the first 30‑40 words can make or break the entire response. An introduction is not merely a formality;...</p>
+            <p class="post-excerpt">
+              When you sit down to answer a UPSC Mains question, the first 30‑40 words can make or break the entire
+              response. An introduction is not merely a formality;...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 1 Oct 2026</span>
               <span class="post-read"
@@ -3064,7 +2962,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/newspaper-reading-strategy-for-upsc-20260930.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Newspaper Reading Strategy for UPSC</h3>
-            <p class="post-excerpt">Every year, thousands of aspirants sit for the Union Public Service Commission (UPSC) Civil Services Examination, and the competition is fierce. While text...</p>
+            <p class="post-excerpt">
+              Every year, thousands of aspirants sit for the Union Public Service Commission (UPSC) Civil Services
+              Examination, and the competition is fierce. While text...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 30 Sept 2026</span>
               <span class="post-read"
@@ -3086,7 +2987,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-prepare-current-affairs-for-upsc-2026-20260929.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Prepare Current Affairs for UPSC 2026</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is as much about mastering the static syllabus as it is about staying ahead of the ever‑changing current affai...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is as much about mastering the static syllabus as it is about
+              staying ahead of the ever‑changing current affai...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 29 Sept 2026</span>
               <span class="post-read"
@@ -3108,7 +3012,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/indian-society-and-social-justice-preparation-20260928.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Indian Society and Social Justice Preparation</h3>
-            <p class="post-excerpt">Every year, thousands of UPSC aspirants grapple with the daunting task of mastering “Indian Society and Social Justice” – a paper that demands not only fac...</p>
+            <p class="post-excerpt">
+              Every year, thousands of UPSC aspirants grapple with the daunting task of mastering “Indian Society and
+              Social Justice” – a paper that demands not only fac...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 28 Sept 2026</span>
               <span class="post-read"
@@ -3130,7 +3037,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-use-mock-tests-for-upsc-prelims-20260927.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Use Mock Tests for UPSC Prelims</h3>
-            <p class="post-excerpt">Cracking the UPSC Preliminary Examination is a marathon, not a sprint. While a solid grasp of the syllabus and disciplined daily study are non‑negotiable,...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Preliminary Examination is a marathon, not a sprint. While a solid grasp of the syllabus
+              and disciplined daily study are non‑negotiable,...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 27 Sept 2026</span>
               <span class="post-read"
@@ -3152,7 +3062,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/role-of-current-affairs-in-upsc-cse-20260926.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Role of Current Affairs in UPSC CSE</h3>
-            <p class="post-excerpt">Every year, lakhs of aspirants sit for the Union Public Service Commission Civil Services Examination (UPSC CSE) with the dream of joining the Indian Admin...</p>
+            <p class="post-excerpt">
+              Every year, lakhs of aspirants sit for the Union Public Service Commission Civil Services Examination
+              (UPSC CSE) with the dream of joining the Indian Admin...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 26 Sept 2026</span>
               <span class="post-read"
@@ -3174,7 +3087,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/upsc-optional-subject-selection-guide-20260925.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">UPSC Optional Subject Selection Guide</h3>
-            <p class="post-excerpt">Choosing the right optional subject for the UPSC Civil Services Examination can feel like navigating a maze blindfolded. While the General Studies papers t...</p>
+            <p class="post-excerpt">
+              Choosing the right optional subject for the UPSC Civil Services Examination can feel like navigating a
+              maze blindfolded. While the General Studies papers t...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 25 Sept 2026</span>
               <span class="post-read"
@@ -3196,7 +3112,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/internal-security-preparation-strategy-for-upsc-20260924.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Internal Security Preparation Strategy for UPSC</h3>
-            <p class="post-excerpt">Before you can build an effective study system, you must first decode what the UPSC expects you to know. The Internal Security portion is spread across thr...</p>
+            <p class="post-excerpt">
+              Before you can build an effective study system, you must first decode what the UPSC expects you to know.
+              The Internal Security portion is spread across thr...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 24 Sept 2026</span>
               <span class="post-read"
@@ -3218,7 +3137,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/mental-health-tips-for-upsc-aspirants-20260923.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Mental Health Tips for UPSC Aspirants</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon that tests not only your intellect but also your emotional stamina. While most aspirants focus o...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon that tests not only your intellect but also
+              your emotional stamina. While most aspirants focus o...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 23 Sept 2026</span>
               <span class="post-read"
@@ -3240,7 +3162,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/monthly-current-affairs-compilation-strategy-20260922.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Monthly Current Affairs Compilation Strategy</h3>
-            <p class="post-excerpt">Every UPSC aspirant knows that the tide of current affairs is relentless, and the ability to transform that tide into a coherent, exam‑ready resource is wh...</p>
+            <p class="post-excerpt">
+              Every UPSC aspirant knows that the tide of current affairs is relentless, and the ability to transform
+              that tide into a coherent, exam‑ready resource is wh...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 22 Sept 2026</span>
               <span class="post-read"
@@ -3262,7 +3187,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/current-affairs-revision-techniques-20260921.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Current Affairs Revision Techniques</h3>
-            <p class="post-excerpt">For a UPSC aspirant, mastering current affairs is not a peripheral activity—it is the backbone of the General Studies papers and the interview. Yet, the sh...</p>
+            <p class="post-excerpt">
+              For a UPSC aspirant, mastering current affairs is not a peripheral activity—it is the backbone of the
+              General Studies papers and the interview. Yet, the sh...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 21 Sept 2026</span>
               <span class="post-read"
@@ -3284,7 +3212,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/handling-failure-in-upsc-preparation-20260920.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Handling Failure in UPSC Preparation</h3>
-            <p class="post-excerpt">Preparing for the Union Public Service Commission (UPSC) exams is a marathon, not a sprint. The sheer volume of syllabus, the competitive nature of the exa...</p>
+            <p class="post-excerpt">
+              Preparing for the Union Public Service Commission (UPSC) exams is a marathon, not a sprint. The sheer
+              volume of syllabus, the competitive nature of the exa...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 20 Sept 2026</span>
               <span class="post-read"
@@ -3306,7 +3237,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/environment-and-ecology-preparation-for-upsc-20260919.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Environment and Ecology Preparation for UPSC</h3>
-            <p class="post-excerpt">Environment and Ecology (E&amp;amp;E) has evolved from a peripheral topic to a central pillar of the UPSC Civil Services Examination. With the growing global f...</p>
+            <p class="post-excerpt">
+              Environment and Ecology (E&amp;amp;E) has evolved from a peripheral topic to a central pillar of the UPSC
+              Civil Services Examination. With the growing global f...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 19 Sept 2026</span>
               <span class="post-read"
@@ -3328,7 +3262,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/importance-of-revision-in-upsc-preparation-20260918.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Importance of Revision in UPSC Preparation</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is often described as a marathon rather than a sprint. While diligent study, a well‑structured syllabus, and c...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is often described as a marathon rather than a sprint. While
+              diligent study, a well‑structured syllabus, and c...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 18 Sept 2026</span>
               <span class="post-read"
@@ -3350,7 +3287,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/best-books-for-upsc-mains-gs-papers-20260917.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Best Books for UPSC Mains GS Papers</h3>
-            <p class="post-excerpt">Cracking the UPSC Mains is a marathon, not a sprint. While the Preliminary exam tests your ability to filter information quickly, the Mains demands depth,...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Mains is a marathon, not a sprint. While the Preliminary exam tests your ability to
+              filter information quickly, the Mains demands depth,...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 17 Sept 2026</span>
               <span class="post-read"
@@ -3372,7 +3312,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/role-of-examples-in-upsc-answer-writing-20260916.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Role of Examples in UPSC Answer Writing</h3>
-            <p class="post-excerpt">Cracking the UPSC mains is as much about what you write as how you write it. While a solid grasp of the syllabus and a structured answer framework are non‑...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC mains is as much about what you write as how you write it. While a solid grasp of the
+              syllabus and a structured answer framework are non‑...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 16 Sept 2026</span>
               <span class="post-read"
@@ -3394,7 +3337,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/why-pyqs-are-essential-for-upsc-preparation-20260915.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Why PYQs Are Essential for UPSC Preparation</h3>
-            <p class="post-excerpt">Every year, lakhs of aspirants sit for the Union Public Service Commission (UPSC) examinations, yet only a handful manage to crack the coveted civil servic...</p>
+            <p class="post-excerpt">
+              Every year, lakhs of aspirants sit for the Union Public Service Commission (UPSC) examinations, yet only a
+              handful manage to crack the coveted civil servic...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 15 Sept 2026</span>
               <span class="post-read"
@@ -3416,7 +3362,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/political-science-optional-strategy-for-upsc-20260914.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Political Science Optional Strategy for UPSC</h3>
-            <p class="post-excerpt">Before diving into books and notes, it is crucial to decode the syllabus and understand how the UPSC marks the optional paper. PSIR is divided into two pap...</p>
+            <p class="post-excerpt">
+              Before diving into books and notes, it is crucial to decode the syllabus and understand how the UPSC marks
+              the optional paper. PSIR is divided into two pap...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 14 Sept 2026</span>
               <span class="post-read"
@@ -3438,7 +3387,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-track-upsc-pyq-progress-effectively-20260913.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Track UPSC PYQ Progress Effectively</h3>
-            <p class="post-excerpt">Before you can track anything, you need a clear picture of what you are tracking. The UPSC PYQ database is massive, spanning over seven decades, multiple p...</p>
+            <p class="post-excerpt">
+              Before you can track anything, you need a clear picture of what you are tracking. The UPSC PYQ database is
+              massive, spanning over seven decades, multiple p...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 13 Sept 2026</span>
               <span class="post-read"
@@ -3460,7 +3412,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/using-diagrams-in-upsc-mains-answers-20260913.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Using Diagrams in UPSC Mains Answers</h3>
-            <p class="post-excerpt">When the UPSC Civil Services Main Examination asks you to “illustrate” a concept, a well‑drawn diagram can be the difference between a good answer and a to...</p>
+            <p class="post-excerpt">
+              When the UPSC Civil Services Main Examination asks you to “illustrate” a concept, a well‑drawn diagram can
+              be the difference between a good answer and a to...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 13 Sept 2026</span>
               <span class="post-read"
@@ -3482,7 +3437,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/balancing-job-and-upsc-preparation-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Balancing Job and UPSC Preparation</h3>
-            <p class="post-excerpt">Balancing a full-time job with the rigorous demands of UPSC preparation is often described as walking a tightrope while carrying a heavy backpack. The st...</p>
+            <p class="post-excerpt">
+              Balancing a full-time job with the rigorous demands of UPSC preparation is often described as walking a
+              tightrope while carrying a heavy backpack. The st...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Sept 2026</span>
               <span class="post-read"
@@ -3504,7 +3462,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/best-approach-to-study-modern-indian-history-for-upsc-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Best Approach to Study Modern Indian History for UPSC</h3>
-            <p class="post-excerpt">Before diving into books, the first step is to decode the official syllabus and the trend of past papers. Modern Indian History for UPSC is defined as the...</p>
+            <p class="post-excerpt">
+              Before diving into books, the first step is to decode the official syllabus and the trend of past papers.
+              Modern Indian History for UPSC is defined as the...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Sept 2026</span>
               <span class="post-read"
@@ -3526,7 +3487,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/early-morning-study-routine-for-upsc-cse-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Early Morning Study Routine for UPSC CSE</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is as much a battle of stamina as it is of intellect. While countless aspirants obsess over the choice of opti...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is as much a battle of stamina as it is of intellect. While
+              countless aspirants obsess over the choice of opti...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Sept 2026</span>
               <span class="post-read"
@@ -3548,7 +3512,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-score-high-in-optional-subject-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Score High in Optional Subject</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the optional subject often becomes the decisive factor that separates a good...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint, and the optional subject often
+              becomes the decisive factor that separates a good...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Sept 2026</span>
               <span class="post-read"
@@ -3570,7 +3537,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-structure-upsc-mains-answers-effectively-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Structure UPSC Mains Answers Effectively</h3>
-            <p class="post-excerpt">Cracking the UPSC Mains is a marathon, not a sprint. While the prelims test your recall, the mains demand the ability to translate knowledge into coherent,...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Mains is a marathon, not a sprint. While the prelims test your recall, the mains demand
+              the ability to translate knowledge into coherent,...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 12 Sept 2026</span>
               <span class="post-read"
@@ -3592,7 +3562,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/effective-time-management-for-upsc-preparation-20260911.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">Effective Time Management for UPSC Preparation</h3>
-            <p class="post-excerpt">Cracking the Union Public Service Commission (UPSC) Civil Services Examination is a marathon, not a sprint. While brilliance and perseverance are essential...</p>
+            <p class="post-excerpt">
+              Cracking the Union Public Service Commission (UPSC) Civil Services Examination is a marathon, not a
+              sprint. While brilliance and perseverance are essential...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Sept 2026</span>
               <span class="post-read"
@@ -3614,7 +3587,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-analyze-upsc-previous-year-questions-20260911.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Analyze UPSC Previous Year Questions</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While countless aspirants pour energy into reading textbooks, watching lectures,...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While countless aspirants pour
+              energy into reading textbooks, watching lectures,...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Sept 2026</span>
               <span class="post-read"
@@ -3636,7 +3612,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/how-to-stay-consistent-in-upsc-preparation-20260912.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">How to Analyze UPSC Previous Year Questions</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While countless aspirants pour energy into reading textbooks, watching lectures...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Examination is a marathon, not a sprint. While countless aspirants pour
+              energy into reading textbooks, watching lectures...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Sept 2026</span>
               <span class="post-read"
@@ -3658,7 +3637,10 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
           <a href="/blog/upsc-mains-answer-writing-tips-for-beginners-20260911.html" class="post-card">
             <span class="post-tag">📖 UPSC</span>
             <h3 class="post-title">UPSC Mains Answer Writing Tips for Beginners</h3>
-            <p class="post-excerpt">Cracking the UPSC Civil Services Mains is not just about knowledge; it is equally about the art of presenting that knowledge on paper. For beginners, the b...</p>
+            <p class="post-excerpt">
+              Cracking the UPSC Civil Services Mains is not just about knowledge; it is equally about the art of
+              presenting that knowledge on paper. For beginners, the b...
+            </p>
             <div class="post-footer">
               <span class="post-date">📅 11 Sept 2026</span>
               <span class="post-read"
@@ -3782,38 +3764,30 @@ I’ve been there, stuck in a loop of endless reading and still feeling los...</
         { passive: true },
       );
     </script>
-
-    <!-- SEARCH BOX JAVASCRIPT ADDED HERE -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        const searchInput = document.getElementById('blogSearchInput');
-        const postCards = document.querySelectorAll('.post-card');
-
-        if (searchInput && postCards.length > 0) {
-          searchInput.addEventListener('input', function (e) {
-            const searchTerm = e.target.value.toLowerCase().trim();
-
-            postCards.forEach((card) => {
-              const titleEl = card.querySelector('.post-title');
-              const excerptEl = card.querySelector('.post-excerpt');
-
-              const title = titleEl ? titleEl.textContent.toLowerCase() : '';
-              const excerpt = excerptEl ? excerptEl.textContent.toLowerCase() : '';
-
-              if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
-                card.style.display = 'flex';
-              } else {
-                card.style.display = 'none';
-              }
-            });
-          });
-        }
-      });
-    </script>
-    <!-- END SEARCH BOX JAVASCRIPT -->
-
     <script src="/JS/smooth-ui.js"></script>
     <script src="/JS/website-theme.js"></script>
+    <script>
+      (function () {
+        var input = document.getElementById('blogSearchInput');
+        if (!input) return;
+        var cards = Array.from(document.querySelectorAll('.post-card'));
+        var countEl = document.querySelector('.posts-count');
+        var total = cards.length;
+        input.addEventListener('input', function () {
+          var q = input.value.trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var text = card.textContent.toLowerCase();
+            var match = !q || text.indexOf(q) !== -1;
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+          if (countEl) {
+            countEl.textContent = q ? visible + ' of ' + total + ' posts' : total + ' posts';
+          }
+        });
+      })();
+    </script>
 
     <div
       class="mobile-drawer-backdrop"

@@ -7,6 +7,7 @@ const path = require('path');
 const API_KEY = process.env.OPENROUTER_API_KEY;
 
 const MODELS = [
+<<<<<<< Updated upstream
   process.env.GEMINI_MODEL,
   'deepseek/deepseek-chat', // सही DeepSeek ID
   'qwen/qwen3.6-plus-preview:free', // सही Qwen ID
@@ -14,6 +15,15 @@ const MODELS = [
 
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 const SITE = 'https://upscstudytracker.co.in';
+=======
+  'llama-3.3-70b-versatile',
+  'llama-3.1-70b-versatile',
+  'openai/gpt-oss-120b',
+  'llama-3.1-8b-instant',
+  'gemma2-9b-it',
+  'openai/gpt-oss-20b',
+];
+>>>>>>> Stashed changes
 
 /* ═══════════════════════════════════════════════════════════
    TOPICS: library across 24 categories
@@ -442,7 +452,11 @@ const NAVBAR_HTML = `<nav class="navbar" id="navbar">
     <div class="nav-inner">
           <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d&&b){var o=d.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}">☰</button>
           <a href="/" class="nav-logo">
+<<<<<<< Updated upstream
         <img src="${LOGO_URL}" alt="UPSC Study Tracker">
+=======
+        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
+>>>>>>> Stashed changes
         <span>UPSC Study Tracker</span>
       </a>
       <div class="nav-links">
@@ -530,9 +544,12 @@ const THEME_OVERRIDES_CSS = `
   html[data-theme="light"] .nav-logo,html[data-theme="light"] .nav-links a:not(.nav-cta),html[data-theme="light"] .nav-dropdown-trigger,html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] strong,html[data-theme="light"] b{color:#0f172a!important}
   html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .footer-brand p,html[data-theme="light"] .footer-col a,html[data-theme="light"] .footer-bottom{color:#334155!important}
 
+<<<<<<< Updated upstream
   html[data-theme="light"] th{background:#f1f5f9!important;color:#0f172a!important}
   html[data-theme="light"] td{color:#334155!important}
 
+=======
+>>>>>>> Stashed changes
   html[data-theme="light"] h1,html[data-theme="light"] .article-title{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
   .cta-box{border-radius:20px!important;padding:32px 28px!important;border:1px solid rgba(168,85,247,0.28)!important;box-shadow:0 16px 40px rgba(139,92,246,0.14)!important;backdrop-filter:blur(14px)}
   .cta-box a,.cta-box .cta-btn,html[data-theme="light"] .cta-box a{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;padding:12px 26px!important;border-radius:12px!important;font-weight:700!important;box-shadow:0 8px 24px rgba(168,85,247,0.35)!important;display:inline-flex!important;align-items:center!important;gap:8px!important;transition:transform .2s ease,box-shadow .2s ease!important}
@@ -635,6 +652,7 @@ const MOBILE_DRAWER_JS = `<script>
 </script>`;
 
 /* ═══════════════════════════════════════════════════════════
+<<<<<<< Updated upstream
    SCHEMA (BlogPosting + FAQPage)
    ═══════════════════════════════════════════════════════════ */
 function buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl }) {
@@ -677,6 +695,11 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
   const safeTitle = escapeHtml(title);
   const imageUrl = hero ? hero.ogUrl : LOGO_URL;
 
+=======
+   HTML TEMPLATE
+   ═══════════════════════════════════════════════════════════ */
+function buildHtmlTemplate({ title, description, content, dateStr, slug, readNext }) {
+>>>>>>> Stashed changes
   const readNextList =
     readNext && readNext.length
       ? readNext
@@ -838,13 +861,18 @@ ${NAVBAR_HTML}
 
     ${content}
 
+<<<<<<< Updated upstream
     <p><strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a>, with timer, syllabus tracker, revision scheduler and PYQ tracker.</p>
+=======
+  <strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a> — includes timer, syllabus tracker, revision scheduler, PYQ tracker, and more.
+>>>>>>> Stashed changes
 
     <div class="read-next">
       <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
       <ul style="list-style:none;margin:0;padding:0">
         ${readNextList}
       </ul>
+<<<<<<< Updated upstream
     </div>
 
     <div class="cta-box">
@@ -854,6 +882,14 @@ ${NAVBAR_HTML}
     </div>
   </div>
 </article>
+=======
+    <div class="cta-box">
+      <h3>🎯 Start Tracking Your UPSC Prep Today</h3>
+      <p>Free UPSC Study Tracker — timer, syllabus, revisions, PYQs — all in one place.</p>
+      <a href="/app.html" class="cta-btn">🚀 Start Free Now</a>
+    </div>        </div>
+      </article>
+>>>>>>> Stashed changes
 
 ${FOOTER_HTML}
 
@@ -1260,7 +1296,11 @@ Write the complete article again from the beginning. Fix every problem, keep the
 }
 
 /* ═══════════════════════════════════════════════════════════
+<<<<<<< Updated upstream
    GEMINI REQUEST (with Google Search grounding)
+=======
+   GROQ REQUEST
+>>>>>>> Stashed changes
    ═══════════════════════════════════════════════════════════ */
 // ⏳ Wait karne ke liye helper function
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -1271,9 +1311,21 @@ async function requestCompletion(messages) {
   const MAX_RETRIES = 3;
 
   for (const model of MODELS) {
+<<<<<<< Updated upstream
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
       try {
         console.log(`🔄 Trying: ${model} (Attempt ${attempt}/${MAX_RETRIES})`);
+=======
+    try {
+      console.log(`🔄 Trying: ${model}`);
+      const body = {
+        model: model,
+        messages: messages,
+        temperature: 0.7,
+        max_tokens: 5000,
+      };
+      if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
+>>>>>>> Stashed changes
 
         const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
@@ -1292,6 +1344,7 @@ async function requestCompletion(messages) {
           }),
         });
 
+<<<<<<< Updated upstream
         if (!response.ok) {
           if (response.status === 429) {
             console.log(`⏳ Rate limit hit (429). Waiting 60 seconds...`);
@@ -1299,6 +1352,17 @@ async function requestCompletion(messages) {
             continue;
           }
           throw new Error(`API Error: ${response.status}`);
+=======
+      if (!response.ok) {
+        let detail = '';
+        try {
+          const err = await response.json();
+          detail = String((err && err.error && err.error.message) || '')
+            .replace(/\s+/g, ' ')
+            .slice(0, 200);
+        } catch (_) {
+          /* ignore */
+>>>>>>> Stashed changes
         }
 
         const data = await response.json();
@@ -1380,10 +1444,15 @@ async function main() {
     }
 
     const content = best.content;
+<<<<<<< Updated upstream
     const readMins = Math.max(3, Math.round(countWords(content) / 200));
     const hero = await fetchHeroImage(topic, slug);
 
     const descMatch = content.match(/<p[^>]*>([^<]+)<\/p>/i);
+=======
+
+    const descMatch = best.content.match(/<p[^>]*>([^<]+)<\/p>/i);
+>>>>>>> Stashed changes
     let description = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
     if (description.length > 155) {
       description =
