@@ -400,6 +400,10 @@ async function fetchHeroImage(topic, slug) {
     const imgResponse = await fetch(imgUrl, {
       signal: AbortSignal.timeout(30000),
       redirect: 'follow',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      },
     });
 
     if (!imgResponse.ok) {
