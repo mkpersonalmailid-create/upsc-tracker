@@ -27,8 +27,7 @@ jobs:
 
       - name: 🤖 Generate blog post using AI
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }} # <--- Naya add karein
-
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: node scripts/generate-blog.js
 
@@ -42,7 +41,7 @@ jobs:
           git config user.email "bot@upscstudytracker.co.in"
 
           # Backup list of new blog files (NOT index.html, NOT template) for dev sync
-          git add blog/ sitemap.xml
+          git add blog/ images/blog/ sitemap.xml
           git diff --staged --name-only -- 'blog/*.html' \
             | grep -v -E 'blog/(index|index-template)\.html' > /tmp/new_blogs.txt || true
           echo "📋 New blog files detected:"
@@ -100,7 +99,7 @@ jobs:
           fi
 
           # Commit and push if there are changes
-          git add blog/ sitemap.xml
+          git add blog/ images/blog/ sitemap.xml
           if git diff --staged --quiet; then
             echo "Dev already up to date"
           else
