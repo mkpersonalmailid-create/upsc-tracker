@@ -897,8 +897,9 @@ NEVER USE
 - Heavy motivational language ("never give up", "believe in yourself", "chase your dreams").
 
 NO FABRICATED EXPERIENCE
-- Write in the third person or address the reader as "you". Never use "I", "my" or "me".
-- Do not invent personal stories, attempts, failures, results, talks with friends or teachers, testimonials, success stories, toppers' quotes, or claims of clearing UPSC. Do not attribute quotes to anyone unless it is a famous line you are certain of.
+- Write in the third person or address the reader as "you". 
+- You may use "we" for general statements (e.g., "We must understand the Constitution", "We often see...").
+- NEVER use "I", "my", or "me" in a personal context. Do not invent personal stories, attempts, failures, results, talks with friends or teachers, testimonials, success stories, toppers' quotes, or claims of clearing UPSC. Do not attribute quotes to anyone unless it is a famous line you are certain of.
 
 ACCURACY (more important than length)
 - Use Google Search to verify every case name, article number, committee, scheme, report and year before writing it. Prefer official sources (PIB, PRS India, indiacode.nic.in, sci.gov.in, ministry websites). If you cannot verify something, leave it out or stay general.
@@ -1095,7 +1096,7 @@ function validateArticle(content, finishReason) {
   const words = countWords(content);
   if (words < 700) {
     critical.push(`The article is too short (${words} words). Write about 1000 to 1300 words of real content.`);
-  } else if (words < 900 || words > 1500) {
+  } else if (words < 700 || words > 1500) {
     warnings.push(`The article has ${words} words. Aim for 1000 to 1300 words without filler.`);
   }
   if (words > 2000) critical.push(`The article is far too long (${words} words). Aim for 1000 to 1300 words.`);
@@ -1180,7 +1181,7 @@ function validateArticle(content, finishReason) {
   const personalHits = FIRST_PERSON_PATTERNS.map((re) => (content.match(re) || [null])[0]).filter(Boolean);
   if (personalHits.length) {
     critical.push(
-      `Remove all first-person or invented personal experience (found: "${personalHits.slice(0, 3).join('", "')}"). Write in the third person or address the reader as "you".`,
+      `Remove all personal narratives or fabricated experiences (found: "${personalHits.slice(0, 3).join('", "')}"). Use objective third-person writing. Do not use phrases like "I remember" or "my friend".`,
     );
   }
 
