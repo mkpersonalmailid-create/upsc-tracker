@@ -6,8 +6,16 @@ const path = require('path');
 const API_KEY = process.env.GEMINI_API_KEY;
 const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
 
-// AI Studio me current model naam check kar lena. Chaho to env se override karo.
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-3.5-flash-lite'].filter(Boolean);
+// Line 9: Exact names from your dashboard, sorted by highest Daily Limit (RPD) first
+const MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-3.5-flash-lite', // 500 RPD (Sabse behtar)
+  'gemini-3.1-flash-lite', // 500 RPD (Backup)
+  'gemini-3.8-flash', // 20 RPD
+  'gemini-3.6-flash', // 20 RPD
+  'gemini-3-flash', // 20 RPD
+  'gemini-2.5-flash-lite', // 20 RPD
+].filter(Boolean);
 
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 const SITE = 'https://upscstudytracker.co.in';
