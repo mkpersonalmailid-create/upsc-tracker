@@ -7,7 +7,7 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
 
 // AI Studio me current model naam check kar lena. Chaho to env se override karo.
-const MODELS = [process.env.GEMINI_MODEL || 'gemini-2.5-flash'];
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-3.5-flash-lite'].filter(Boolean);
 
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
 const SITE = 'https://upscstudytracker.co.in';
