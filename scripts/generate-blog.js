@@ -3,17 +3,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = process.env.GROQ_API_KEY;
-const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const API_KEY = process.env.GEMINI_API_KEY;
+const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
 
-const MODELS = [
-  'llama-3.3-70b-versatile',
-  'llama-3.1-70b-versatile',
-  'openai/gpt-oss-120b',
-  'llama-3.1-8b-instant',
-  'gemma2-9b-it',
-  'openai/gpt-oss-20b',
-];
+// AI Studio me current model naam check kar lena. Chaho to env se override karo.
+const MODELS = [process.env.GEMINI_MODEL || 'gemini-2.5-flash'];
+
+const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
+const SITE = 'https://upscstudytracker.co.in';
 
 /* ═══════════════════════════════════════════════════════════
    TOPICS: library across 24 categories
@@ -296,6 +293,15 @@ function topicToSlug(topic) {
     .replace(/^-|-$/g, '');
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// JSON for use inside <script type="application/ld+json">
+function safeJson(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+}
+
 function getUsedTopicSlugs() {
   try {
     if (!fs.existsSync('blog')) return [];
@@ -309,17 +315,15 @@ function getUsedTopicSlugs() {
   }
 }
 
+// Sorted by the date in the filename (mtime is unreliable after a git checkout)
 function getRecentBlogPosts(excludeSlug = '', limit = 3) {
   try {
     if (!fs.existsSync('blog')) return [];
     const files = fs
       .readdirSync('blog')
       .filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith(excludeSlug))
-      .map((f) => ({
-        file: f,
-        mtime: fs.statSync(path.join('blog', f)).mtime,
-      }))
-      .sort((a, b) => b.mtime - a.mtime)
+      .map((f) => ({ file: f, date: (f.match(/-(\d{8})\.html$/) || [])[1] || '0' }))
+      .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, limit);
 
     return files.map(({ file }) => {
@@ -359,6 +363,56 @@ function pickTopic() {
   return available[Math.floor(Math.random() * available.length)];
 }
 
+// Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)
+async function fetchHeroImage(topic, slug) {
+  if (!PIXABAY_KEY) {
+    console.log('ℹ️ PIXABAY_API_KEY not set, skipping hero image');
+    return null;
+  }
+  try {
+    const params = new URLSearchParams({
+      key: PIXABAY_KEY,
+      q: 'study books',
+      image_type: 'photo',
+      orientation: 'horizontal',
+      category: 'education',
+      min_width: '1000',
+      safesearch: 'true',
+      per_page: '30',
+    });
+    const r = await fetch(`https://pixabay.com/api/?${params}`, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) {
+      console.log(`⚠️ Pixabay failed: ${r.status}`);
+      return null;
+    }
+    const d = await r.json();
+    const hits = d.hits || [];
+    if (!hits.length) return null;
+    const p = hits[Math.floor(Math.random() * hits.length)];
+
+    const img = await fetch(p.largeImageURL, { signal: AbortSignal.timeout(30000) });
+    if (!img.ok) {
+      console.log(`⚠️ Image download failed: ${img.status}`);
+      return null;
+    }
+    const buf = Buffer.from(await img.arrayBuffer());
+    fs.mkdirSync(path.join('images', 'blog'), { recursive: true });
+    const fileName = `${slug}.jpg`;
+    fs.writeFileSync(path.join('images', 'blog', fileName), buf);
+
+    return {
+      url: `/images/blog/${fileName}`,
+      ogUrl: `${SITE}/images/blog/${fileName}`,
+      alt: escapeHtml(`${topic} study guide`),
+      credit: escapeHtml(p.user || 'Pixabay'),
+      creditUrl: p.pageURL,
+    };
+  } catch (e) {
+    console.log(`⚠️ Hero image skipped: ${e.message}`);
+    return null;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════
    SHARED NAVBAR + FOOTER (matches existing published posts)
    ═══════════════════════════════════════════════════════════ */
@@ -368,7 +422,7 @@ const NAVBAR_HTML = `<nav class="navbar" id="navbar">
     <div class="nav-inner">
           <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" onclick="var d=document.getElementById('mobileDrawer'),b=document.getElementById('mobileDrawerBackdrop');if(d&&b){var o=d.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}">☰</button>
           <a href="/" class="nav-logo">
-        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker">
+        <img src="${LOGO_URL}" alt="UPSC Study Tracker">
         <span>UPSC Study Tracker</span>
       </a>
       <div class="nav-links">
@@ -402,7 +456,7 @@ const FOOTER_HTML = `<footer>
   <div class="footer-wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo">
+        <img src="${LOGO_URL}" alt="Logo">
         <p>The all-in-one study tracker for serious UPSC aspirants. Track, analyze, and crack UPSC with data.</p>
         <div class="footer-social">
           <a href="https://wa.me/?text=Check%20out%20UPSC%20Study%20Tracker%3A%20https%3A%2F%2Fupscstudytracker.co.in" target="_blank" rel="noopener" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
@@ -455,6 +509,9 @@ const THEME_OVERRIDES_CSS = `
   html[data-theme="light"]{--text:#0f172a;--text-2:#334155;--text-3:#475569;--bg:#f8fafc;--bg-2:#f1f5f9;--card:#ffffff;--card-2:#f1f5f9;--border:rgba(15,23,42,0.08)}
   html[data-theme="light"] .nav-logo,html[data-theme="light"] .nav-links a:not(.nav-cta),html[data-theme="light"] .nav-dropdown-trigger,html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4,html[data-theme="light"] strong,html[data-theme="light"] b{color:#0f172a!important}
   html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .footer-brand p,html[data-theme="light"] .footer-col a,html[data-theme="light"] .footer-bottom{color:#334155!important}
+
+  html[data-theme="light"] th{background:#f1f5f9!important;color:#0f172a!important}
+  html[data-theme="light"] td{color:#334155!important}
 
   html[data-theme="light"] h1,html[data-theme="light"] .article-title{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
   .cta-box{border-radius:20px!important;padding:32px 28px!important;border:1px solid rgba(168,85,247,0.28)!important;box-shadow:0 16px 40px rgba(139,92,246,0.14)!important;backdrop-filter:blur(14px)}
@@ -558,9 +615,48 @@ const MOBILE_DRAWER_JS = `<script>
 </script>`;
 
 /* ═══════════════════════════════════════════════════════════
+   SCHEMA (BlogPosting + FAQPage)
+   ═══════════════════════════════════════════════════════════ */
+function buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl }) {
+  const blog = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: description,
+    image: { '@type': 'ImageObject', url: imageUrl },
+    author: { '@type': 'Organization', name: 'UPSC Study Tracker' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'UPSC Study Tracker',
+      logo: { '@type': 'ImageObject', url: LOGO_URL },
+    },
+    datePublished: dateStr,
+    dateModified: dateStr,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${slug}.html` },
+  };
+
+  let out = `<script type="application/ld+json">\n${safeJson(blog)}\n</script>`;
+
+  const faqSection = getSection(content, 'Frequently Asked Questions', 'Conclusion');
+  const items = [...faqSection.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/gi)].map((m) => ({
+    '@type': 'Question',
+    name: stripTags(m[1]),
+    acceptedAnswer: { '@type': 'Answer', text: stripTags(m[2]) },
+  }));
+  if (items.length) {
+    const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items };
+    out += `\n<script type="application/ld+json">\n${safeJson(faq)}\n</script>`;
+  }
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════
    HTML TEMPLATE
    ═══════════════════════════════════════════════════════════ */
-function buildHtmlTemplate({ title, description, content, dateStr, slug, readNext }) {
+function buildHtmlTemplate({ title, description, content, dateStr, slug, readNext, readMins, hero }) {
+  const safeTitle = escapeHtml(title);
+  const imageUrl = hero ? hero.ogUrl : LOGO_URL;
+
   const readNextList =
     readNext && readNext.length
       ? readNext
@@ -568,26 +664,32 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
           .join('')
       : '';
 
+  const heroHtml = hero
+    ? `<figure style="margin:0 0 28px"><img src="${hero.url}" alt="${hero.alt}" width="780" height="440" loading="eager" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.75rem;color:var(--text-3);margin-top:6px">Photo by <a href="${hero.creditUrl}" rel="noopener">${hero.credit}</a> on Pixabay</figcaption></figure>`
+    : '';
+
+  const schema = buildSchemaScripts({ title, description, content, dateStr, slug, imageUrl });
+
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title} | UPSC Study Tracker Blog</title>
+<title>${safeTitle} | UPSC Study Tracker Blog</title>
 <meta name="description" content="${description}">
-<meta name="keywords" content="upsc, upsc preparation, ${title.toLowerCase()}">
+<meta name="keywords" content="upsc, upsc preparation, ${escapeHtml(title.toLowerCase())}">
 <meta name="author" content="UPSC Study Tracker">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="${title}">
+<meta property="og:title" content="${safeTitle}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://upscstudytracker.co.in/blog/${slug}.html">
-<meta property="og:image" content="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png">
+<meta property="og:url" content="${SITE}/blog/${slug}.html">
+<meta property="og:image" content="${imageUrl}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${title}">
+<meta name="twitter:title" content="${safeTitle}">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png">
-<link rel="canonical" href="https://upscstudytracker.co.in/blog/${slug}.html">
+<meta name="twitter:image" content="${imageUrl}">
+<link rel="canonical" href="${SITE}/blog/${slug}.html">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -598,32 +700,7 @@ function buildHtmlTemplate({ title, description, content, dateStr, slug, readNex
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "${title}",
-  "description": "${description}",
-  "image": {
-    "@type": "ImageObject",
-    "url": "https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png",
-    "width": 1200,
-    "height": 630
-  },
-  "author": { "@type": "Organization", "name": "UPSC Study Tracker" },
-  "publisher": {
-    "@type": "Organization",
-    "name": "UPSC Study Tracker",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png"
-    }
-  },
-  "datePublished": "${dateStr}",
-  "dateModified": "${dateStr}",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://upscstudytracker.co.in/blog/${slug}.html" }
-}
-</script>
+${schema}
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#08040F;--bg-2:#0F0818;--card:#141024;--card-2:#1C1630;--border:rgba(255,255,255,.06);--border-2:rgba(255,255,255,.12);--text:#FFF;--text-2:#A99BC7;--text-3:#645682;--pink:#EC4899;--purple:#A855F7;--amber:#FBBF24;--emerald:#34D399;--grad-1:linear-gradient(135deg,#8B5CF6,#EC4899)}
@@ -663,6 +740,10 @@ ul,ol{margin:16px 0 20px 24px;color:var(--text-2)}
 li{margin-bottom:10px;line-height:1.7}
 strong{color:var(--text);font-weight:700}
 blockquote{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(236,72,153,.05));border-left:4px solid var(--purple);padding:18px 24px;border-radius:10px;margin:24px 0;color:var(--text-2);font-style:italic}
+
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border-2);padding:10px 14px;text-align:left;color:var(--text-2)}
+th{background:var(--card-2);color:var(--text)}
 
 .callout{background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(236,72,153,.06));border:1px solid rgba(168,85,247,.3);border-left:4px solid var(--purple);border-radius:12px;padding:20px 24px;margin:28px 0;color:var(--text-2)}
 .callout strong{color:var(--purple)}
@@ -722,32 +803,37 @@ ${NAVBAR_HTML}
 <article class="article">
   <div class="container">
     <div class="breadcrumb">
-      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>${title}</span>
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>${safeTitle}</span>
     </div>
 
-    <h1>${title}</h1>
+    <h1>${safeTitle}</h1>
 
     <div class="meta">
       <span>📅 ${dateStr}</span>
-      <span>⏱️ 8 min read</span>
+      <span>⏱️ ${readMins} min read</span>
       <span>✍️ UPSC Tracker Team</span>
     </div>
 
+    ${heroHtml}
+
     ${content}
 
-  <strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a> — includes timer, syllabus tracker, revision scheduler, PYQ tracker, and more.
+    <p><strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a>, with timer, syllabus tracker, revision scheduler and PYQ tracker.</p>
 
     <div class="read-next">
       <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
       <ul style="list-style:none;margin:0;padding:0">
         ${readNextList}
       </ul>
+    </div>
+
     <div class="cta-box">
       <h3>🎯 Start Tracking Your UPSC Prep Today</h3>
-      <p>Free UPSC Study Tracker — timer, syllabus, revisions, PYQs — all in one place.</p>
+      <p>Free UPSC Study Tracker: timer, syllabus, revisions, PYQs, all in one place.</p>
       <a href="/app.html" class="cta-btn">🚀 Start Free Now</a>
-    </div>        </div>
-      </article>
+    </div>
+  </div>
+</article>
 
 ${FOOTER_HTML}
 
@@ -789,6 +875,8 @@ ${MOBILE_DRAWER_JS}
 /* ═══════════════════════════════════════════════════════════
    PROMPT
    ═══════════════════════════════════════════════════════════ */
+const STRUGGLE_HEADING = 'Why Aspirants Struggle With This Topic';
+
 function buildPrompt(topic) {
   return `You are a senior Indian UPSC educator and editorial writer for a UPSC study blog. Readers are UPSC CSE aspirants, many of them beginners and working professionals.
 
@@ -809,6 +897,7 @@ NO FABRICATED EXPERIENCE
 - Do not invent personal stories, attempts, failures, results, talks with friends or teachers, testimonials, success stories, toppers' quotes, or claims of clearing UPSC. Do not attribute quotes to anyone unless it is a famous line you are certain of.
 
 ACCURACY (more important than length)
+- Use Google Search to verify every case name, article number, committee, scheme, report and year before writing it. Prefer official sources (PIB, PRS India, indiacode.nic.in, sci.gov.in, ministry websites). If you cannot verify something, leave it out or stay general.
 - Follow the real UPSC CSE syllabus and keep GS-I, II, III, IV topics separate.
 - Use correct article numbers, schedules, case names, laws, institutions, committees and schemes. If unsure of a number, year or name, leave it out or stay general.
 - Never invent statistics, dates, reports, scheme names or citations. No "studies show" or "according to a recent survey". No percentages about aspirants or toppers.
@@ -831,13 +920,14 @@ The page already has a call to action. Do not name any product, brand, website o
 
 OUTPUT FORMAT
 - Output only the article body as HTML. No DOCTYPE, html, head, body, style, script or h1 tags, no markdown, no code fences, no commentary.
-- Allowed tags only: h2, h3, p, ul, ol, li, strong, em, blockquote. No attributes, classes, links or images. English only.
+- Allowed tags only: h2, h3, p, ul, ol, li, strong, em, blockquote, table, thead, tbody, tr, th, td. No attributes, classes, links or images. English only.
+- Where the topic naturally compares things (types, amendments, dynasties, articles, institutions), include one table using table, thead, tbody, tr, th, td. Maximum 5 rows. Only put facts you verified with search. No table for topics with nothing to compare.
 - About 1000 to 1300 words, no filler.
 
 REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two bracketed titles with specific headings for this topic (never "Section 1" or "Section 2").
 <h2>Introduction</h2> Two short paragraphs: what the topic is, why it matters for UPSC and which stage or paper, what the reader gets. No dramatic hook.
-<h2>[Relevant Section 1 Title]</h2> The core of the topic, with h3 subsections, lists or a blockquote where useful.
-<h2>My Personal Struggle</h2> An empathetic editorial section on a recognisable challenge aspirants face with this topic or this part of preparation (for example, a working aspirant who struggles to stay consistent after coming home tired). Present it as a common pattern ("Many aspirants...", "Consider an aspirant who..."), never as the author's own experience. Honest and relatable, then lead to what helps. Two to four short paragraphs.
+<h2>[Relevant Section 1 Title]</h2> The core of the topic, with h3 subsections, lists, a table or a blockquote where useful.
+<h2>${STRUGGLE_HEADING}</h2> An empathetic editorial section on a recognisable challenge aspirants face with this topic or this part of preparation (for example, a working aspirant who struggles to stay consistent after coming home tired). Present it as a common pattern ("Many aspirants...", "Consider an aspirant who..."), never as the author's own experience. Honest and relatable, then lead to what helps. Two to four short paragraphs.
 <h2>[Relevant Section 2 Title]</h2> Practical application: how to study or revise it, how to answer questions on it, a sample structure or example, common mistakes, good sources.
 <h2>Pro Tips</h2> An <ol> of five to seven specific tips for this topic, one or two sentences each.
 <h2>Frequently Asked Questions</h2> Exactly three real questions, each as <h3>Question?</h3> followed by <p>answer in two or three sentences</p>.
@@ -953,8 +1043,41 @@ const MOTIVATIONAL_PATTERNS = [
   /success (?:is|comes) (?:not|to)/i,
 ];
 
-const ALLOWED_TAGS = ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'br'];
-const BALANCED_TAGS = ['h2', 'h3', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote'];
+const ALLOWED_TAGS = [
+  'h2',
+  'h3',
+  'p',
+  'ul',
+  'ol',
+  'li',
+  'strong',
+  'em',
+  'blockquote',
+  'br',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+];
+const BALANCED_TAGS = [
+  'h2',
+  'h3',
+  'p',
+  'ul',
+  'ol',
+  'li',
+  'strong',
+  'em',
+  'blockquote',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+];
 
 function validateArticle(content, finishReason) {
   const critical = [];
@@ -1006,7 +1129,7 @@ function validateArticle(content, finishReason) {
   const h2s = [...content.matchAll(/<h2>([\s\S]*?)<\/h2>/gi)].map((m) => m[1].trim());
   const fixed = {
     0: 'Introduction',
-    2: 'My Personal Struggle',
+    2: STRUGGLE_HEADING,
     4: 'Pro Tips',
     5: 'Frequently Asked Questions',
     6: 'Conclusion',
@@ -1116,30 +1239,24 @@ Write the complete article again from the beginning. Fix every problem, keep the
 }
 
 /* ═══════════════════════════════════════════════════════════
-   GROQ REQUEST
+   GEMINI REQUEST (with Google Search grounding)
    ═══════════════════════════════════════════════════════════ */
 async function requestCompletion(messages) {
   let lastError = null;
+  const prompt = messages.map((m) => m.content).join('\n\n');
 
   for (const model of MODELS) {
     try {
       console.log(`🔄 Trying: ${model}`);
-      const body = {
-        model: model,
-        messages: messages,
-        temperature: 0.7,
-        max_tokens: 5000,
-      };
-      if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
-
-      const response = await fetch(API_URL, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${API_KEY}`,
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(180000),
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 12000 },
+        }),
+        signal: AbortSignal.timeout(240000),
       });
 
       if (!response.ok) {
@@ -1158,16 +1275,16 @@ async function requestCompletion(messages) {
       }
 
       const data = await response.json();
-      const choice = data && data.choices && data.choices[0];
-      const text = choice && choice.message && choice.message.content;
-      if (typeof text !== 'string' || !text.trim()) {
+      const cand = data && data.candidates && data.candidates[0];
+      const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
+      if (!text.trim()) {
         console.log(`❌ Empty response from ${model}`);
         lastError = `${model}: empty response`;
         continue;
       }
 
       console.log(`✅ Success: ${model}`);
-      return { text, finishReason: choice.finish_reason, model };
+      return { text, finishReason: cand.finishReason === 'MAX_TOKENS' ? 'length' : 'stop', model };
     } catch (e) {
       console.log(`❌ Error: ${e.message}`);
       lastError = e.message;
@@ -1182,7 +1299,7 @@ async function requestCompletion(messages) {
    ═══════════════════════════════════════════════════════════ */
 async function main() {
   try {
-    if (!API_KEY) throw new Error('GROQ_API_KEY environment variable is not set.');
+    if (!API_KEY) throw new Error('GEMINI_API_KEY environment variable is not set.');
 
     const topic = pickTopic();
     if (!topic) return;
@@ -1238,8 +1355,10 @@ async function main() {
     }
 
     const content = best.content;
+    const readMins = Math.max(3, Math.round(countWords(content) / 200));
+    const hero = await fetchHeroImage(topic, slug);
 
-    const descMatch = best.content.match(/<p[^>]*>([^<]+)<\/p>/i);
+    const descMatch = content.match(/<p[^>]*>([^<]+)<\/p>/i);
     let description = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
     if (description.length > 155) {
       description =
@@ -1258,6 +1377,8 @@ async function main() {
       dateStr,
       slug,
       readNext,
+      readMins,
+      hero,
     });
 
     if (!fs.existsSync('blog')) fs.mkdirSync('blog');
