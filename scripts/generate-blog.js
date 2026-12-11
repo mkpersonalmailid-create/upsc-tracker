@@ -415,9 +415,9 @@ async function fetchHeroImage(topic, slug) {
     const buf = Buffer.from(await imgResponse.arrayBuffer());
 
     // Optional: Basic size check to avoid saving tiny error pages
-    if (buf.length < 1024) {
-      // Less than 1KB is likely not a real image
-      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted.`);
+    // ✅ FIX: 5KB se chhoti file ko reject karein (error pages/sirf headers)
+    if (buf.length < 5000) {
+      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted. Skipping.`);
       return null;
     }
 
