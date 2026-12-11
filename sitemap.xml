@@ -728,25 +728,25 @@
 
   <!-- Static Pages -->
   <url>
-    <loc>https://upscstudytracker.co.in/about.html</loc>
+    <loc>https://upscstudytracker.co.in/about</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://upscstudytracker.co.in/contact.html</loc>
+    <loc>https://upscstudytracker.co.in/contact</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://upscstudytracker.co.in/privacy.html</loc>
+    <loc>https://upscstudytracker.co.in/privacy</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://upscstudytracker.co.in/terms.html</loc>
+    <loc>https://upscstudytracker.co.in/terms</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
