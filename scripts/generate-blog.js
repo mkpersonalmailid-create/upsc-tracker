@@ -9,8 +9,8 @@ const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
 
 const MODELS = [
   process.env.GEMINI_MODEL,
-  'deepseek/deepseek-chat-v3.1:free', // Fallback ke liye
-  'qwen/qwen3.6-plus:free', // Dusra fallback
+  'deepseek/deepseek-chat', // सही DeepSeek ID
+  'qwen/qwen3.6-plus-preview:free', // सही Qwen ID
 ].filter(Boolean);
 
 const LOGO_URL = 'https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png';
