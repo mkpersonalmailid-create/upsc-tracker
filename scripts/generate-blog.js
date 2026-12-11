@@ -5,7 +5,7 @@ const path = require('path');
 
 // Purani line: const API_KEY = process.env.GEMINI_API_KEY;
 const API_KEY = process.env.OPENROUTER_API_KEY;
-const PIXABAY_KEY = process.env.PIXABAY_API_KEY; // optional
+const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
 
 const MODELS = [
   process.env.GEMINI_MODEL,
@@ -369,55 +369,48 @@ function pickTopic() {
 
 // Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)
 async function fetchHeroImage(topic, slug) {
-  if (!PIXABAY_KEY) {
-    console.log('ℹ️ PIXABAY_API_KEY not set, skipping hero image');
+  const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
+  if (!UNSPLASH_KEY) {
+    console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
     return null;
   }
   try {
-    const params = new URLSearchParams({
-      key: PIXABAY_KEY,
-      q: 'study books',
-      image_type: 'photo',
-      orientation: 'horizontal',
-      category: 'education',
-      min_width: '1000',
-      safesearch: 'true',
-      per_page: '30',
-    });
-    const r = await fetch(`https://pixabay.com/api/?${params}`, { signal: AbortSignal.timeout(20000) });
+    const query = encodeURIComponent('study books education');
+    const r = await fetch(
+      `https://api.unsplash.com/photos/random?query=${query}&orientation=landscape&client_id=${UNSPLASH_KEY}`,
+      {
+        signal: AbortSignal.timeout(20000),
+      },
+    );
+
     if (!r.ok) {
-      console.log(`⚠️ Pixabay failed: ${r.status}`);
+      console.log(`⚠️ Unsplash API failed: ${r.status}`);
       return null;
     }
-    const d = await r.json();
-    const hits = d.hits || [];
-    if (!hits.length) return null;
-    const p = hits[Math.floor(Math.random() * hits.length)];
 
-    // ✅ FIX 1: Download with redirect handling and binary safety
-    const imgResponse = await fetch(p.largeImageURL, {
+    const data = await r.json();
+    if (!data || !data.urls || !data.urls.regular) {
+      console.log('⚠️ No image data received from Unsplash');
+      return null;
+    }
+
+    const imgUrl = data.urls.regular;
+    const creditName = data.user ? data.user.name : 'Unsplash';
+    const creditUrl = data.user ? data.user.links.html : 'https://unsplash.com';
+
+    const imgResponse = await fetch(imgUrl, {
       signal: AbortSignal.timeout(30000),
-      redirect: 'follow', // Ensure redirects are followed
+      redirect: 'follow',
     });
 
-    // ✅ FIX 2: Validate response status and content-type
     if (!imgResponse.ok) {
       console.log(`⚠️ Image download failed: ${imgResponse.status}`);
       return null;
     }
-    const contentType = imgResponse.headers.get('content-type');
-    if (!contentType || !contentType.startsWith('image/')) {
-      console.log(`⚠️ Downloaded content is not an image: ${contentType}`);
-      return null;
-    }
 
-    // ✅ FIX 3: Use arrayBuffer() for binary data
     const buf = Buffer.from(await imgResponse.arrayBuffer());
-
-    // Optional: Basic size check to avoid saving tiny error pages
-    // ✅ FIX: 5KB se chhoti file ko reject karein (error pages/sirf headers)test
     if (buf.length < 5000) {
-      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted. Skipping.`);
+      console.log(`⚠️ Downloaded image is too small (${buf.length} bytes), likely corrupted.`);
       return null;
     }
 
@@ -429,8 +422,8 @@ async function fetchHeroImage(topic, slug) {
       url: `/images/blog/${fileName}`,
       ogUrl: `${SITE}/images/blog/${fileName}`,
       alt: escapeHtml(`${topic} study guide`),
-      credit: escapeHtml(p.user || 'Pixabay'),
-      creditUrl: p.pageURL,
+      credit: escapeHtml(creditName),
+      creditUrl: creditUrl,
     };
   } catch (e) {
     console.log(`⚠️ Hero image skipped: ${e.message}`);
