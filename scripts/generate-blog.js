@@ -1241,59 +1241,76 @@ Write the complete article again from the beginning. Fix every problem, keep the
 /* ═══════════════════════════════════════════════════════════
    GEMINI REQUEST (with Google Search grounding)
    ═══════════════════════════════════════════════════════════ */
+// ⏳ Wait karne ke liye helper function
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function requestCompletion(messages) {
   let lastError = null;
   const prompt = messages.map((m) => m.content).join('\n\n');
+  const MAX_RETRIES = 3;
 
   for (const model of MODELS) {
-    try {
-      console.log(`🔄 Trying: ${model}`);
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          tools: [{ google_search: {} }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 12000 },
-        }),
-        signal: AbortSignal.timeout(240000),
-      });
+    for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        console.log(`🔄 Trying: ${model} (Attempt ${attempt}/${MAX_RETRIES})`);
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              tools: [{ google_search: {} }],
+              generationConfig: { temperature: 0.3, maxOutputTokens: 12000 },
+            }),
+            signal: AbortSignal.timeout(240000),
+          },
+        );
 
-      if (!response.ok) {
-        let detail = '';
-        try {
-          const err = await response.json();
-          detail = String((err && err.error && err.error.message) || '')
-            .replace(/\s+/g, ' ')
-            .slice(0, 200);
-        } catch (_) {
-          /* ignore */
+        if (!response.ok) {
+          let detail = '';
+          try {
+            const err = await response.json();
+            detail = String((err && err.error && err.error.message) || '')
+              .replace(/\s+/g, ' ')
+              .slice(0, 200);
+          } catch (_) {}
+
+          // 🚨 Agar 429 (Rate Limit) aaya, toh wait karein
+          if (response.status === 429) {
+            console.log(`⏳ Rate limit hit (429). Waiting ${15 * attempt} seconds before retrying...`);
+            await sleep(15000 * attempt); // Pehli baar 15s, phir 30s, phir 45s
+            lastError = `${model}: 429 Too Many Requests`;
+            continue; // Wahi model dobara try karega
+          }
+
+          console.log(`❌ Failed: ${response.status}${detail ? ' - ' + detail : ''}`);
+          lastError = `${model}: ${response.status}`;
+          break; // Agar 429 nahi hai (jaise 404/400), toh next model par jayein
         }
-        console.log(`❌ Failed: ${response.status}${detail ? ' - ' + detail : ''}`);
-        lastError = `${model}: ${response.status}`;
-        continue;
-      }
 
-      const data = await response.json();
-      const cand = data && data.candidates && data.candidates[0];
-      const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
-      if (!text.trim()) {
-        console.log(`❌ Empty response from ${model}`);
-        lastError = `${model}: empty response`;
-        continue;
-      }
+        const data = await response.json();
+        const cand = data && data.candidates && data.candidates[0];
+        const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || '').join('');
 
-      console.log(`✅ Success: ${model}`);
-      return { text, finishReason: cand.finishReason === 'MAX_TOKENS' ? 'length' : 'stop', model };
-    } catch (e) {
-      console.log(`❌ Error: ${e.message}`);
-      lastError = e.message;
+        if (!text.trim()) {
+          console.log(`❌ Empty response from ${model}`);
+          lastError = `${model}: empty response`;
+          break;
+        }
+
+        console.log(`✅ Success: ${model}`);
+        return { text, finishReason: cand.finishReason === 'MAX_TOKENS' ? 'length' : 'stop', model };
+      } catch (e) {
+        console.log(`❌ Error: ${e.message}`);
+        lastError = e.message;
+        await sleep(5000); // Network error par 5 second wait
+      }
     }
   }
 
   throw new Error(`All models failed. Last: ${lastError}`);
 }
-
 /* ═══════════════════════════════════════════════════════════
    MAIN
    ═══════════════════════════════════════════════════════════ */
