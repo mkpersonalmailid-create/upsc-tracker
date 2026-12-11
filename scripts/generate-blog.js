@@ -367,7 +367,7 @@ function pickTopic() {
   return available[Math.floor(Math.random() * available.length)];
 }
 
-// Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)
+// Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)))
 async function fetchHeroImage(topic, slug) {
   if (!UNSPLASH_KEY) {
     console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
