@@ -369,7 +369,6 @@ function pickTopic() {
 
 // Pixabay photo, downloaded into the repo (Pixabay does not allow permanent hotlinking)
 async function fetchHeroImage(topic, slug) {
-  const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY;
   if (!UNSPLASH_KEY) {
     console.log('ℹ️ UNSPLASH_ACCESS_KEY not set, skipping hero image');
     return null;
