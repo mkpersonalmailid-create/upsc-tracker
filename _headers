@@ -35,6 +35,9 @@
 /blog/*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+  /blog/*
+  Content-Type: text/html
+
 # ═══════════════════════════════════════════════════════════════
 # SEO FILES — 1 day cache
 # ═══════════════════════════════════════════════════════════════
