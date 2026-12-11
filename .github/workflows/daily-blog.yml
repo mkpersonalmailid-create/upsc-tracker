@@ -28,7 +28,7 @@ jobs:
       - name: 🤖 Generate blog post using AI
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }} # <--- Naya add karein
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }} # <--- यह लाइन सबसे ज़रूरी है
+
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: node scripts/generate-blog.js
 
