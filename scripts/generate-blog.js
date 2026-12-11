@@ -3,17 +3,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = process.env.GROQ_API_KEY;
-const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const API_KEY = process.env.GEMINI_API_KEY;
 
-const MODELS = [
-  'llama-3.3-70b-versatile',
-  'llama-3.1-70b-versatile',
-  'openai/gpt-oss-120b',
-  'llama-3.1-8b-instant',
-  'gemma2-9b-it',
-  'openai/gpt-oss-20b',
-];
+const MODELS = ['gemini-2.5-flash']; // AI Studio me current model naam check kar lena
 
 /* ═══════════════════════════════════════════════════════════
    TOPICS: library across 24 categories
@@ -729,25 +721,28 @@ ${NAVBAR_HTML}
 
     <div class="meta">
       <span>📅 ${dateStr}</span>
-      <span>⏱️ 8 min read</span>
+      <span>⏱️ ${readMins} min read</span>
       <span>✍️ UPSC Tracker Team</span>
     </div>
 
     ${content}
 
-  <strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a> — includes timer, syllabus tracker, revision scheduler, PYQ tracker, and more.
+      <p><strong>💡 Pro Tip:</strong> Track your UPSC preparation with our free <a href="/app.html">UPSC Study Tracker app</a>, with timer, syllabus tracker, revision scheduler and PYQ tracker.</p>
 
     <div class="read-next">
       <h3 style="margin:0 0 16px;font-size:1.1rem;color:var(--text)">📚 Read Next</h3>
       <ul style="list-style:none;margin:0;padding:0">
         ${readNextList}
       </ul>
+    </div>
+
     <div class="cta-box">
       <h3>🎯 Start Tracking Your UPSC Prep Today</h3>
-      <p>Free UPSC Study Tracker — timer, syllabus, revisions, PYQs — all in one place.</p>
+      <p>Free UPSC Study Tracker: timer, syllabus, revisions, PYQs, all in one place.</p>
       <a href="/app.html" class="cta-btn">🚀 Start Free Now</a>
-    </div>        </div>
-      </article>
+    </div>
+  </div>
+</article>
 
 ${FOOTER_HTML}
 
@@ -810,6 +805,7 @@ NO FABRICATED EXPERIENCE
 
 ACCURACY (more important than length)
 - Follow the real UPSC CSE syllabus and keep GS-I, II, III, IV topics separate.
+- Use Google Search to verify every case name, article number, committee, scheme and year before writing it. Prefer official sources (PIB, PRS India, indiacode.nic.in, sci.gov.in). If you cannot verify something, leave it out.
 - Use correct article numbers, schedules, case names, laws, institutions, committees and schemes. If unsure of a number, year or name, leave it out or stay general.
 - Never invent statistics, dates, reports, scheme names or citations. No "studies show" or "according to a recent survey". No percentages about aspirants or toppers.
 - For anything that changes often (notification details, cut-offs, scheme allocations, latest reports), say so and point to the official source (UPSC notification, concerned ministry, PIB).
@@ -837,7 +833,7 @@ OUTPUT FORMAT
 REQUIRED STRUCTURE: exactly these 7 h2 headings in this order. Replace the two bracketed titles with specific headings for this topic (never "Section 1" or "Section 2").
 <h2>Introduction</h2> Two short paragraphs: what the topic is, why it matters for UPSC and which stage or paper, what the reader gets. No dramatic hook.
 <h2>[Relevant Section 1 Title]</h2> The core of the topic, with h3 subsections, lists or a blockquote where useful.
-<h2>My Personal Struggle</h2> An empathetic editorial section on a recognisable challenge aspirants face with this topic or this part of preparation (for example, a working aspirant who struggles to stay consistent after coming home tired). Present it as a common pattern ("Many aspirants...", "Consider an aspirant who..."), never as the author's own experience. Honest and relatable, then lead to what helps. Two to four short paragraphs.
+<h2>Why Aspirants Struggle With This Topic</h2> An empathetic editorial section on a recognisable challenge aspirants face with this topic or this part of preparation (for example, a working aspirant who struggles to stay consistent after coming home tired). Present it as a common pattern ("Many aspirants...", "Consider an aspirant who..."), never as the author's own experience. Honest and relatable, then lead to what helps. Two to four short paragraphs.
 <h2>[Relevant Section 2 Title]</h2> Practical application: how to study or revise it, how to answer questions on it, a sample structure or example, common mistakes, good sources.
 <h2>Pro Tips</h2> An <ol> of five to seven specific tips for this topic, one or two sentences each.
 <h2>Frequently Asked Questions</h2> Exactly three real questions, each as <h3>Question?</h3> followed by <p>answer in two or three sentences</p>.
@@ -1120,25 +1116,19 @@ Write the complete article again from the beginning. Fix every problem, keep the
    ═══════════════════════════════════════════════════════════ */
 async function requestCompletion(messages) {
   let lastError = null;
+  const prompt = messages.map((m) => m.content).join('\n\n');
 
   for (const model of MODELS) {
     try {
       console.log(`🔄 Trying: ${model}`);
-      const body = {
-        model: model,
-        messages: messages,
-        temperature: 0.7,
-        max_tokens: 5000,
-      };
-      if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
-
-      const response = await fetch(API_URL, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${API_KEY}`,
-        },
-        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 8000 },
+        }),
         signal: AbortSignal.timeout(180000),
       });
 
@@ -1146,37 +1136,33 @@ async function requestCompletion(messages) {
         let detail = '';
         try {
           const err = await response.json();
-          detail = String((err && err.error && err.error.message) || '')
+          detail = String(err?.error?.message || '')
             .replace(/\s+/g, ' ')
             .slice(0, 200);
-        } catch (_) {
-          /* ignore */
-        }
+        } catch (_) {}
         console.log(`❌ Failed: ${response.status}${detail ? ' - ' + detail : ''}`);
         lastError = `${model}: ${response.status}`;
         continue;
       }
 
       const data = await response.json();
-      const choice = data && data.choices && data.choices[0];
-      const text = choice && choice.message && choice.message.content;
-      if (typeof text !== 'string' || !text.trim()) {
+      const cand = data.candidates && data.candidates[0];
+      const text = (cand?.content?.parts || []).map((p) => p.text || '').join('');
+      if (!text.trim()) {
         console.log(`❌ Empty response from ${model}`);
         lastError = `${model}: empty response`;
         continue;
       }
 
       console.log(`✅ Success: ${model}`);
-      return { text, finishReason: choice.finish_reason, model };
+      return { text, finishReason: cand.finishReason === 'MAX_TOKENS' ? 'length' : 'stop', model };
     } catch (e) {
       console.log(`❌ Error: ${e.message}`);
       lastError = e.message;
     }
   }
-
   throw new Error(`All models failed. Last: ${lastError}`);
 }
-
 /* ═══════════════════════════════════════════════════════════
    MAIN
    ═══════════════════════════════════════════════════════════ */
@@ -1238,6 +1224,7 @@ async function main() {
     }
 
     const content = best.content;
+    const readMins = Math.max(3, Math.round(countWords(content) / 200));
 
     const descMatch = best.content.match(/<p[^>]*>([^<]+)<\/p>/i);
     let description = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
