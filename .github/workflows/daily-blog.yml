@@ -67,36 +67,21 @@ jobs:
             exit 0
           fi
 
-          # Backup new blog HTML files (not index.html)
-          mkdir -p /tmp/blog_backup
-          while IFS= read -r file; do
-            if [ -f "$file" ]; then
-              cp "$file" "/tmp/blog_backup/$(basename $file)"
-              echo "✅ Backed up: $file"
-            fi
-          done < /tmp/new_blogs.txt
-
-          # Also backup regenerated index + sitemap (so dev has updated listing)
-          cp blog/index.html /tmp/blog_backup/index.html 2>/dev/null || true
-          cp sitemap.xml /tmp/blog_backup/sitemap.xml 2>/dev/null || true
-
           # Switch to dev branch
           git fetch origin dev
           git checkout -B dev origin/dev
 
-          # Copy new blog HTML files
-          for f in /tmp/blog_backup/*.html; do
-            if [ -f "$f" ]; then
-              cp "$f" "blog/$(basename $f)"
-              echo "📄 Copied to dev: $(basename $f)"
+          # Copy new blog HTML files directly from main branch
+          while IFS= read -r file; do
+            if git cat-file -e "main:$file" 2>/dev/null; then
+              git checkout main -- "$file"
+              echo "📄 Copied to dev: $file"
             fi
-          done
+          done < /tmp/new_blogs.txt
 
-          # Copy sitemap
-          if [ -f /tmp/blog_backup/sitemap.xml ]; then
-            cp /tmp/blog_backup/sitemap.xml sitemap.xml
-            echo "📄 Copied sitemap.xml to dev"
-          fi
+          # Also copy regenerated index + sitemap from main
+          git checkout main -- blog/index.html 2>/dev/null || true
+          git checkout main -- sitemap.xml 2>/dev/null || true
 
           # Commit and push if there are changes
           git add blog/ images/blog/ sitemap.xml
