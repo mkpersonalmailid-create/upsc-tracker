@@ -30,7 +30,7 @@
 # BLOG — No cache (daily updates)
 # ═══════════════════════════════════════════════════════════════
 # BLOG — HTML serve karo, download mat karo
-/blog/*
+/blog/*.html
   Content-Type: text/html
   Cache-Control: public, max-age=0, must-revalidate
 
