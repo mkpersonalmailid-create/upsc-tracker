@@ -1,0 +1,72 @@
+<nav class="navbar" id="navbar">
+  <div class="wrap">
+    <div class="nav-inner">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Open menu"
+        onclick="
+          var d = document.getElementById('mobileDrawer'),
+            b = document.getElementById('mobileDrawerBackdrop');
+          if (d && b) {
+            var o = d.classList.toggle('open');
+            b.classList.toggle('open', o);
+            document.body.style.overflow = o ? 'hidden' : '';
+          }
+        "
+      >
+        ☰
+      </button>
+      <a href="/" class="nav-logo">
+        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker" />
+        <span>UPSC Study Tracker</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="{{HOME_ACTIVE}}">Home</a>
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#comparison">Compare</a>
+        <a href="/blog/" class="{{BLOG_ACTIVE}}">Blog</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+            Features <span class="nav-badge-new">NEW</span> ▾
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/?tab=home#preview"><strong>Home Command Center</strong></a>
+            <a href="/?tab=study#preview"><strong>Study Timer &amp; PiP</strong></a>
+            <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong></a>
+            <a href="/?tab=calendar#preview"><strong>Study Calendar</strong></a>
+            <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong></a>
+            <a href="/#partner"
+              ><strong>Study With Partner <span class="nav-badge-new">NEW</span></strong></a
+            >
+            <a href="/?tab=insights#preview"><strong>Smart Insights</strong></a>
+            <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong></a>
+          </div>
+        </div>
+        <!-- Study Guides Dropdown (no .html) -->
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Study Guides ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="/study-guides/prelims-strategy"><strong>Prelims Strategy</strong></a>
+            <a href="/study-guides/mains-strategy"><strong>Mains Strategy</strong></a>
+            <a href="/study-guides/revision-guide"><strong>Revision Guide</strong></a>
+            <a href="/study-guides/essay-writing"><strong>Essay Writing</strong></a>
+            <a href="/study-guides/ncert-books"><strong>NCERT Books</strong></a>
+            <a href="/study-guides/optional-subjects"><strong>Optional Subjects</strong></a>
+          </div>
+        </div>
+        <a href="/#faq">FAQ</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light/dark theme"
+          title="Toggle theme"
+        ></button>
+        <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
+      </div>
+    </div>
+  </div>
+</nav>
