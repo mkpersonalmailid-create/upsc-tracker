@@ -29,14 +29,12 @@
 # ═══════════════════════════════════════════════════════════════
 # BLOG — No cache (daily updates)
 # ═══════════════════════════════════════════════════════════════
+/# BLOG — No cache (daily updates)
 /blog/
   Cache-Control: public, max-age=0, must-revalidate
 
-/blog/*.html
+/blog/*
   Cache-Control: public, max-age=0, must-revalidate
-
-  /blog/*
-  Content-Type: text/html
 
 # ═══════════════════════════════════════════════════════════════
 # SEO FILES — 1 day cache
