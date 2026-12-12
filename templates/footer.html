@@ -1,152 +1,154 @@
 <style>
-  /* --- FOOTER CSS (Extracted from about.html) --- */
+  /* --- BULLETPROOF FOOTER CSS --- */
   footer {
-    padding: 100px 0 40px;
-    border-top: 1px solid var(--border, #2a1e42);
-    background: var(--bg-2, #120a1e);
-    position: relative;
-    z-index: 1;
-    color: var(--text, #fff);
-    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-2, #120a1e) !important;
+    border-top: 1px solid var(--border, #2a1e42) !important;
+    padding: 100px 0 40px !important;
+    text-align: left !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.83rem !important;
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: 60px !important;
+    width: 100% !important;
   }
-  .wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-    width: 100%;
+  footer .wrap {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    width: 100% !important;
   }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 60px;
-    margin-bottom: 64px;
-    text-align: left;
+  footer .footer-grid {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr 1fr 1fr !important;
+    gap: 60px !important;
+    margin-bottom: 64px !important;
+    text-align: left !important;
   }
-  .footer-brand img {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+  footer .footer-brand img {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 14px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4) !important;
   }
-  .footer-brand p {
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.9rem;
-    max-width: 320px;
-    line-height: 1.7;
-    margin-bottom: 24px;
+  footer .footer-brand p {
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.9rem !important;
+    max-width: 320px !important;
+    line-height: 1.7 !important;
+    margin-bottom: 24px !important;
   }
-  .footer-social {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+  footer .footer-social {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
   }
-  .footer-social a {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--card, #171026);
-    border: 1px solid var(--border, #2a1e42);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-2, #b8a8d9);
-    transition: all 0.3s ease;
-    text-decoration: none;
+  footer .footer-social a {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    background: var(--card, #171026) !important;
+    border: 1px solid var(--border, #2a1e42) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-2, #b8a8d9) !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
   }
-  .footer-social a svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+  footer .footer-social a svg {
+    width: 20px !important;
+    height: 20px !important;
+    fill: currentColor !important;
   }
-  .footer-social a:hover {
-    background: var(--grad-1, linear-gradient(135deg, #8b5cf6, #ec4899));
-    color: #fff;
-    border-color: transparent;
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45);
+  footer .footer-social a:hover {
+    background: var(--grad-1, linear-gradient(135deg, #8b5cf6, #ec4899)) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    transform: translateY(-3px) scale(1.06) !important;
+    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45) !important;
   }
-  .footer-col h4 {
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text, #fff);
-    margin-bottom: 22px;
+  footer .footer-col h4 {
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--text, #fff) !important;
+    margin-bottom: 22px !important;
+    margin-top: 0 !important;
   }
-  .footer-col a {
-    display: block;
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.9rem;
-    margin-bottom: 14px;
-    transition: all 0.3s ease;
-    text-decoration: none;
+  footer .footer-col a {
+    display: block !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.9rem !important;
+    margin-bottom: 14px !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
   }
-  .footer-col a:hover {
-    color: var(--purple, #a855f7);
-    transform: translateX(4px);
+  footer .footer-col a:hover {
+    color: var(--purple, #a855f7) !important;
+    transform: translateX(4px) !important;
   }
-  .footer-bottom {
-    padding-top: 36px;
-    border-top: 1px solid var(--border, #2a1e42);
-    text-align: center;
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.85rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  /* Light Theme Overrides for Footer */
-  html[data-theme='light'] footer {
-    background: #f8fafc;
-    border-top-color: rgba(15, 23, 42, 0.1);
-  }
-  html[data-theme='light'] .footer-brand p,
-  html[data-theme='light'] .footer-col a,
-  html[data-theme='light'] .footer-bottom {
-    color: #475569;
-  }
-  html[data-theme='light'] .footer-col h4 {
-    color: #0f172a;
-  }
-  html[data-theme='light'] .footer-social a {
-    background: #fff;
-    border-color: rgba(15, 23, 42, 0.1);
-  }
-  html[data-theme='light'] .footer-social a:hover {
-    color: #fff;
+  footer .footer-bottom {
+    padding-top: 36px !important;
+    border-top: 1px solid var(--border, #2a1e42) !important;
+    text-align: center !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.85rem !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
   }
 
-  /* Mobile Responsive */
   @media (max-width: 768px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 44px;
+    footer .footer-grid {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 44px !important;
     }
   }
   @media (max-width: 640px) {
-    .footer-grid {
+    footer .footer-grid {
       grid-template-columns: repeat(3, 1fr) !important;
       gap: 24px 12px !important;
     }
-    .footer-brand {
+    footer .footer-brand {
       grid-column: 1/-1 !important;
       text-align: center !important;
     }
-    .footer-brand img {
+    footer .footer-brand img {
       margin-left: auto !important;
       margin-right: auto !important;
     }
-    .footer-brand p {
+    footer .footer-brand p {
       max-width: 100% !important;
       margin-left: auto !important;
       margin-right: auto !important;
     }
-    .footer-social {
+    footer .footer-social {
       justify-content: center !important;
     }
+  }
+
+  html[data-theme='light'] footer {
+    background: #f8fafc !important;
+    border-top-color: rgba(15, 23, 42, 0.1) !important;
+  }
+  html[data-theme='light'] footer .footer-brand p,
+  html[data-theme='light'] footer .footer-col a,
+  html[data-theme='light'] footer .footer-bottom {
+    color: #475569 !important;
+  }
+  html[data-theme='light'] footer .footer-col h4 {
+    color: #0f172a !important;
+  }
+  html[data-theme='light'] footer .footer-social a {
+    background: #fff !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+  }
+  html[data-theme='light'] footer .footer-social a:hover {
+    color: #fff !important;
   }
 </style>
 
@@ -195,6 +197,16 @@
             ><svg viewBox="0 0 24 24">
               <path
                 d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              /></svg
+          ></a>
+          <a
+            href="https://www.reddit.com/submit?url=https%3A%2F%2Fupscstudytracker.co.in&title=Free%20UPSC%20Study%20Tracker"
+            target="_blank"
+            rel="noopener"
+            title="Reddit"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.561-1.249-1.249-1.249zm-5.466 3.321a.32.32 0 0 0-.217.062c-.005.005-.041.037-.041.074 0 .035.031.078.043.091.82.816 2.192 1.066 3.431 1.066 1.24 0 2.61-.25 3.432-1.066.012-.013.043-.056.043-.091 0-.037-.036-.069-.041-.074a.32.32 0 0 0-.217-.062.352.352 0 0 0-.143.036c-.729.329-1.585.487-2.533.487-.947 0-1.803-.158-2.533-.487a.352.352 0 0 0-.143-.036z"
               /></svg
           ></a>
         </div>
