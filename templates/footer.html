@@ -1,16 +1,20 @@
 <style>
-  /* --- FOOTER CSS --- */
+  /* --- BULLETPROOF FOOTER CSS --- */
   footer {
-    background: var(--bg-2, #120a1e);
-    border-top: 1px solid var(--border, #2a1e42);
-    padding: 100px 0 40px;
-    text-align: left;
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.83rem;
-    position: relative;
-    z-index: 1;
-    margin-top: 60px;
-    width: 100%;
+    background: var(--bg-2, #120a1e) !important;
+    border-top: 1px solid var(--border, #2a1e42) !important;
+    padding: 100px 0 40px !important;
+    text-align: left !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.83rem !important;
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: 60px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  footer * {
+    box-sizing: border-box !important;
   }
   footer .wrap {
     max-width: 1400px !important;
@@ -26,80 +30,83 @@
     text-align: left !important;
   }
   footer .footer-brand img {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 14px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4) !important;
   }
   footer .footer-brand p {
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.9rem;
-    max-width: 320px;
-    line-height: 1.7;
-    margin-bottom: 24px;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.9rem !important;
+    max-width: 320px !important;
+    line-height: 1.7 !important;
+    margin-bottom: 24px !important;
   }
   footer .footer-social {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
   }
   footer .footer-social a {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--card, #171026);
-    border: 1px solid var(--border, #2a1e42);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-2, #b8a8d9);
-    transition: all 0.3s ease;
-    text-decoration: none;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    background: var(--card, #171026) !important;
+    border: 1px solid var(--border, #2a1e42) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-2, #b8a8d9) !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
   }
   footer .footer-social a svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+    width: 20px !important;
+    height: 20px !important;
+    fill: currentColor !important;
   }
   footer .footer-social a:hover {
-    background: var(--grad-1, linear-gradient(135deg, #8b5cf6, #ec4899));
-    color: #fff;
-    border-color: transparent;
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45);
+    background: var(--grad-1, linear-gradient(135deg, #8b5cf6, #ec4899)) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    transform: translateY(-3px) scale(1.06) !important;
+    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45) !important;
   }
   footer .footer-col h4 {
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text, #fff);
-    margin-bottom: 22px;
-    margin-top: 0;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--text, #fff) !important;
+    margin-bottom: 22px !important;
+    margin-top: 0 !important;
   }
   footer .footer-col a {
-    display: block;
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.9rem;
-    margin-bottom: 14px;
-    transition: all 0.3s ease;
-    text-decoration: none;
+    display: block !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.9rem !important;
+    margin-bottom: 14px !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
   }
   footer .footer-col a:hover {
-    color: var(--purple, #a855f7);
-    transform: translateX(4px);
+    color: var(--purple, #a855f7) !important;
+    transform: translateX(4px) !important;
   }
+
+  /* Footer Bottom Center Fix */
   footer .footer-bottom {
-    padding-top: 36px;
-    border-top: 1px solid var(--border, #2a1e42);
-    text-align: center;
-    color: var(--text-3, #6e5f8c);
-    font-size: 0.85rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
+    padding-top: 36px !important;
+    border-top: 1px solid var(--border, #2a1e42) !important;
+    text-align: center !important;
+    color: var(--text-3, #6e5f8c) !important;
+    font-size: 0.85rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
   }
 
   @media (max-width: 960px) {
@@ -120,37 +127,37 @@
       text-align: center !important;
     }
     footer .footer-brand img {
-      margin-left: auto;
-      margin-right: auto;
+      margin-left: auto !important;
+      margin-right: auto !important;
     }
     footer .footer-brand p {
       max-width: 100% !important;
-      margin-left: auto;
-      margin-right: auto;
+      margin-left: auto !important;
+      margin-right: auto !important;
     }
     footer .footer-social {
-      justify-content: center;
+      justify-content: center !important;
     }
   }
 
   html[data-theme='light'] footer {
-    background: #f8fafc;
-    border-top-color: rgba(15, 23, 42, 0.1);
+    background: #f8fafc !important;
+    border-top-color: rgba(15, 23, 42, 0.1) !important;
   }
   html[data-theme='light'] footer .footer-brand p,
   html[data-theme='light'] footer .footer-col a,
   html[data-theme='light'] footer .footer-bottom {
-    color: #475569;
+    color: #475569 !important;
   }
   html[data-theme='light'] footer .footer-col h4 {
-    color: #0f172a;
+    color: #0f172a !important;
   }
   html[data-theme='light'] footer .footer-social a {
-    background: #fff;
-    border-color: rgba(15, 23, 42, 0.1);
+    background: #fff !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
   }
   html[data-theme='light'] footer .footer-social a:hover {
-    color: #fff;
+    color: #fff !important;
   }
 </style>
 
