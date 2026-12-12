@@ -1,5 +1,5 @@
 <style>
-  /* --- BULLETPROOF NAVBAR CSS --- */
+  /* --- BULLETPROOF HEADER CSS --- */
   body {
     overflow-x: hidden !important;
   }
@@ -34,12 +34,14 @@
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
+    width: 100% !important;
   }
 
   .nav-logo {
     display: flex !important;
     align-items: center !important;
     gap: 12px !important;
+    flex-shrink: 0 !important;
     font-weight: 800 !important;
     font-size: 1.05rem !important;
     color: var(--text, #fff) !important;
@@ -63,6 +65,7 @@
     display: flex !important;
     align-items: center !important;
     gap: 32px !important;
+    margin-left: auto !important;
   }
   .nav-links a {
     font-size: 0.9rem !important;
@@ -91,6 +94,8 @@
     animation:
       ctaGradientShift 4s ease infinite,
       ctaPulseGlow 2.6s ease-in-out infinite !important;
+    display: inline-block !important;
+    text-decoration: none !important;
   }
   .nav-cta:hover {
     transform: translateY(-2px) !important;
