@@ -29,11 +29,13 @@
 # ═══════════════════════════════════════════════════════════════
 # BLOG — No cache (daily updates)
 # ═══════════════════════════════════════════════════════════════
-/# BLOG — No cache (daily updates)
-/blog/
+# BLOG — HTML serve karo, download mat karo
+/blog/*
+  Content-Type: text/html
   Cache-Control: public, max-age=0, must-revalidate
 
-/blog/*
+/blog/
+  Content-Type: text/html
   Cache-Control: public, max-age=0, must-revalidate
 
 # ═══════════════════════════════════════════════════════════════
