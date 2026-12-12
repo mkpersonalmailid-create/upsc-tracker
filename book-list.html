@@ -297,78 +297,497 @@
     </style>
   </head>
   <body>
-    <nav class="navbar" id="navbar">
-      <div class="wrap">
-        <div class="nav-inner">
-          <button
-            type="button"
-            class="mobile-menu-btn"
-            id="mobileMenuBtn"
-            aria-label="Open menu"
-            onclick="
-              var d = document.getElementById('mobileDrawer'),
-                b = document.getElementById('mobileDrawerBackdrop');
-              if (d && b) {
-                var o = d.classList.toggle('open');
-                b.classList.toggle('open', o);
-                document.body.style.overflow = o ? 'hidden' : '';
-              }
-            "
-          >
-            ☰
+    <style>
+  /* --- HEADER & NAVBAR CSS (Extracted from about.html) --- */
+  :root {
+    --max: 1400px;
+    --border: #2a1e42;
+    --border-2: #3d2c5e;
+    --text: #ffffff;
+    --text-2: #b8a8d9;
+    --text-3: #6e5f8c;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --grad-1: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 18px 0;
+    background: rgba(8, 4, 15, 0.5);
+    backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s var(--ios-ease);
+  }
+  .navbar.scrolled {
+    background: rgba(8, 4, 15, 0.88);
+    border-bottom-color: var(--border);
+    padding: 12px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  .nav-wrap {
+    max-width: 1400px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.3s var(--ios-spring);
+  }
+  .nav-logo:hover {
+    transform: scale(1.02);
+  }
+  .nav-logo img {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s;
+    white-space: nowrap !important;
+  }
+  .nav-links a:not(.nav-cta):hover,
+  .nav-links a.active {
+    color: var(--text);
+  }
+
+  .nav-cta {
+    background: var(--grad-1);
+    color: #fff !important;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    transition: all 0.3s var(--ios-spring);
+    white-space: nowrap !important;
+    animation: ctaPulseGlow 2.6s ease-in-out infinite !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(236, 72, 153, 0.55);
+    filter: brightness(1.08);
+  }
+  @keyframes ctaPulseGlow {
+    0%,
+    100% {
+      box-shadow:
+        0 4px 18px rgba(168, 85, 247, 0.45),
+        0 0 0 0 rgba(236, 72, 153, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 6px 26px rgba(236, 72, 153, 0.6),
+        0 0 0 6px rgba(236, 72, 153, 0);
+    }
+  }
+
+  /* Dropdowns */
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-dropdown-trigger {
+    background: transparent;
+    border: none;
+    color: var(--text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    white-space: nowrap !important;
+  }
+  .nav-dropdown-trigger:hover {
+    color: var(--text);
+  }
+  .nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    min-width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    box-shadow: var(--shadow-lg);
+    z-index: 10;
+  }
+  .nav-dropdown:hover .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nav-dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-2);
+    font-weight: 500;
+    text-align: left !important;
+    margin-left: 0 !important;
+  }
+  .nav-dropdown-menu a:hover {
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--text);
+  }
+  .nav-badge-new {
+    background: var(--pink);
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 900;
+    margin-left: 4px;
+  }
+
+  /* Theme Toggle */
+  .theme-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    width: 40px;
+    height: 22px;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .theme-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: var(--purple);
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  html[data-theme='light'] .theme-toggle::after {
+    left: 20px;
+    background: #fbbf24;
+  }
+
+  /* Mobile Drawer */
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border-2);
+    background: rgba(168, 85, 247, 0.12);
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-right: 8px;
+  }
+  .mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+  }
+  .mobile-drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background: #0f0818;
+    border-right: 1px solid var(--border-2);
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.28s var(--ios-ease);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 18px;
+    overflow-y: auto;
+  }
+  .mobile-drawer.open {
+    transform: translateX(0);
+  }
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border-2);
+    background: transparent;
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .mobile-drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .mobile-drawer a:hover {
+    background: rgba(168, 85, 247, 0.14);
+    color: var(--text);
+  }
+  .drawer-theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-2);
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Light Theme Overrides for Header */
+  html[data-theme='light'] .navbar {
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom-color: rgba(15, 23, 42, 0.1);
+  }
+  html[data-theme='light'] .navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  html[data-theme='light'] .nav-logo,
+  html[data-theme='light'] .nav-links a:not(.nav-cta),
+  html[data-theme='light'] .nav-dropdown-trigger {
+    color: #0f172a;
+  }
+  html[data-theme='light'] .nav-dropdown-menu {
+    background: #fff;
+    border-color: rgba(15, 23, 42, 0.1);
+  }
+  html[data-theme='light'] .mobile-drawer {
+    background: #ffffff;
+    border-right-color: rgba(15, 23, 42, 0.1);
+  }
+  html[data-theme='light'] .mobile-drawer a {
+    color: #334155;
+  }
+  html[data-theme='light'] .mobile-drawer-close {
+    color: #0f172a;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 960px) {
+    .mobile-menu-btn {
+      display: inline-flex !important;
+    }
+    .nav-links {
+      display: none !important;
+    } /* Hide desktop links */
+    .nav-inner {
+      justify-content: center !important;
+      position: relative;
+    }
+    .mobile-menu-btn {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .nav-logo {
+      font-size: 1rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-logo img {
+      width: 34px !important;
+      height: 34px !important;
+    }
+  }
+</style>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      <a href="/" class="nav-logo">
+        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker" />
+        <span>UPSC Study Tracker</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="{{HOME_ACTIVE}}">Home</a>
+        <a href="/#how">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#comparison">Compare</a>
+        <a href="/blog/" class="{{BLOG_ACTIVE}}">Blog</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+            Features <span class="nav-badge-new">NEW</span> ▾
           </button>
-          <a href="/" class="nav-logo">
-            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="UPSC Study Tracker" />
-            <span>UPSC Study Tracker</span>
-          </a>
-          <div class="nav-links">
-            <a href="/" class="{{HOME_ACTIVE}}">Home</a>
-            <a href="/#how">How it works</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#comparison">Compare</a>
-            <a href="/blog/" class="{{BLOG_ACTIVE}}">Blog</a>
-            <div class="nav-dropdown">
-              <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
-                Features <span class="nav-badge-new">NEW</span> ▾
-              </button>
-              <div class="nav-dropdown-menu">
-                <a href="/?tab=home#preview"><strong>Home Command Center</strong></a>
-                <a href="/?tab=study#preview"><strong>Study Timer &amp; PiP</strong></a>
-                <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong></a>
-                <a href="/?tab=calendar#preview"><strong>Study Calendar</strong></a>
-                <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong></a>
-                <a href="/#partner"
-                  ><strong>Study With Partner <span class="nav-badge-new">NEW</span></strong></a
-                >
-                <a href="/?tab=insights#preview"><strong>Smart Insights</strong></a>
-                <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong></a>
-              </div>
-            </div>
-            <!-- Study Guides Dropdown (no .html) -->
-            <div class="nav-dropdown">
-              <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Study Guides ▾</button>
-              <div class="nav-dropdown-menu">
-                <a href="/study-guides/prelims-strategy"><strong>Prelims Strategy</strong></a>
-                <a href="/study-guides/mains-strategy"><strong>Mains Strategy</strong></a>
-                <a href="/study-guides/revision-guide"><strong>Revision Guide</strong></a>
-                <a href="/study-guides/essay-writing"><strong>Essay Writing</strong></a>
-                <a href="/study-guides/ncert-books"><strong>NCERT Books</strong></a>
-                <a href="/study-guides/optional-subjects"><strong>Optional Subjects</strong></a>
-              </div>
-            </div>
-            <a href="/#faq">FAQ</a>
-            <button
-              type="button"
-              class="theme-toggle"
-              id="themeToggle"
-              aria-label="Toggle light/dark theme"
-              title="Toggle theme"
-            ></button>
-            <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
+          <div class="nav-dropdown-menu">
+            <a href="/?tab=home#preview"><strong>Home Command Center</strong></a>
+            <a href="/?tab=study#preview"><strong>Study Timer &amp; PiP</strong></a>
+            <a href="/?tab=dashboard#preview"><strong>Live Dashboard</strong></a>
+            <a href="/?tab=calendar#preview"><strong>Study Calendar</strong></a>
+            <a href="/?tab=analytics#preview"><strong>Deep Work Analytics</strong></a>
+            <a href="/#partner"
+              ><strong>Study With Partner <span class="nav-badge-new">NEW</span></strong></a
+            >
+            <a href="/?tab=insights#preview"><strong>Smart Insights</strong></a>
+            <a href="/#features"><strong>Syllabus, Revision &amp; Tests</strong></a>
           </div>
         </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">Study Guides ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="/study-guides/prelims-strategy"><strong>Prelims Strategy</strong></a>
+            <a href="/study-guides/mains-strategy"><strong>Mains Strategy</strong></a>
+            <a href="/study-guides/revision-guide"><strong>Revision Guide</strong></a>
+            <a href="/study-guides/essay-writing"><strong>Essay Writing</strong></a>
+            <a href="/study-guides/ncert-books"><strong>NCERT Books</strong></a>
+            <a href="/study-guides/optional-subjects"><strong>Optional Subjects</strong></a>
+          </div>
+        </div>
+        <a href="/#faq">FAQ</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light/dark theme"
+          title="Toggle theme"
+        ></button>
+        <a href="/auth.html" class="nav-cta">LOGIN/SIGN UP →</a>
       </div>
-    </nav>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer HTML -->
+<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+  <div class="mobile-drawer-head">
+    <strong style="font-size: 0.95rem; color: var(--text)">UPSC Study Tracker</strong>
+    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">✕</button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/#how">How it works</a>
+  <a href="/#pricing">Pricing</a>
+  <a href="/blog/">Blog</a>
+  <a href="/#features">Features</a>
+  <a href="/#faq">FAQ</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <button type="button" class="drawer-theme-btn" id="drawerThemeBtn">
+    <span>🌓 Switch Theme</span><span id="drawerThemeLabel" style="font-size: 0.8rem; opacity: 0.8">Dark</span>
+  </button>
+  <a
+    href="/auth.html"
+    style="
+      margin-top: 12px;
+      justify-content: center;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff !important;
+    "
+    >LOGIN / SIGN UP →</a
+  >
+</aside>
+
+<!-- Navbar JS -->
+<script>
+  // Navbar Scroll effect
+  document.addEventListener('DOMContentLoaded', function () {
+    var navbar = document.getElementById('navbar');
+    if (navbar) {
+      window.addEventListener(
+        'scroll',
+        function () {
+          navbar.classList.toggle('scrolled', window.scrollY > 40);
+        },
+        { passive: true },
+      );
+    }
+
+    // Mobile Drawer Logic
+    var btn = document.getElementById('mobileMenuBtn');
+    var drawer = document.getElementById('mobileDrawer');
+    var backdrop = document.getElementById('mobileDrawerBackdrop');
+    var closeBtn = document.getElementById('mobileDrawerClose');
+
+    if (btn && drawer && backdrop) {
+      function openD() {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeD() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      btn.addEventListener('click', openD);
+      backdrop.addEventListener('click', closeD);
+      if (closeBtn) closeBtn.addEventListener('click', closeD);
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeD);
+      });
+    }
+  });
+</script>
+
 
     <section class="hero">
       <div class="hero-badge">📚 Curated Book List</div>
@@ -499,108 +918,250 @@
       </div>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" />
-            <p>The all-in-one study tracker for serious UPSC aspirants. Track, analyze, and crack UPSC with data.</p>
-            <div class="footer-social">
-              <!-- Social icons same as index.html -->
-              <a
-                href="https://wa.me/?text=Check%20out%20UPSC%20Study%20Tracker%3A%20https%3A%2F%2Fupscstudytracker.co.in"
-                target="_blank"
-                rel="noopener"
-                title="WhatsApp"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-                  /></svg
-              ></a>
-              <a
-                href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fupscstudytracker.co.in&text=Free%20UPSC%20Study%20Tracker"
-                target="_blank"
-                rel="noopener"
-                title="X"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  /></svg
-              ></a>
-              <a
-                href="https://t.me/share/url?url=https%3A%2F%2Fupscstudytracker.co.in&text=Free%20UPSC%20Study%20Tracker"
-                target="_blank"
-                rel="noopener"
-                title="Telegram"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
-                  /></svg
-              ></a>
-              <a
-                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fupscstudytracker.co.in"
-                target="_blank"
-                rel="noopener"
-                title="LinkedIn"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-              ></a>
-              <a
-                href="https://www.reddit.com/submit?url=https%3A%2F%2Fupscstudytracker.co.in&title=Free%20UPSC%20Study%20Tracker"
-                target="_blank"
-                rel="noopener"
-                title="Reddit"
-                ><svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.561-1.249-1.249-1.249zm-5.466 3.321a.32.32 0 0 0-.217.062c-.005.005-.041.037-.041.074 0 .035.031.078.043.091.82.816 2.192 1.066 3.431 1.066 1.24 0 2.61-.25 3.432-1.066.012-.013.043-.056.043-.091 0-.037-.036-.069-.041-.074a.32.32 0 0 0-.217-.062.352.352 0 0 0-.143.036c-.729.329-1.585.487-2.533.487-.947 0-1.803-.158-2.533-.487a.352.352 0 0 0-.143-.036z"
-                  /></svg
-              ></a>
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4>Product</h4>
-            <a href="/auth.html">App</a>
-            <a href="#partner">Study with Partner</a>
-            <a href="#features">Features</a>
-            <a href="#pricing">Pricing</a>
-            <a href="/#comparison">Compare</a>
-            <a href="#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
-            <h4>Resources</h4>
-            <a href="/blog/">Blog</a>
-            <a href="/beginners-guide">Beginner's Guide</a>
-            <a href="/upsc-syllabus">UPSC Syllabus</a>
-            <a href="/book-list">Book List</a>
-            <a href="/pyq-papers">PYQ Papers</a>
-            <a href="/study-timetable">Study Timetable</a>
-            <a href="/answer-writing">Answer Writing</a>
-            <a href="/current-affairs">Current Affairs</a>
-          </div>
-          <div class="footer-col">
-            <h4>Study Guides</h4>
-            <a href="/study-guides/prelims-strategy">Prelims Strategy</a>
-            <a href="/study-guides/mains-strategy">Mains Strategy</a>
-            <a href="/study-guides/revision-guide">Revision Guide</a>
-            <a href="/study-guides/essay-writing">Essay Writing</a>
-            <a href="/study-guides/ncert-books">NCERT Books</a>
-            <a href="/study-guides/optional-subjects">Optional Subjects</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div>© 2026 UPSC Study Tracker · Built with ❤️ for aspirants</div>
-          <div>Made in India 🇮🇳</div>
+    <style>
+  /* --- FOOTER CSS (Extracted from about.html) --- */
+  footer {
+    padding: 100px 0 40px;
+    border-top: 1px solid var(--border, #2a1e42);
+    background: var(--bg-2, #120a1e);
+    position: relative;
+    z-index: 1;
+    color: var(--text, #fff);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 64px;
+    text-align: left;
+  }
+  .footer-brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+  }
+  .footer-brand p {
+    color: var(--text-3, #6e5f8c);
+    font-size: 0.9rem;
+    max-width: 320px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .footer-social a {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--card, #171026);
+    border: 1px solid var(--border, #2a1e42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2, #b8a8d9);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .footer-social a svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  .footer-social a:hover {
+    background: var(--grad-1, linear-gradient(135deg, #8b5cf6, #ec4899));
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45);
+  }
+  .footer-col h4 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text, #fff);
+    margin-bottom: 22px;
+  }
+  .footer-col a {
+    display: block;
+    color: var(--text-3, #6e5f8c);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .footer-col a:hover {
+    color: var(--purple, #a855f7);
+    transform: translateX(4px);
+  }
+  .footer-bottom {
+    padding-top: 36px;
+    border-top: 1px solid var(--border, #2a1e42);
+    text-align: center;
+    color: var(--text-3, #6e5f8c);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Light Theme Overrides for Footer */
+  html[data-theme='light'] footer {
+    background: #f8fafc;
+    border-top-color: rgba(15, 23, 42, 0.1);
+  }
+  html[data-theme='light'] .footer-brand p,
+  html[data-theme='light'] .footer-col a,
+  html[data-theme='light'] .footer-bottom {
+    color: #475569;
+  }
+  html[data-theme='light'] .footer-col h4 {
+    color: #0f172a;
+  }
+  html[data-theme='light'] .footer-social a {
+    background: #fff;
+    border-color: rgba(15, 23, 42, 0.1);
+  }
+  html[data-theme='light'] .footer-social a:hover {
+    color: #fff;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+  }
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 24px 12px !important;
+    }
+    .footer-brand {
+      grid-column: 1/-1 !important;
+      text-align: center !important;
+    }
+    .footer-brand img {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .footer-brand p {
+      max-width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .footer-social {
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://i.ibb.co/vxGqtDqg/upsc-study-tracker-logo-1.png" alt="Logo" />
+        <p>The all-in-one study tracker for serious UPSC aspirants. Track, analyze, and crack UPSC with data.</p>
+        <div class="footer-social">
+          <a
+            href="https://wa.me/?text=Check%20out%20UPSC%20Study%20Tracker%3A%20https%3A%2F%2Fupscstudytracker.co.in"
+            target="_blank"
+            rel="noopener"
+            title="WhatsApp"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              /></svg
+          ></a>
+          <a
+            href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fupscstudytracker.co.in&text=Free%20UPSC%20Study%20Tracker"
+            target="_blank"
+            rel="noopener"
+            title="X"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              /></svg
+          ></a>
+          <a
+            href="https://t.me/share/url?url=https%3A%2F%2Fupscstudytracker.co.in&text=Free%20UPSC%20Study%20Tracker"
+            target="_blank"
+            rel="noopener"
+            title="Telegram"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+              /></svg
+          ></a>
+          <a
+            href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fupscstudytracker.co.in"
+            target="_blank"
+            rel="noopener"
+            title="LinkedIn"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              /></svg
+          ></a>
         </div>
       </div>
-    </footer>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/auth.html">App</a>
+        <a href="#partner">Study with Partner</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/#comparison">Compare</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/blog/">Blog</a>
+        <a href="/beginners-guide">Beginner's Guide</a>
+        <a href="/upsc-syllabus">UPSC Syllabus</a>
+        <a href="/book-list">Book List</a>
+        <a href="/pyq-papers">PYQ Papers</a>
+        <a href="/study-timetable">Study Timetable</a>
+        <a href="/answer-writing">Answer Writing</a>
+        <a href="/current-affairs">Current Affairs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Study Guides</h4>
+        <a href="/study-guides/prelims-strategy">Prelims Strategy</a>
+        <a href="/study-guides/mains-strategy">Mains Strategy</a>
+        <a href="/study-guides/revision-guide">Revision Guide</a>
+        <a href="/study-guides/essay-writing">Essay Writing</a>
+        <a href="/study-guides/ncert-books">NCERT Books</a>
+        <a href="/study-guides/optional-subjects">Optional Subjects</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 UPSC Study Tracker · Built with ❤️ for aspirants</div>
+      <div>Made in India 🇮🇳</div>
+    </div>
+  </div>
+</footer>
+
   </body>
 </html>
